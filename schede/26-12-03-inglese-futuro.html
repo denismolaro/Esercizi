@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inglese — Unit 9: il futuro</title>
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#1B2430; --soft:#5A6473; --rule:#DCD7CC;
+  --accent:#0E7C86; --accent-soft:#E2F2F3; --accent-line:#BFE0E3;
+  --warn:#8A5A00; --warn-soft:#FBF3E2;
+  --ok:#1F5C4B; --ok-soft:#E8F0EC; --no:#9B2C2C; --no-soft:#FBEAEA;
+  --ps:#1D5FA8; --ps-soft:#E6EEF9; --pp:#B4531A; --pp-soft:#FBEDE3;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--paper); color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Verdana,Arial,sans-serif; font-size:18px; line-height:1.7; letter-spacing:.005em; padding:0 0 env(safe-area-inset-bottom)}
+html{scroll-padding-top:12px}
+.wrap{max-width:660px; margin:0 auto; padding:0 20px 60px}
+header{padding:calc(22px + env(safe-area-inset-top)) 0 6px}
+.tag{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+h1{font-size:26px; line-height:1.25; margin:6px 0 4px; letter-spacing:-.02em}
+p.lead{color:var(--soft); margin:6px 0 14px; font-size:16px}
+h2{font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); font-weight:700; margin:34px 0 4px; border-top:1px solid var(--rule); padding-top:16px}
+.card{border:1px solid var(--rule); border-radius:14px; background:#fff; padding:18px; margin:14px 0}
+.qnum{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:4px}
+.qnum .pt{color:var(--soft); letter-spacing:.04em}
+.ins{font-size:17px; font-weight:700; line-height:1.45; margin:0}
+.sub{font-size:15px; color:var(--soft); margin:2px 0 8px; line-height:1.45}
+.box{border:2px dashed var(--accent-line); border-radius:12px; padding:7px 12px; margin:8px 0 6px; font-size:17px; font-weight:700; color:var(--accent); line-height:1.6; text-align:center}
+button{font:inherit; cursor:pointer}
+.rows .row{border-top:1px solid var(--rule); padding:12px 0 8px}
+.rows .row:first-child{border-top:none; padding-top:4px}
+.op{font-size:18.5px; line-height:2}
+.op .n{color:var(--soft); font-weight:700; margin-right:4px}
+.op .base{color:var(--accent); font-weight:700}
+.spk{border:2px solid var(--rule); background:#fff; border-radius:9px; padding:0 7px; font-size:14px; line-height:1.5; margin-left:6px; vertical-align:2px; cursor:pointer}
+.spk.on{border-color:var(--accent); background:var(--accent-soft)}
+select, .tin{font:inherit; font-size:17px; border:2px solid var(--rule); border-radius:10px; background:#fff; color:var(--ink); padding:3px 6px; vertical-align:baseline; max-width:100%}
+select{min-width:120px}
+.tin{width:190px; padding:4px 9px}
+select:focus, .tin:focus{outline:none; border-color:var(--accent)}
+.sok{border-color:var(--ok) !important; background:var(--ok-soft) !important}
+.sko{border-color:var(--no) !important; background:var(--no-soft) !important}
+select:disabled, .tin:read-only{opacity:1; color:var(--ink)}
+.opts{display:grid; gap:7px; margin-top:6px; grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.c1{grid-template-columns:1fr}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts button{border:2px solid var(--rule); background:#fff; border-radius:11px; padding:10px 8px; min-width:0; font-size:16px; font-weight:600; color:var(--ink); line-height:1.35; overflow-wrap:break-word}
+.opts.c1 button{text-align:left; padding:10px 12px}
+.opts button.sel{border-color:var(--ink); background:#E9ECF1}
+.opts button.right{border-color:var(--ok); background:var(--ok-soft); color:var(--ok)}
+.opts button.wrong{border-color:var(--no); background:var(--no-soft); color:var(--no)}
+.opts.locked button{cursor:default}
+.opts.locked button:not(.right):not(.wrong){opacity:.45}
+@media (max-width:460px){ .opts button{font-size:14.5px; padding:9px 4px} .opts.c1 button{font-size:15.5px; padding:9px 10px} }
+.fb{display:none; font-size:15.5px; line-height:1.55; margin-top:7px; border-radius:10px; padding:7px 11px}
+.fb.on{display:block}
+.fb.y{background:var(--ok-soft); color:var(--ok); font-weight:700}
+.fb.n{background:var(--no-soft); color:var(--no)}
+.fb.n b{display:block}
+.fb .giusta{color:var(--ink); font-weight:700; margin-top:3px}
+.row.y .op::after{content:" ✓"; color:var(--ok); font-weight:700}
+.row.n .op::after{content:" ✗"; color:var(--no); font-weight:700}
+/* tessere */
+.tline{min-height:50px; border:2px dashed var(--accent-line); border-radius:12px; padding:6px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; background:#FAFDFD}
+.tline.okk{border-style:solid; border-color:var(--ok); background:var(--ok-soft)}
+.tline.kko{border-style:solid; border-color:var(--no); background:var(--no-soft)}
+.tpool{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px}
+.tk{border:2px solid var(--ink); background:#fff; border-radius:10px; padding:4px 11px; font-size:17px; font-weight:700; color:var(--ink)}
+.tline .tk{border-color:var(--accent); color:var(--accent)}
+.tend{font-size:20px; font-weight:800; color:var(--soft)}
+.clr{border:2px solid var(--rule); background:#fff; color:var(--soft); border-radius:10px; padding:4px 12px; font-size:14.5px; font-weight:600}
+/* azioni */
+.acts{display:flex; gap:8px; margin-top:14px}
+.acts button{flex:1; border-radius:12px; padding:11px 10px; font-size:16px; font-weight:700}
+.go{border:2px solid var(--ink); background:var(--ink); color:#fff}
+.retry{border:2px solid var(--accent); background:#fff; color:var(--accent)}
+.esito{font-size:15.5px; font-weight:700; margin-top:10px; line-height:1.5}
+.esito.y{color:var(--ok)} .esito.n{color:var(--no)}
+/* teoria dopo l'errore */
+.teo{display:none; margin-top:14px; border:2px solid var(--warn); background:var(--warn-soft); border-radius:14px; padding:12px 14px; font-size:16px; line-height:1.55}
+.teo.on{display:block}
+.teo h3{margin:0 0 6px; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--warn)}
+.teo h4{margin:10px 0 4px; font-size:16.5px}
+.teo table{width:100%; border-collapse:collapse; background:#fff; margin:6px 0; font-size:15px}
+.teo td, .teo th{border:1px solid var(--rule); padding:5px 8px; text-align:left; vertical-align:top; line-height:1.4}
+.teo th{background:#F4F1EA; font-size:13px; letter-spacing:.04em}
+.teo .en{font-weight:700; color:var(--accent)}
+.duo{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:6px 0}
+@media (max-width:460px){ .duo{grid-template-columns:1fr} }
+.duo > div{border-radius:12px; padding:9px 11px; background:#fff}
+.duo .a{border:2px solid var(--ps)} .duo .a b.t{color:var(--ps)}
+.duo .b{border:2px solid var(--pp)} .duo .b b.t{color:var(--pp)}
+.duo svg{width:100%; height:auto; display:block; margin:4px 0}
+.sig{display:inline-block; border-radius:7px; padding:0 6px; margin:1px 2px; font-weight:700; font-size:14.5px}
+.sig.a{background:var(--ps-soft); color:var(--ps)} .sig.b{background:var(--pp-soft); color:var(--pp)}
+/* riepilogo */
+.sum{border:2px solid var(--accent-line); background:var(--accent-soft); border-radius:14px; padding:16px; margin:24px 0 10px}
+.sum table{width:100%; border-collapse:collapse; background:#fff; font-size:15px; margin:8px 0}
+.sum td{border:1px solid var(--rule); padding:6px 8px; line-height:1.4}
+.sum td.c{text-align:center; white-space:nowrap}
+.v.ok{color:var(--ok); font-weight:700} .v.mid{color:var(--warn); font-weight:700} .v.ko{color:var(--no); font-weight:700}
+.btn{width:100%; border:2px solid var(--accent); background:#fff; color:var(--accent); border-radius:12px; padding:12px 14px; font-size:16.5px; font-weight:700; margin-top:10px}
+.foot{color:var(--soft); font-size:15px; text-align:center; margin-top:40px}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+:root{ --pc:#1F7A4D; --pc-soft:#E6F2EB; --gt:#1D5FA8; --gt-soft:#E6EEF9; --wl:#B4531A; --wl-soft:#FBEDE3; }
+svg.linea{width:100%; height:auto; display:block; margin:4px 0 10px}
+.tre{display:grid; gap:10px}
+.tre > div{border-radius:12px; padding:10px 12px; background:#fff; font-size:16.5px; line-height:1.55}
+.tre .pc{border:2px solid var(--pc)} .tre .pc b.t{color:var(--pc)}
+.tre .gt{border:2px solid var(--gt)} .tre .gt b.t{color:var(--gt)}
+.tre .wl{border:2px solid var(--wl)} .tre .wl b.t{color:var(--wl)}
+.es{margin-top:7px; font-weight:700; font-size:16.5px}
+.es span{font-weight:400; color:var(--soft); font-size:15px}
+.flusso{margin:0; padding-left:22px}
+.flusso li{margin:0 0 10px; font-size:16.5px; line-height:1.55}
+.sig.pc{background:var(--pc-soft); color:var(--pc)} .sig.gt{background:var(--gt-soft); color:var(--gt)} .sig.wl{background:var(--wl-soft); color:var(--wl)}
+table.forma{width:100%; border-collapse:collapse; font-size:15.5px; margin:8px 0}
+table.forma td, table.forma th{border:1px solid var(--rule); padding:6px 8px; text-align:left; vertical-align:top; line-height:1.4}
+table.forma th{background:#F4F1EA; font-size:13px; letter-spacing:.04em}
+table.forma td.en{font-weight:700}
+.nota{font-size:15.5px; line-height:1.55; margin:8px 0 0; background:var(--warn-soft); border-radius:10px; padding:8px 11px}
+.coppia{border:2px solid var(--rule); border-radius:12px; padding:9px 12px; margin:8px 0; cursor:pointer; font-size:16px; line-height:1.55}
+.coppia > div{margin:2px 0}
+.coppia p{display:none; margin:6px 0 0; font-size:15px; color:var(--warn); font-weight:700}
+.coppia.on{border-color:var(--warn); background:var(--warn-soft)}
+.coppia.on p{display:block}
+.coppia:not(.on)::after{content:"tocca per il perché"; display:block; font-size:13px; color:var(--soft); margin-top:3px}
+.teo .pc{color:var(--pc); font-weight:700} .teo .gt{color:var(--gt); font-weight:700} .teo .wl{color:var(--wl); font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="tag">Inglese · Unit 9 · il futuro</div>
+  <h1>A job for me — parlare del futuro</h1>
+  <p class="lead">Prima leggi <b>il quadro</b>: tre modi di parlare del futuro e come si sceglie. Poi gli esercizi: fanne uno alla volta e tocca <b>Correggi</b>. Se sbagli, sotto compare <b>la regola</b> e il <b>perché</b>; al secondo errore vedi la risposta giusta. Tocca 🔊 per sentire la frase.</p>
+</header>
+
+<h2>Il quadro · tre futuri</h2>
+<div class="card">
+  <p style="margin:0 0 10px">In italiano per il futuro basta quasi sempre il presente: <i>domani vado al cinema</i>. In inglese ci sono <b>tre forme</b>, e si sceglie con una sola domanda: <b>quando l'ho deciso e quanto è sicuro?</b></p>
+  <svg class="linea" viewBox="0 0 340 124" aria-hidden="true">
+    <line x1="10" y1="62" x2="322" y2="62" stroke="#5A6473" stroke-width="2.5"/>
+    <path d="M322 56 L334 62 L322 68 z" fill="#5A6473"/>
+    <circle cx="62" cy="62" r="8" fill="#1B2430"/>
+    <text x="62" y="92" font-size="12" text-anchor="middle" fill="#1B2430" font-weight="700">ADESSO</text>
+    <text x="300" y="92" font-size="12" text-anchor="middle" fill="#5A6473">futuro</text>
+    <rect x="96" y="6" width="96" height="30" rx="8" fill="#E6F2EB" stroke="#1F7A4D" stroke-width="2"/>
+    <text x="144" y="26" font-size="12.5" text-anchor="middle" fill="#1F7A4D" font-weight="700">📅 già fissato</text>
+    <rect x="200" y="6" width="128" height="30" rx="8" fill="#E6EEF9" stroke="#1D5FA8" stroke-width="2"/>
+    <text x="264" y="26" font-size="12.5" text-anchor="middle" fill="#1D5FA8" font-weight="700">🎯 deciso prima</text>
+    <rect x="6" y="98" width="164" height="24" rx="8" fill="#FBEDE3" stroke="#B4531A" stroke-width="2"/>
+    <text x="88" y="115" font-size="12.5" text-anchor="middle" fill="#B4531A" font-weight="700">💡 deciso / pensato ora</text>
+    <path d="M144 36 L144 54" stroke="#1F7A4D" stroke-width="2.5"/>
+    <path d="M264 36 L264 54" stroke="#1D5FA8" stroke-width="2.5"/>
+    <path d="M62 72 L62 96" stroke="#B4531A" stroke-width="2.5"/>
+  </svg>
+  <div class="tre">
+    <div class="pc"><b class="t">📅 Present continuous</b><br>Il futuro <b>già organizzato</b>: c'è un orario, un biglietto, un appuntamento con qualcuno. Come un'<b>agenda</b>.
+      <div class="es">I'm meeting Jenny at 5.<button class="spk" onclick="leggi(this)" data-say="I'm meeting Jenny at five.">🔊</button><br><span>Vedo Jenny alle 5 (ci siamo già messi d'accordo).</span></div></div>
+    <div class="gt"><b class="t">🎯 Be going to</b><br>Un'<b>intenzione</b>: l'ho deciso prima, ma non è ancora organizzato. Oppure una <b>previsione con la prova davanti agli occhi</b>.
+      <div class="es">I'm going to study Law.<button class="spk" onclick="leggi(this)" data-say="I'm going to study Law.">🔊</button><br><span>Ho intenzione di studiare legge.</span></div>
+      <div class="es">Look at those clouds! It's going to rain.<button class="spk" onclick="leggi(this)" data-say="Look at those clouds! It's going to rain.">🔊</button><br><span>Guarda le nuvole! Sta per piovere.</span></div></div>
+    <div class="wl"><b class="t">💡 Will</b><br>Una cosa che <b>decido adesso</b>, mentre parlo (anche promesse e offerte), oppure una <b>previsione che penso</b>, senza prove.
+      <div class="es">The phone is ringing. I'll answer it.<button class="spk" onclick="leggi(this)" data-say="The phone is ringing. I'll answer it.">🔊</button><br><span>Squilla il telefono. Rispondo io (lo decido ora).</span></div>
+      <div class="es">I think it will rain tomorrow.<button class="spk" onclick="leggi(this)" data-say="I think it will rain tomorrow.">🔊</button><br><span>Penso che domani pioverà.</span></div></div>
+  </div>
+</div>
+
+<h2>Come scegliere · le domande da farsi</h2>
+<div class="card">
+  <ol class="flusso">
+    <li><b>È già organizzato?</b> C'è un orario, un biglietto, un accordo con qualcuno, e di solito una parola di tempo (<i>tonight, tomorrow, next week, on Monday, in July</i>).<br>→ <span class="sig pc">present continuous</span> <i>We're leaving on 1st July.</i></li>
+    <li><b>L'avevo già deciso prima di parlare?</b><br>→ <span class="sig gt">be going to</span> <i>I'm going to cut the grass tomorrow.</i></li>
+    <li><b>Lo vedo arrivare?</b> C'è una prova adesso: nuvole nere, uno che sta per cadere, il cancello che chiude.<br>→ <span class="sig gt">be going to</span> <i>She's going to fall off!</i></li>
+    <li><b>Lo decido adesso?</b> Rispondo a una cosa appena successa, prometto, offro aiuto, chiedo un favore.<br>→ <span class="sig wl">will</span> <i>I'll get you a coffee. · I promise I won't tell. · Will you help me?</i></li>
+    <li><b>Lo penso, lo credo, lo spero?</b> Spesso con <i>I think, I'm sure, I expect, I hope, I believe, probably, perhaps</i>.<br>→ <span class="sig wl">will</span> <i>I'm sure you'll get the job.</i></li>
+    <li><b>Succederà per forza?</b> Non dipende da nessuno.<br>→ <span class="sig wl">will</span> <i>He will be eighteen next month.</i></li>
+  </ol>
+</div>
+
+<h2>Le forme · regola ed esempio</h2>
+<div class="card">
+  <div class="qnum" style="color:var(--pc)">📅 Present continuous con valore di futuro</div>
+  <table class="forma">
+    <tr><th>forma</th><th>esempio</th></tr>
+    <tr><td>am / is / are + verbo-<b>ing</b></td><td class="en">I'm going to the pub tonight. <button class="spk" onclick="leggi(this)" data-say="I'm going to the pub tonight.">🔊</button></td></tr>
+    <tr><td>negativa: am not / isn't / aren't + -ing</td><td class="en">She isn't coming tomorrow.</td></tr>
+    <tr><td>domanda: Am / Is / Are + soggetto + -ing?</td><td class="en">What are you doing next summer? <button class="spk" onclick="leggi(this)" data-say="What are you doing next summer?">🔊</button></td></tr>
+  </table>
+  <p class="nota">È lo stesso present continuous di «adesso»: lo capisci come futuro dalla parola di tempo. <i>He's watching TV</i> = adesso. <i>He's watching TV this evening</i> = stasera.</p>
+</div>
+<div class="card">
+  <div class="qnum" style="color:var(--gt)">🎯 Be going to</div>
+  <table class="forma">
+    <tr><th>forma</th><th>esempio</th></tr>
+    <tr><td>am / is / are + <b>going to</b> + forma base</td><td class="en">He's going to take his car to a mechanic. <button class="spk" onclick="leggi(this)" data-say="He's going to take his car to a mechanic.">🔊</button></td></tr>
+    <tr><td>negativa: 'm not / isn't / aren't + going to</td><td class="en">They aren't going to sell their flat.</td></tr>
+    <tr><td>domanda: Am / Is / Are + soggetto + going to…?</td><td class="en">Are you going to apply for the job? <button class="spk" onclick="leggi(this)" data-say="Are you going to apply for the job?">🔊</button></td></tr>
+    <tr><td>risposte brevi</td><td class="en">Yes, I am. · No, he isn't.</td></tr>
+  </table>
+  <p class="nota">Con <b>go</b> di solito non si ripete il verbo: <i>I'm going to a cookery school</i>, non <s>I'm going to go to a cookery school</s>.</p>
+</div>
+<div class="card">
+  <div class="qnum" style="color:var(--wl)">💡 Will</div>
+  <table class="forma">
+    <tr><th>forma</th><th>esempio</th></tr>
+    <tr><td>soggetto + <b>will ('ll)</b> + forma base, uguale per tutti</td><td class="en">She'll work from home. <button class="spk" onclick="leggi(this)" data-say="She'll work from home.">🔊</button></td></tr>
+    <tr><td>negativa: <b>won't</b> (will not) + forma base</td><td class="en">I won't tell anyone.</td></tr>
+    <tr><td>domanda: Will + soggetto + forma base?</td><td class="en">Will robots do our jobs? <button class="spk" onclick="leggi(this)" data-say="Will robots do our jobs?">🔊</button></td></tr>
+    <tr><td>risposte brevi</td><td class="en">Yes, they will. · No, they won't.</td></tr>
+  </table>
+  <p class="nota">Dopo will niente <b>to</b>, niente <b>-s</b>: <i>he will work</i>, non <s>he will works</s>.<br>
+  <b>can</b> e <b>must</b> non hanno il futuro: <i>will be able to</i> (potrò) e <i>will have to</i> (dovrò). <i>Mark will be able to retire.</i><br>
+  Si dice <i>I don't think it will rain</i>, non <s>I think it won't rain</s>.<br>
+  <b>always, never, probably</b> stanno tra will e il verbo: <i>We will always stand by you.</i></p>
+</div>
+
+<h2>Coppie da non confondere</h2>
+<div class="card">
+  <p class="sub" style="margin-top:0">Stessa situazione, forma diversa: tocca la coppia per vedere il perché.</p>
+  <div class="coppia" onclick="this.classList.toggle('on')">
+    <div><span class="sig gt">going to</span> Look at those clouds! It's going to rain.</div>
+    <div><span class="sig wl">will</span> I think it will rain tomorrow.</div>
+    <p>Nuvole nere = vedo la prova → going to. «Penso» = è una mia opinione → will.</p></div>
+  <div class="coppia" onclick="this.classList.toggle('on')">
+    <div><span class="sig gt">going to</span> The grass needs cutting. — I know. I'm going to cut it tomorrow.</div>
+    <div><span class="sig wl">will</span> There's no milk left. — I'll go and get some.</div>
+    <p>«Lo so»: l'aveva già deciso → going to. Scopre adesso che manca il latte e decide → will.</p></div>
+  <div class="coppia" onclick="this.classList.toggle('on')">
+    <div><span class="sig pc">present continuous</span> We're moving to London next month.</div>
+    <div><span class="sig gt">going to</span> We're going to move to London sooner or later.</div>
+    <p>Data fissata, tutto organizzato → present continuous. Solo un'intenzione, prima o poi → going to.</p></div>
+  <div class="coppia" onclick="this.classList.toggle('on')">
+    <div><span class="sig pc">present continuous</span> I'm playing volleyball tonight.</div>
+    <div><span class="sig wl">will</span> Sorry, I'll play volleyball tonight. ✗</div>
+    <p>Un impegno già preso si dice con il present continuous; will qui suona come una decisione presa adesso.</p></div>
+</div>
+
+<h2>Vocabulary · jobs and the world of work</h2>
+<div id="secV"></div>
+<h2>Grammar · il futuro</h2>
+<div id="secG"></div>
+<h2>Test yourself · tutto insieme</h2>
+<div id="secT"></div>
+
+<div class="sum" id="sum"></div>
+<button class="btn" onclick="ricomincia()">Ricomincia tutto da capo</button>
+
+<p class="foot">Dal libro: Performer B1, Unit 9 «A job for me» (pp. 99–107) e New Grammar Files, File 26 (pp. 244–253).</p>
+</div>
+
+<script>
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function lev(a,b){
+  const m = a.length, n = b.length; if(Math.abs(m-n)>2) return 9;
+  let p = []; for(let j=0;j<=n;j++) p[j] = j;
+  for(let i=1;i<=m;i++){ const c = [i]; for(let j=1;j<=n;j++) c[j] = Math.min(p[j]+1, c[j-1]+1, p[j-1]+(a[i-1]===b[j-1]?0:1)); p = c; }
+  return p[n];
+}
+/* normalizza: minuscole, niente punteggiatura, contrazioni sciolte (qui 's = is) */
+function nz(s){
+  s = " "+String(s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,;:]+/g," ").replace(/\s+/g," ").trim()+" ";
+  s = s.replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"can not").replace(/\bcannot\b/g,"can not")
+       .replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'s\b/g," is").replace(/'ll\b/g," will")
+       .replace(/\bgonna\b/g,"going to");
+  return s.replace(/\s+/g," ").trim();
+}
+/* non servono qui: lasciati per il motore comune */
+function diagnose(){ return null; }
+function diagAdv(){ return null; }
+
+/* ═══════════ la teoria che compare dopo un errore ═══════════ */
+const TEO = {
+ pc:`<h3>Ripassa · present continuous con valore di futuro (File 26 A)</h3>
+<p style="margin:0 0 6px">Si usa per un'azione futura <b>già programmata</b>: orario, biglietto, appuntamento. Quasi sempre c'è una parola di tempo.</p>
+<table><tr><th>forma</th><th>esempio</th></tr>
+<tr><td>am / is / are + -ing</td><td class="en">We're playing football this afternoon.</td></tr>
+<tr><td>domanda</td><td class="en">Are you doing anything tomorrow?</td></tr>
+<tr><td>adesso o futuro?</td><td><i>He's watching TV</i> = adesso · <i>He's watching TV this evening</i> = stasera (futuro)</td></tr></table>
+<p style="margin:6px 0 0">Parole spia: <i>tonight, this evening, tomorrow, next week, in two weeks, in July, on Monday, at 5 o'clock</i>.</p>`,
+ gt:`<h3>Ripassa · a che cosa serve be going to (File 26 B)</h3>
+<table><tr><th>uso</th><th>esempio</th></tr>
+<tr><td><b>intenzione</b>: deciso prima, non ancora organizzato</td><td class="en">Bob is going to save money for a motorbike.</td></tr>
+<tr><td><b>previsione con la prova</b>: lo vedo arrivare</td><td class="en">Look at those dark clouds! It's going to rain.</td></tr></table>
+<p style="margin:6px 0 0">Programma fissato (con orario, accordi) → <span class="pc">present continuous</span>. Solo l'idea, l'intenzione → <span class="gt">going to</span>.</p>`,
+ gtform:`<h3>Ripassa · la forma di be going to</h3>
+<table><tr><th>forma</th><th>esempio</th></tr>
+<tr><td>I <b>am</b> · he / she / it <b>is</b> · you / we / they <b>are</b> + going to + forma base</td><td class="en">Aisha is going to study Law.</td></tr>
+<tr><td>negativa: 'm not / isn't / aren't going to</td><td class="en">Ted isn't going to choose that job.</td></tr>
+<tr><td>domanda: Are you going to…?</td><td class="en">Are you going to cook dinner?</td></tr></table>
+<p style="margin:6px 0 0">Non dimenticare <b>am / is / are</b>, e dopo going to la <b>forma base</b> (study, non studies / studying). Con go si dice di solito <i>I'm going to an exhibition</i>.</p>`,
+ will:`<h3>Ripassa · a che cosa serve will (File 26 D)</h3>
+<table><tr><th>uso</th><th>esempio</th></tr>
+<tr><td><b>previsione / opinione</b>: think, sure, expect, hope, believe, probably</td><td class="en">I think green jobs will interest young people.</td></tr>
+<tr><td><b>decisione del momento</b></td><td class="en">The phone is ringing. I'll answer it.</td></tr>
+<tr><td><b>promessa</b></td><td class="en">I promise I'll phone you this evening.</td></tr>
+<tr><td><b>offerta</b> di fare qualcosa</td><td class="en">I'll help you carry those heavy bags.</td></tr>
+<tr><td><b>cosa inevitabile</b></td><td class="en">He will be eighteen next month.</td></tr>
+<tr><td><b>richiesta</b></td><td class="en">Will you help me?</td></tr></table>`,
+ willform:`<h3>Ripassa · la forma di will</h3>
+<table><tr><th>forma</th><th>esempio</th></tr>
+<tr><td>soggetto + will ('ll) + forma base</td><td class="en">I'll help you!</td></tr>
+<tr><td>negativa: won't + forma base</td><td class="en">I hope she won't accept that job.</td></tr>
+<tr><td>domanda: Will + soggetto + forma base?</td><td class="en">Will robots do most jobs?</td></tr></table>
+<p style="margin:6px 0 0">Dopo will: niente to, niente -s. <b>always / never</b> tra will e il verbo: <i>We will always stand by you</i>.</p>`,
+ prev:`<h3>Ripassa · lo vedi o lo pensi?</h3>
+<div class="duo"><div class="a"><b class="t">be going to</b><br>c'è una <b>prova adesso</b>: lo vedi succedere.<br><i>Look! She's going to fall off!</i><br><i>It's very windy! It's going to be a cold day.</i></div>
+<div class="b"><b class="t">will</b><br>è una tua <b>opinione</b>: I think, I'm sure, I expect, experts believe…<br><i>I'm sure they will enjoy the party.</i><br><i>I don't think I'll get the job.</i></div></div>`,
+ dec:`<h3>Ripassa · deciso prima o deciso adesso?</h3>
+<div class="duo"><div class="a"><b class="t">be going to</b><br><b>l'avevi già deciso</b>: «lo so», «sì, ho deciso», hai già un piano.<br><i>— Your trousers are dirty. — I know. I'm going to wash them.</i></div>
+<div class="b"><b class="t">will</b><br><b>lo decidi adesso</b>, rispondendo a quello che succede; anche offerte e promesse.<br><i>— I'm hungry. — I'll make a sandwich for you.</i></div></div>`,
+ tre:`<h3>Ripassa · i tre futuri</h3>
+<table><tr><th>forma</th><th>quando</th><th>esempio</th></tr>
+<tr><td class="pc">present continuous</td><td>già organizzato (biglietto, prenotazione, appuntamento)</td><td class="en">They're having lunch at The Ambassador today.</td></tr>
+<tr><td class="gt">be going to</td><td>intenzione · previsione con la prova</td><td class="en">Ben and Kate are going to adopt a dog.</td></tr>
+<tr><td class="wl">will</td><td>decisione ora · promessa · offerta · opinione · inevitabile</td><td class="en">Relax. I'll take the cat to the vet.</td></tr></table>`,
+ mod:`<h3>Ripassa · gli errori frequenti con will</h3>
+<table><tr><th>giusto</th><th>sbagliato</th></tr>
+<tr><td class="en">He will be able to retire.</td><td><s>He will can retire.</s> can non ha il futuro</td></tr>
+<tr><td class="en">I'll have to find a job.</td><td><s>I will must find a job.</s> must non ha il futuro</td></tr>
+<tr><td class="en">I don't think it will rain.</td><td><s>I think it won't rain.</s></td></tr>
+<tr><td class="en">That company won't employ mechanics.</td><td><s>don't will employ</s> · <s>won't to employ</s></td></tr>
+<tr><td class="en">Who will represent them?</td><td><s>will represents</s> · <s>will to represent</s></td></tr></table>`,
+ brevi:`<h3>Ripassa · risposte brevi, question tags, so / neither</h3>
+<table><tr><th>domanda</th><th>risposta / tag</th></tr>
+<tr><td class="en">Are you going to…?</td><td>Yes, I <b>am</b>. / No, I<b>'m not</b>.</td></tr>
+<tr><td class="en">Is he going to…?</td><td>Yes, he <b>is</b>. / No, he <b>isn't</b>.</td></tr>
+<tr><td class="en">Will they…?</td><td>Yes, they <b>will</b>. / No, they <b>won't</b>.</td></tr>
+<tr><td class="en">You're going to…,</td><td><b>aren't you?</b> (frase sì → tag no)</td></tr>
+<tr><td class="en">They aren't going to…,</td><td><b>are they?</b> (frase no → tag sì)</td></tr>
+<tr><td class="en">He will win…,</td><td><b>won't he?</b></td></tr>
+<tr><td class="en">I'm going to… / I'm not going to…</td><td><b>So am I.</b> (anch'io) / <b>Neither am I.</b> (neanch'io)</td></tr></table>
+<p style="margin:6px 0 0">Nella risposta si ripete l'ausiliare della domanda (am / is / are oppure will), mai do.</p>`,
+ jobs:`<h3>Ripassa · i lavori (p. 99)</h3><table><tr><th>lavoro</th><th>che cosa fa</th></tr>
+<tr><td class="en">surgeon</td><td>chirurgo: operates on the human body</td></tr>
+<tr><td class="en">vet</td><td>veterinario: takes care of animals</td></tr>
+<tr><td class="en">architect</td><td>architetto: designs buildings</td></tr>
+<tr><td class="en">firefighter</td><td>vigile del fuoco: extinguishes fires</td></tr>
+<tr><td class="en">accountant</td><td>commercialista, contabile: prepares financial reports</td></tr>
+<tr><td class="en">lawyer</td><td>avvocato: represents clients in court</td></tr>
+<tr><td class="en">engineer</td><td>ingegnere: designs machines or structures</td></tr>
+<tr><td class="en">cook / chef</td><td>cuoco / chef: prepares meals</td></tr>
+<tr><td class="en">mechanic</td><td>meccanico: repairs cars</td></tr>
+<tr><td class="en">electrician</td><td>elettricista: installs electrical equipment</td></tr>
+<tr><td class="en">scientist</td><td>scienziato: conducts research</td></tr></table>`,
+ jobsit:`<h3>Ripassa · altri lavori (pp. 99 e 106)</h3><table><tr><th>in inglese</th><th>in italiano</th></tr>
+<tr><td class="en">teacher · waiter · nurse · dentist</td><td>insegnante · cameriere · infermiere · dentista</td></tr>
+<tr><td class="en">secretary · personal trainer</td><td>segretario · allenatore personale</td></tr>
+<tr><td class="en">fashion designer · hairdresser</td><td>stilista · parrucchiere</td></tr>
+<tr><td class="en">tour guide · flight attendant</td><td>guida turistica · assistente di volo</td></tr>
+<tr><td class="en">bricklayer · carpenter</td><td>muratore · falegname</td></tr>
+<tr><td class="en">police officer · pilot · journalist</td><td>poliziotto · pilota · giornalista</td></tr>
+<tr><td class="en">psychologist · physiotherapist · manager</td><td>psicologo · fisioterapista · dirigente</td></tr></table>`,
+ qual:`<h3>Ripassa · le qualità (p. 99)</h3><table><tr><th>in inglese</th><th>in italiano</th></tr>
+<tr><td class="en">precise · punctual · patient</td><td>preciso · puntuale · paziente</td></tr>
+<tr><td class="en">skilful · competent · qualified</td><td>abile · competente · qualificato (con il titolo giusto)</td></tr>
+<tr><td class="en">enterprising · innovative · imaginative</td><td>intraprendente · innovativo · fantasioso, creativo</td></tr>
+<tr><td class="en">flexible · practical · efficient</td><td>flessibile · pratico · efficiente</td></tr></table>`,
+ work:`<h3>Ripassa · the world of work (p. 102)</h3><table><tr><th>parola</th><th>significato</th></tr>
+<tr><td class="en">job</td><td>un lavoro, un posto (si conta: <i>a job, two jobs</i>)</td></tr>
+<tr><td class="en">work</td><td>il lavoro, la fatica (non si conta: niente <i>a</i>)</td></tr>
+<tr><td class="en">wage</td><td>paga settimanale, a ore</td></tr>
+<tr><td class="en">salary</td><td>stipendio mensile o annuale</td></tr>
+<tr><td class="en">employer</td><td>datore di lavoro (chi assume)</td></tr>
+<tr><td class="en">employee</td><td>dipendente (chi è assunto)</td></tr>
+<tr><td class="en">apply for</td><td>fare domanda per un lavoro</td></tr></table>`,
+ coll:`<h3>Ripassa · job + … (p. 102)</h3><table>
+<tr><td class="en">well-paid / low-paid job</td><td>lavoro ben pagato / mal pagato</td></tr>
+<tr><td class="en">part-time / full-time job</td><td>lavoro part-time / a tempo pieno</td></tr>
+<tr><td class="en">nine-to-five job</td><td>lavoro d'ufficio, dalle 9 alle 5</td></tr>
+<tr><td class="en">summer / temporary job</td><td>lavoro estivo / temporaneo</td></tr>
+<tr><td class="en">apply for a job · have a job interview</td><td>fare domanda · fare un colloquio</td></tr></table>`,
+ phr:`<h3>Ripassa · phrasal verbs e modi di dire (pp. 100 e 106)</h3><table>
+<tr><td class="en">take up a job / a career</td><td>iniziare un lavoro, una carriera</td></tr>
+<tr><td class="en">carry out a task</td><td>svolgere un compito</td></tr>
+<tr><td class="en">follow in someone's footsteps</td><td>seguire le orme di qualcuno, fare lo stesso lavoro</td></tr>
+<tr><td class="en">do a good / bad job</td><td>fare bene / male un lavoro</td></tr>
+<tr><td class="en">make a living</td><td>guadagnarsi da vivere</td></tr>
+<tr><td class="en">do a paper round</td><td>consegnare i giornali a domicilio</td></tr></table>`
+};
+
+/* ═══════════ gli esercizi ═══════════ */
+const EX = [
+
+/* ── VOCABULARY ── */
+{id:"v1", sec:"V", tipo:"mc", teo:["jobs"], tit:"Exercise 1 · Who does it?",
+ ins:"Which job is it?", it:"Come gli esercizi 2 e 3 di p. 99.",
+ items:[
+  {q:"This person operates on the human body.", o:["scientist","surgeon","mechanic"], ok:1, why:"surgeon = chirurgo."},
+  {q:"This person takes care of animals.", o:["vet","nurse","chef"], ok:0, why:"vet = veterinario."},
+  {q:"This person designs buildings.", o:["engineer","electrician","architect"], ok:2, why:"architect = architetto. L'engineer progetta macchine e strutture.", tr:{0:"L'engineer progetta macchine e strutture. Gli edifici li progetta l'architect."}},
+  {q:"This person extinguishes fires.", o:["firefighter","police officer","pilot"], ok:0, why:"firefighter = vigile del fuoco."},
+  {q:"This person prepares financial reports.", o:["lawyer","accountant","manager"], ok:1, why:"accountant = commercialista, contabile."},
+  {q:"This person represents clients in court.", o:["accountant","journalist","lawyer"], ok:2, why:"lawyer = avvocato. Court = tribunale."},
+  {q:"This person designs machines or structures.", o:["engineer","architect","mechanic"], ok:0, why:"engineer = ingegnere.", tr:{2:"Il mechanic ripara le auto, non le progetta."}},
+  {q:"This person prepares meals.", o:["waiter","cook","surgeon"], ok:1, why:"cook / chef = cuoco. Il waiter porta i piatti al tavolo.", tr:{0:"Il waiter (cameriere) porta i piatti, non li cucina."}},
+  {q:"This person repairs cars.", o:["electrician","engineer","mechanic"], ok:2, why:"mechanic = meccanico."},
+  {q:"This person installs electrical equipment.", o:["electrician","scientist","carpenter"], ok:0, why:"electrician = elettricista."},
+  {q:"This person conducts research in a particular field.", o:["teacher","scientist","dentist"], ok:1, why:"scientist = scienziato. Research = ricerca."}]},
+
+{id:"v2", sec:"V", tipo:"typ", teo:["jobsit","jobs"], tit:"Exercise 2 · Spell the job",
+ ins:"Write the job. The first letters help you.", it:"Come l'esercizio 1 di p. 99 e l'esercizio 1 del Test yourself.",
+ items:[
+  {q:"t _ _ c h _ (insegnante) → ___", a:["teacher"]},
+  {q:"w a _ t _ r (cameriere) → ___", a:["waiter"]},
+  {q:"n _ r _ e (infermiere) → ___", a:["nurse"]},
+  {q:"d e n _ _ _ t (dentista) → ___", a:["dentist"]},
+  {q:"s _ c r _ t _ _ y (segretario) → ___", a:["secretary"], tr:{"secretery":"Quasi: secretary, con la a: secret-a-ry."}},
+  {q:"Martin is a f… d…. He creates really trendy clothes. → ___", a:["fashion designer"]},
+  {q:"Emma is a p…. She flies an airplane. → ___", a:["pilot"]},
+  {q:"Zara is a j…. She works for a famous magazine. → ___", a:["journalist"]},
+  {q:"Meg is an a…. She works in an office and deals with different areas of business. → ___", a:["accountant"]},
+  {q:"Luke is a v…. He looks after animals. → ___", a:["vet"]}]},
+
+{id:"v3", sec:"V", tipo:"mc", qbase:true, teo:["jobsit"], tit:"Exercise 3 · Jobs in English",
+ ins:"How do you say it in English?", it:"I lavori del box dell'esercizio 4 di p. 99.",
+ items:[
+  {q:"muratore", o:["carpenter","bricklayer","mechanic"], ok:1, why:"bricklayer = muratore (brick = mattone)."},
+  {q:"falegname", o:["carpenter","hairdresser","engineer"], ok:0, why:"carpenter = falegname."},
+  {q:"parrucchiere", o:["tour guide","hairdresser","fashion designer"], ok:1, why:"hairdresser = parrucchiere (hair = capelli)."},
+  {q:"assistente di volo", o:["pilot","flight attendant","tour guide"], ok:1, why:"flight attendant = assistente di volo. Il pilot guida l'aereo."},
+  {q:"guida turistica", o:["tour guide","manager","journalist"], ok:0, why:"tour guide = guida turistica."},
+  {q:"poliziotto", o:["firefighter","lawyer","police officer"], ok:2, why:"police officer = poliziotto."},
+  {q:"fisioterapista", o:["psychologist","physiotherapist","surgeon"], ok:1, why:"physiotherapist = fisioterapista. Lo psychologist è lo psicologo."},
+  {q:"dirigente, direttore", o:["manager","employee","secretary"], ok:0, why:"manager = dirigente."}]},
+
+{id:"v4", sec:"V", tipo:"mc", qbase:true, teo:["qual"], tit:"Exercise 4 · Qualities",
+ ins:"What does it mean?", it:"Gli aggettivi dell'esercizio 4 di p. 99.",
+ items:[
+  {q:"punctual", o:["puntuale","preciso","pratico"], ok:0, why:"punctual = puntuale, mai in ritardo."},
+  {q:"skilful", o:["abile","pieno","severo"], ok:0, why:"skilful = abile, bravo (skill = abilità)."},
+  {q:"enterprising", o:["efficiente","intraprendente","interessante"], ok:1, why:"enterprising = intraprendente, ha iniziativa."},
+  {q:"imaginative", o:["immaginario","fantasioso, creativo","paziente"], ok:1, why:"imaginative = fantasioso, pieno di idee."},
+  {q:"qualified", o:["qualificato","di qualità","competente"], ok:0, why:"qualified = qualificato, ha il titolo di studio per quel lavoro."},
+  {q:"patient", o:["paziente","malato","puntuale"], ok:0, why:"patient = paziente (che sa aspettare). Come nome è anche il paziente del medico."},
+  {q:"efficient", o:["sufficiente","efficiente","flessibile"], ok:1, why:"efficient = efficiente, lavora bene senza perdere tempo."},
+  {q:"flexible", o:["fragile","flessibile","felice"], ok:1, why:"flexible = flessibile, si adatta ai cambiamenti."}]},
+
+{id:"v5", sec:"V", tipo:"mc", teo:["qual"], tit:"Exercise 5 · Which quality?",
+ ins:"Which quality does the job require?", it:"Come l'esempio di p. 99: A fashion designer must be innovative and imaginative.",
+ items:[
+  {q:"A pilot must be ___: one small mistake can be dangerous.", o:["precise","enterprising","imaginative"], ok:0, why:"precise = preciso: niente errori."},
+  {q:"A tour guide must be ___: the group can't wait for him.", o:["innovative","punctual","practical"], ok:1, why:"punctual = puntuale."},
+  {q:"A fashion designer must be innovative and ___.", o:["patient","punctual","imaginative"], ok:2, why:"imaginative = fantasioso: inventa vestiti nuovi."},
+  {q:"A physiotherapist must be ___ with people who take a long time to get better.", o:["patient","efficient","enterprising"], ok:0, why:"patient = paziente: sa aspettare."}]},
+
+{id:"v6", sec:"V", tipo:"sel", box:["job","work","wage","salary","employer","employee","apply"], teo:["work"], tit:"Exercise 6 · The world of work",
+ ins:"Choose the correct word.", it:"Come l'esercizio 1 di p. 102 e l'esercizio 2 del Test yourself.",
+ items:[
+  {q:"The ___ sent Ava on a training course. (the owner of the company)", a:"employer", why:"employer = datore di lavoro.", tr:{employee:"employee è il dipendente. Il padrone dell'azienda è l'employer."}},
+  {q:"She is a government ___. (a worker)", a:"employee", why:"employee = dipendente.", tr:{employer:"employer è chi dà il lavoro. Chi lavora per lo Stato è un employee."}},
+  {q:"My ___ in the company involves a lot of effort. (my position)", a:"job", why:"job = il posto, il lavoro che fai.", tr:{work:"Qui c'è my e si parla del posto in azienda: job, che si può contare."}},
+  {q:"Being a nurse is hard ___. (effort)", a:"work", why:"work = lavoro come fatica: hard work.", tr:{job:"Qui non c'è a: è il lavoro come fatica, work, che non si conta."}},
+  {q:"What is the annual ___ for this management position?", a:"salary", why:"salary = stipendio annuale o mensile.", tr:{wage:"wage è la paga a settimana o a ore. Annual (all'anno) → salary."}},
+  {q:"The weekly ___ for a worker is often not very high.", a:"wage", why:"wage = paga settimanale.", tr:{salary:"salary è lo stipendio mensile o annuale. Weekly (alla settimana) → wage."}},
+  {q:"I'm going to ___ for that position as a manager.", a:"apply", why:"apply for = fare domanda per un lavoro."},
+  {q:"Susan's boss appreciates her ___ and thinks she is hard-working.", a:"work", why:"her work = il suo lavoro, quello che fa.", tr:{job:"Il capo apprezza quello che fa, il suo lavoro come impegno: work."}}]},
+
+{id:"v7", sec:"V", tipo:"mc", teo:["coll"], tit:"Exercise 7 · What kind of job?",
+ ins:"Choose the collocation with job for each sentence.", it:"Come l'esercizio 2 di p. 102.",
+ items:[
+  {q:"Every day Kyra starts work at 9 a.m. and finishes in the late afternoon.", o:["nine-to-five job","summer job","part-time job"], ok:0, why:"Dalle 9 alle 5, tutti i giorni: nine-to-five job."},
+  {q:"He works a lot and has little free time, but he earns a good salary.", o:["low-paid job","well-paid job","temporary job"], ok:1, why:"Guadagna bene: well-paid job."},
+  {q:"Daisy earns very little money.", o:["well-paid job","full-time job","low-paid job"], ok:2, why:"Guadagna poco: low-paid job."},
+  {q:"Maggie works at the hospital two days a week.", o:["part-time job","full-time job","nine-to-five job"], ok:0, why:"Solo due giorni a settimana: part-time job."},
+  {q:"Ian works for a local restaurant in the summer holidays.", o:["full-time job","summer job","well-paid job"], ok:1, why:"Solo d'estate: summer job."},
+  {q:"When I left college, I sent my CV and a cover letter to several companies.", o:["have a job interview","apply for a job","take up a job"], ok:1, why:"Mandare il CV = apply for a job."},
+  {q:"A few companies invited Harry to come and talk about why he wanted the job.", o:["apply for a job","have a job interview","do a paper round"], ok:1, why:"Andare a parlare con l'azienda = have a job interview."}]},
+
+{id:"v8", sec:"V", tipo:"mc", teo:["phr"], tit:"Exercise 8 · Phrasal verbs and idioms",
+ ins:"What does it mean?", it:"Box di p. 100 e esercizio 2 di p. 106.",
+ items:[
+  {q:"take up a career", o:["iniziare una carriera","lasciare una carriera","raccontare la carriera"], ok:0, why:"take up = iniziare (un lavoro, una carriera)."},
+  {q:"carry out a task", o:["portare via un compito","svolgere un compito","rifiutare un compito"], ok:1, why:"carry out = svolgere, eseguire."},
+  {q:"follow in your father's footsteps", o:["camminare dietro al papà","fare lo stesso lavoro del papà","andare a lavorare a piedi"], ok:1, why:"Seguire le orme: fare quello che ha fatto lui."},
+  {q:"She did a good job.", o:["Ha trovato un buon lavoro.","Ha fatto bene il suo lavoro.","Ha fatto un lavoro ben pagato."], ok:1, why:"do a good job = fare bene un lavoro."},
+  {q:"make a living", o:["guadagnarsi da vivere","fare una vita tranquilla","fare un soggiorno"], ok:0, why:"make a living = guadagnare i soldi per vivere."},
+  {q:"do a paper round", o:["scrivere un tema","consegnare i giornali","fare un giro di carta"], ok:1, why:"paper round = il giro di consegna dei giornali."}]},
+
+/* ── GRAMMAR ── */
+{id:"g1", sec:"G", tipo:"mc", fix:["adesso, in corso","futuro programmato"], teo:["pc"], tit:"Exercise 9 · Now or future?",
+ ins:"Present continuous: is it happening now or is it a future arrangement?", it:"Come l'esercizio 1 del File 26 A, p. 244. Cerca la parola di tempo.",
+ fixmsg:["Guarda la parola di tempo: indica il futuro.","Non c'è nessuna parola di futuro: succede adesso."],
+ items:[
+  {q:"What are you doing next summer? Have you got any plans?", ok:1, why:"next summer = futuro."},
+  {q:"Rick is in the kitchen. He's having a snack.", ok:0, why:"È in cucina adesso: azione in corso."},
+  {q:"'What time are they leaving?' 'In a few minutes.'", ok:1, why:"in a few minutes = tra pochi minuti: futuro."},
+  {q:"'What are you doing?' 'I'm writing an email.'", ok:0, why:"Lo sta facendo adesso."},
+  {q:"Mary's working at a supermarket at the moment.", ok:0, why:"at the moment = adesso."},
+  {q:"He's taking an exam next week.", ok:1, why:"next week = futuro programmato."}]},
+
+{id:"g2", sec:"G", tipo:"verb", teo:["pc"], tit:"Exercise 10 · Future arrangements",
+ ins:"Complete with the present continuous of the verbs in brackets.", it:"Come gli esercizi 2 e 4 del File 26 A, p. 245. Scrivi tutto quello che va nello spazio.",
+ items:[
+  {q:"We ___ (play) football this afternoon.", a:["are playing"], t:"pc", subj:"we", b:"play", ing:"playing", sig:"this afternoon"},
+  {q:"I ___ (leave) for Greece next Friday.", a:["am leaving"], t:"pc", subj:"i", b:"leave", ing:"leaving", sig:"next Friday"},
+  {q:"Betty and Alan ___ (visit) their grandparents next Sunday.", a:["are visiting"], t:"pc", subj:"they", b:"visit", ing:"visiting", sig:"next Sunday"},
+  {q:"My cousin ___ (come) over for the weekend.", a:["is coming"], t:"pc", subj:"he", b:"come", ing:"coming", sig:"for the weekend"},
+  {q:"Sandra ___ (meet) Jane for coffee at 11 a.m.", a:["is meeting"], t:"pc", subj:"she", b:"meet", ing:"meeting", sig:"at 11 a.m."},
+  {q:"___ (you / do) anything tomorrow afternoon?", a:["are you doing"], t:"pc", subj:"you", b:"do", ing:"doing", sig:"tomorrow afternoon", qn:true},
+  {q:"She ___ (not / come) to the party tonight.", a:["is not coming"], t:"pc", subj:"she", b:"come", ing:"coming", sig:"tonight", neg:true}]},
+
+{id:"g3", sec:"G", tipo:"mc", fix:["intenzione","azione programmata"], teo:["gt","pc"], tit:"Exercise 11 · Intention or arrangement?",
+ ins:"Is it an intention (be going to) or an arrangement (present continuous)?", it:"Come l'esercizio 1 del File 26 C, p. 248.",
+ fixmsg:["C'è be going to: è un'intenzione, non ancora organizzata.","È present continuous con una parola di tempo: è già organizzato."],
+ items:[
+  {q:"I'm meeting the manager at 3 o'clock.", ok:1, why:"Appuntamento con orario: azione programmata."},
+  {q:"I'm going to become a lawyer.", ok:0, why:"be going to: intenzione."},
+  {q:"We're going to the theatre tonight.", ok:1, why:"Attenzione: è il present continuous di go (going + to the theatre), con tonight. Azione programmata.", tr:{0:"Qui going non è seguito da un verbo: è il present continuous di go, «we're going to the theatre tonight». Azione programmata."}},
+  {q:"They're having a party next Saturday.", ok:1, why:"Present continuous + next Saturday: programmata."},
+  {q:"Pamela is going to study Chemistry.", ok:0, why:"is going to + study: intenzione."},
+  {q:"I'm going to learn to drive one day.", ok:0, why:"one day = un giorno, prima o poi: intenzione."}]},
+
+{id:"g4", sec:"G", tipo:"verb", teo:["gtform"], tit:"Exercise 12 · Be going to",
+ ins:"Complete with the correct form of be going to.", it:"Come l'esercizio 7 di p. 101 e l'esercizio 1 del File 26 B, p. 247.",
+ items:[
+  {q:"Aisha ___ (study) Law at university.", a:["is going to study"], t:"gt", subj:"she", b:"study"},
+  {q:"They ___ (look for) a new place to live after the summer holidays.", a:["are going to look for"], t:"gt", subj:"they", b:"look for"},
+  {q:"'___ (you / take up) acting?' 'Yes, I am.'", a:["are you going to take up"], t:"gt", subj:"you", b:"take up", qn:true},
+  {q:"Ted ___ (not choose) a job in health care.", a:["is not going to choose"], t:"gt", subj:"he", b:"choose", neg:true},
+  {q:"I ___ (go) to an art exhibition this weekend.", a:["am going to go","am going","am going to"], t:"gt", subj:"i", b:"go"},
+  {q:"My half-sister ___ (become) a pilot.", a:["is going to become"], t:"gt", subj:"she", b:"become"},
+  {q:"We ___ (not / help) you again.", a:["are not going to help"], t:"gt", subj:"we", b:"help", neg:true},
+  {q:"___ (you / cook) dinner?", a:["are you going to cook"], t:"gt", subj:"you", b:"cook", qn:true},
+  {q:"Sarah ___ (not / share) her biscuits.", a:["is not going to share"], t:"gt", subj:"she", b:"share", neg:true}]},
+
+{id:"g5", sec:"G", tipo:"mc", fix:["previsione / opinione","decisione del momento","promessa","offerta"], teo:["will"], tit:"Exercise 13 · Why will?",
+ ins:"Why do we use will here?", it:"Come l'esercizio 4 del Test yourself (PB, SD, PRO, O).",
+ fixmsg:["C'è una parola come expect, think, believe, sure? Allora è una previsione.","Decide adesso, perché è appena successo qualcosa.","C'è promise, oppure assicura che lo farà sempre.","Si offre di fare qualcosa per l'altro."],
+ items:[
+  {q:"She expects she'll receive a rise in salary.", ok:0, why:"expects = si aspetta: previsione."},
+  {q:"This bag is very heavy. I'll ask Dad to help me carry it.", ok:1, why:"Si accorge ora che la borsa è pesante e decide."},
+  {q:"I'm a good cook. I'll teach you how to cook delicious meals.", ok:3, why:"Si offre di insegnare: offerta."},
+  {q:"Don't be afraid! We'll always stand by you.", ok:2, why:"Ti staremo sempre vicino: promessa."},
+  {q:"I think green jobs will interest young generations.", ok:0, why:"I think: opinione."},
+  {q:"The phone is ringing. I'll answer it.", ok:1, why:"Squilla adesso: decisione del momento."},
+  {q:"I promise I'll phone you this evening.", ok:2, why:"I promise: promessa."},
+  {q:"Those bags look heavy. I'll help you carry them.", ok:3, why:"Aiuto offerto: offerta."}]},
+
+{id:"g6", sec:"G", tipo:"verb", teo:["willform"], tit:"Exercise 14 · Will",
+ ins:"Complete with the correct form of will and the verbs in brackets.", it:"Come l'esercizio 5 di p. 103 e l'esercizio 4 del Test yourself.",
+ items:[
+  {q:"I think he ___ (apply for) the position of tour guide.", a:["will apply for"], t:"will", subj:"he", b:"apply for", sig:"I think"},
+  {q:"___ (robots / do) most jobs in 50 years?", a:["will robots do"], t:"will", subj:"robots", b:"do", sig:"una domanda sul futuro", qn:true},
+  {q:"I hope she ___ (not accept) that job because it's very hard and low-paid.", a:["will not accept"], t:"will", subj:"she", b:"accept", sig:"I hope", neg:true},
+  {q:"'I must write my CV.' 'I ___ (help) you!'", a:["will help"], t:"will", subj:"i", b:"help", sig:"un'offerta"},
+  {q:"She expects she ___ (receive) a rise in salary.", a:["will receive"], t:"will", subj:"she", b:"receive", sig:"expects"},
+  {q:"Don't be afraid! We ___ (always / stand) by you.", a:["will always stand"], t:"will", subj:"we", b:"stand", adv:"always", sig:"una promessa"},
+  {q:"I promise I ___ (not tell) anyone your secret.", a:["will not tell"], t:"will", subj:"i", b:"tell", sig:"I promise", neg:true}]},
+
+{id:"g7", sec:"G", tipo:"mc", teo:["prev"], tit:"Exercise 15 · Do you see it or think it?",
+ ins:"Choose be going to (you can see it) or will (you think it).", it:"Previsioni: come l'esercizio 1 del File 26 E e l'esercizio 5 del Test yourself.",
+ items:[
+  {q:"Look at that girl on her bicycle! She ___ fall off!", o:["is going to","will"], ok:0, why:"Look! La vedi: going to.", tr:{1:"C'è Look!: la prova è davanti agli occhi → going to."}},
+  {q:"I'm sure they ___ enjoy the party.", o:["are going to","will"], ok:1, why:"I'm sure: opinione → will.", tr:{0:"Non vedi niente, sei solo sicuro: è un'opinione → will."}},
+  {q:"We expect that our team ___ win the next World Cup.", o:["is going to","will"], ok:1, why:"expect: previsione che pensi → will.", tr:{0:"We expect = ci aspettiamo: è un'opinione → will."}},
+  {q:"There are black clouds in the sky. It looks like it ___ rain.", o:["is going to","will"], ok:0, why:"Nuvole nere: la prova → going to.", tr:{1:"Le nuvole nere si vedono: c'è la prova → going to."}},
+  {q:"Look! They're closing the gate. We ___ miss the plane.", o:["are going to","will"], ok:0, why:"Il cancello si sta chiudendo: lo vedi → going to.", tr:{1:"Vedi il cancello che si chiude: prova adesso → going to."}},
+  {q:"Experts believe that green jobs ___ become the jobs of the future.", o:["are going to","will"], ok:1, why:"believe: opinione → will.", tr:{0:"Gli esperti credono: è un'opinione → will."}},
+  {q:"It's very windy! It ___ be a cold day.", o:["is going to","will"], ok:0, why:"Il vento c'è adesso: prova → going to.", tr:{1:"Senti il vento adesso: c'è la prova → going to."}},
+  {q:"'Do you feel ready for the interview?' 'No, I don't think I ___ get the job.'", o:["am going to","will"], ok:1, why:"I don't think … will.", tr:{0:"Dopo I think / I don't think si usa will."}},
+  {q:"Look out! You ___ fall off your bike!", o:["are going to","will"], ok:0, why:"Look out! = attento: lo vedi succedere → going to.", tr:{1:"Look out! Sta succedendo davanti a te → going to."}},
+  {q:"I think he ___ come back from Ibiza tomorrow.", o:["is going to","will"], ok:1, why:"I think → will.", tr:{0:"I think = è un'opinione → will."}}]},
+
+{id:"g8", sec:"G", tipo:"mc", teo:["dec"], tit:"Exercise 16 · Decided before or now?",
+ ins:"Choose be going to (decided before) or will (decided now).", it:"Decisioni: come l'esercizio 2 del File 26 E, p. 252, e l'esercizio 7 di p. 103.",
+ items:[
+  {q:"A: It's so hot in here! B: I ___ turn the air conditioning on.", o:["'m going to","'ll"], ok:1, why:"Decide adesso, appena sente il caldo → will.", tr:{0:"B decide in quel momento, dopo quello che ha detto A → will."}},
+  {q:"A: Your trousers are dirty. B: I know. I ___ wash them this afternoon.", o:["'m going to","'ll"], ok:0, why:"I know: l'aveva già deciso → going to.", tr:{1:"«I know» = lo so già, l'avevo deciso prima → going to."}},
+  {q:"A: Did you email Susan? B: Oh, I forgot! I ___ email her immediately.", o:["'m going to","'ll"], ok:1, why:"Se n'era dimenticato: decide adesso → will.", tr:{0:"«I forgot»: se n'era dimenticato, quindi decide adesso → will."}},
+  {q:"A: Have you decided which dress to buy? B: Yes, I ___ buy the red one.", o:["'m going to","'ll"], ok:0, why:"Ha già deciso → going to.", tr:{1:"«Have you decided? Yes»: deciso prima → going to."}},
+  {q:"A: Why are you wearing your tennis shoes? B: I ___ play tennis.", o:["'m going to","'ll"], ok:0, why:"Si è già messo le scarpe: piano già deciso → going to.", tr:{1:"Ha già le scarpe da tennis: l'aveva deciso prima → going to."}},
+  {q:"What a mess! I ___ tidy up.", o:["'m going to","'ll"], ok:1, why:"Vede il disordine e decide adesso → will.", tr:{0:"Vede adesso il disordine e decide sul momento → will."}},
+  {q:"'What are your plans after secondary school?' 'I don't want to go to university, so I ___ work.'", o:["'m going to","'ll"], ok:0, why:"Plans = progetti: è un'intenzione → going to.", tr:{1:"Si parla di progetti (plans): intenzione già decisa → going to."}},
+  {q:"A: I'm hungry. B: I ___ make a sandwich for you.", o:["'m going to","'ll"], ok:1, why:"Offerta fatta sul momento → will.", tr:{0:"B si offre adesso, dopo aver sentito «I'm hungry» → will."}},
+  {q:"'I can't find my keys.' '___ help you look for them.'", o:["I'm going to","I'll"], ok:1, why:"Offerta del momento → will.", tr:{0:"È un'offerta fatta adesso → I'll."}}]},
+
+{id:"g9", sec:"G", tipo:"mc", c1:true, teo:["tre"], tit:"Exercise 17 · Three futures",
+ ins:"Choose the best form: present continuous, be going to or will.", it:"Come l'esercizio 2 di Revision and consolidation, p. 253, e il programma di Linda, p. 249.",
+ items:[
+  {q:"They ___ lunch at 'The Ambassador' today. Andrew booked the table weeks ago.", o:["are having","are going to have","will have"], ok:0, why:"Tavolo prenotato: già organizzato → present continuous.", tr:{1:"Il tavolo è prenotato: non è solo un'intenzione, è organizzato → present continuous.",2:"È prenotato da settimane, non deciso adesso → present continuous."}},
+  {q:"Relax. I ___ the cat to the vet for you.", o:["am taking","am going to take","'ll take"], ok:2, why:"Offerta fatta adesso → will.", tr:{0:"Non è un appuntamento fissato: si offre adesso → will.",1:"Non è un piano di prima: si offre adesso → will."}},
+  {q:"It's a competitive industry. I'm sure they ___ her a good salary.", o:["are offering","are going to offer","'ll offer"], ok:2, why:"I'm sure: opinione → will.", tr:{0:"I'm sure: è un'opinione → will.",1:"Non c'è una prova che si vede: è un'opinione (I'm sure) → will."}},
+  {q:"Ben and Kate have decided: one day they ___ a rescue dog.", o:["are adopting","are going to adopt","'ll adopt"], ok:1, why:"Deciso, ma «one day»: intenzione → going to.", tr:{0:"Non c'è una data, solo «one day»: è un'intenzione → going to.",2:"L'hanno già deciso prima → going to."}},
+  {q:"Linda's diary: Monday 6 p.m. – tennis with Matt. On Monday Linda ___ tennis with Matt.", o:["is playing","is going to play","will play"], ok:0, why:"Orario e accordo con Matt → present continuous.", tr:{1:"C'è l'orario e l'accordo con Matt: è organizzato → present continuous.",2:"È un impegno in agenda → present continuous."}},
+  {q:"Linda's diary: Tuesday – paint my nails. On Tuesday Linda ___ her nails.", o:["is painting","is going to paint","will paint"], ok:1, why:"Nessun accordo con altri: intenzione → going to.", tr:{0:"Non ha preso accordi con nessuno: è un'intenzione → going to.",2:"L'ha deciso prima, è scritto in agenda → going to."}},
+  {q:"Look at those dark clouds! It ___.", o:["is raining","is going to rain","will rain"], ok:1, why:"Nuvole: la prova → going to.", tr:{0:"Non piove ancora: sta per piovere → going to.",2:"Le nuvole si vedono: prova → going to."}},
+  {q:"I promise I ___ anyone your secret.", o:["am not telling","am not going to tell","won't tell"], ok:2, why:"I promise → will.", tr:{0:"È una promessa → won't.",1:"Con promise si usa will → won't."}},
+  {q:"We ___ on 1st July: we've got the plane tickets.", o:["are leaving","are going to leave","will leave"], ok:0, why:"Biglietti comprati: organizzato → present continuous.", tr:{1:"Hanno già i biglietti: è organizzato → present continuous.",2:"Hanno già i biglietti: è organizzato → present continuous."}},
+  {q:"Mark ___ 67 next year.", o:["is being","is going to be","will be"], ok:2, why:"Compiere gli anni è inevitabile → will.", tr:{0:"Non è un appuntamento: è una cosa che succede per forza → will.",1:"Non è un'intenzione di Mark: succede per forza → will."}}]},
+
+{id:"g10", sec:"G", tipo:"mc", c1:true, teo:["mod"], tit:"Exercise 18 · Careful with will",
+ ins:"Choose the correct sentence.", it:"Gli errori frequenti di p. 103 e l'esercizio 6 di p. 103.",
+ items:[
+  {q:"Mark ___ retire next year.", o:["will can","will be able to","is able"], ok:1, why:"can non ha il futuro: will be able to.", tr:{0:"Will e can non stanno insieme: will be able to.",2:"Manca will, e dopo able ci vuole to."}},
+  {q:"I ___ find a summer job.", o:["'ll have to","will must","must will"], ok:0, why:"must non ha il futuro: will have to.", tr:{1:"Will e must non stanno insieme: will have to.",2:"must non ha il futuro: will have to."}},
+  {q:"___ identify your strengths in the job interview?", o:["Will you can","Can you will","Will you be able to"], ok:2, why:"Will you be able to…? = Riuscirai a…?", tr:{0:"Will e can non stanno insieme: Will you be able to…?",1:"Will e can non stanno insieme: Will you be able to…?"}},
+  {q:"That company ___ mechanics with temporary contracts.", o:["won't employ","doesn't will employ","won't to employ"], ok:0, why:"won't + forma base.", tr:{1:"La negativa di will è won't, senza do.",2:"Dopo won't niente to."}},
+  {q:"Who ___ those clients in court next month?", o:["will represents","will represent","will to represent"], ok:1, why:"will + forma base, senza -s.", tr:{0:"Dopo will niente -s.",2:"Dopo will niente to."}},
+  {q:"Non credo che stasera pioverà.", o:["I think it won't rain tonight.","I don't think it will rain tonight.","I don't think it rains tonight."], ok:1, why:"I don't think … will.", tr:{0:"In inglese il no va su think: I don't think it will rain.",2:"Si parla del futuro: ci vuole will."}}]},
+
+{id:"g11", sec:"G", tipo:"mc", teo:["brevi"], tit:"Exercise 19 · Short answers and tags",
+ ins:"Choose the correct word.", it:"Come l'esercizio 2 del File 26 B e l'esercizio 4 del File 26 D.",
+ items:[
+  {q:"'Are you going to apply for a part-time job?' 'Yes, I ___.'", o:["am","do","will"], ok:0, why:"Are you…? → Yes, I am.", tr:{1:"La domanda è con are: si risponde con am, non con do.",2:"La domanda è con are: si risponde con am."}},
+  {q:"'Is Ted going to choose a job in health care?' 'No, he ___.'", o:["doesn't","isn't","won't"], ok:1, why:"Is he…? → No, he isn't.", tr:{0:"La domanda è con is: No, he isn't.",2:"La domanda è con is: No, he isn't."}},
+  {q:"'Will robots do most jobs in 50 years?' 'Yes, they ___.'", o:["do","are","will"], ok:2, why:"Will…? → Yes, they will.", tr:{0:"La domanda è con will: Yes, they will.",1:"La domanda è con will: Yes, they will."}},
+  {q:"'Will you be free tomorrow?' 'No, I ___.'", o:["won't","don't","'m not going"], ok:0, why:"Will you…? → No, I won't.", tr:{1:"La domanda è con will: No, I won't.",2:"La domanda è con will: No, I won't."}},
+  {q:"You're going to book the tickets, ___?", o:["don't you","aren't you","won't you"], ok:1, why:"Frase con are, affermativa → aren't you?", tr:{0:"Nella frase c'è are: il tag è aren't you?",2:"Nella frase c'è are, non will: aren't you?"}},
+  {q:"He will win the championship, ___?", o:["won't he","doesn't he","isn't he"], ok:0, why:"Frase con will → won't he?", tr:{1:"Nella frase c'è will: il tag è won't he?",2:"Nella frase c'è will: il tag è won't he?"}},
+  {q:"They aren't going to sell their flat, ___?", o:["aren't they","are they","do they"], ok:1, why:"Frase negativa → tag positivo: are they?", tr:{0:"La frase è già negativa: il tag è positivo, are they?",2:"Nella frase c'è are: are they?"}},
+  {q:"'I'm going to give a party for my birthday.' '___ am I.'", o:["So","Neither","Too"], ok:0, why:"Frase positiva → So am I (anch'io).", tr:{1:"Neither si usa per le frasi negative. Qui → So am I.",2:"Too va in fondo (I am too). Davanti a am I → So."}},
+  {q:"'I'm not going to help him.' '___ am I.'", o:["So","Neither","Too"], ok:1, why:"Frase negativa → Neither am I (neanch'io).", tr:{0:"La frase è negativa: Neither am I.",2:"La frase è negativa: Neither am I."}}]},
+
+{id:"g12", sec:"G", tipo:"tiles", teo:["gtform","willform","pc"], tit:"Exercise 20 · Build the sentence",
+ ins:"Put the pieces in order. There is one piece you don't need.", it:"Tocca i pezzi nell'ordine giusto: uno è di troppo.",
+ items:[
+  {it:"Hai intenzione di fare domanda per il lavoro?", t:["Are","you","going to","apply for","the job"], end:"?", x:["do"], tr:{do:"Con be going to la domanda si fa con are, non con do."}},
+  {it:"Non penso che lei avrà il lavoro.", t:["I","don't think","she","will","get","the job"], end:".", x:["won't"], tr:{"won't":"Si dice I don't think she will…: il no va su think."}},
+  {it:"Vediamo Jenny alle cinque (è già fissato).", t:["We're","meeting","Jenny","at five"], end:".", x:["will"], tr:{will:"È un appuntamento già fissato: present continuous, senza will."}},
+  {it:"Lui non ha intenzione di studiare legge.", t:["He","isn't","going to","study","Law"], end:".", x:["doesn't"], tr:{"doesn't":"Con be going to la negativa è isn't, non doesn't."}},
+  {it:"Riuscirai a venire domani?", t:["Will","you","be able to","come","tomorrow"], end:"?", x:["can"], tr:{can:"can non ha il futuro: will be able to."}},
+  {it:"Guarda le nuvole! Sta per piovere.", t:["Look at the clouds!","It's","going to","rain"], end:".", x:["will"], tr:{will:"Vedi le nuvole: c'è la prova → going to, non will."}}]},
+
+/* ── TEST YOURSELF ── */
+{id:"t1", sec:"T", tipo:"mc", teo:["tre","coll","phr"], tit:"Exercise 21 · A careers fair",
+ ins:"Choose the correct alternative.", it:"L'esercizio 7 del Test yourself, p. 106: grammatica e parole insieme.",
+ items:[
+  {q:"Our class ___ organise a careers fair. (we decided it last week)", o:["is going to","will"], ok:0, why:"Deciso prima: intenzione → going to.", tr:{1:"L'hanno già deciso: intenzione → going to."}},
+  {q:"We expect we ___ have a few speakers to talk about their jobs.", o:["are going to","will"], ok:1, why:"We expect: previsione → will.", tr:{0:"expect = ci aspettiamo: opinione → will."}},
+  {q:"Every student in the class has asked their ___.", o:["parents to come and talk about their works","parents to come and talk about their jobs"], ok:1, why:"I lavori dei genitori: jobs (si contano).", tr:{0:"work non si conta e non ha il plurale: i loro lavori = their jobs."}},
+  {q:"They are going to come in and ___ a presentation.", o:["take up","carry out"], ok:1, why:"carry out = svolgere, fare (un compito, una presentazione).", tr:{0:"take up vuol dire iniziare un lavoro. Fare una presentazione = carry out."}},
+  {q:"We are going to have a ___ nurse.", o:["qualified","flexible"], ok:0, why:"qualified nurse = infermiera con il titolo.", tr:{1:"Un'infermiera vera ha il titolo: qualified nurse."}},
+  {q:"…a flight ___, a human rights lawyer and a sustainable chef.", o:["attendant","designer"], ok:0, why:"flight attendant = assistente di volo."},
+  {q:"I am going to ask my mum to come too. I expect she ___ be the only clerk.", o:["will","is going to"], ok:0, why:"I expect → will.", tr:{1:"I expect: opinione → will."}},
+  {q:"She works in an office from 9 to 5: a good example of a ___ job.", o:["temporary","nine-to-five"], ok:1, why:"Dalle 9 alle 5 → nine-to-five job.", tr:{0:"temporary = temporaneo. Dalle 9 alle 5 → nine-to-five."}}]}
+];
+
+/* ═══════════ stato salvato ═══════════ */
+const KEY = "ing-unit9-futuro";
+let S = load();
+function load(){ try{ const o = JSON.parse(localStorage.getItem(KEY)||"null"); if(o && o.v && o.ok && o.st) return o; }catch(e){} return {v:{}, ok:{}, st:{}}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ═══════════ disegno ═══════════ */
+function sel(id, list){ return '<select id="'+id+'" onchange="tieni(this)" aria-label="scegli"><option value="">…</option>'+list.map(w=>'<option value="'+esc(w)+'">'+esc(w)+'</option>').join("")+'</select>'; }
+function tin(id){ return '<input class="tin" id="'+id+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="tieni(this)" aria-label="risposta">'; }
+function spk(t){ return '<button class="spk" onclick="leggi(this)" data-say="'+esc(t)+'" aria-label="Ascolta">🔊</button>'; }
+function plain(q){ return q.replace(/_{3}/g,"...").replace(/\s*\([^)]*\)/g,""); }
+function render(){
+  const SEC = {V:[], G:[], T:[]};
+  EX.forEach(E=>{
+    let h = '<div class="card" id="'+E.id+'"><div class="qnum">'+E.tit+' <span class="pt" id="pt_'+E.id+'">· '+E.items.length+' punti</span></div>'
+          + '<p class="ins">'+E.ins+'</p><p class="sub">'+E.it+'</p>';
+    if(E.box) h += '<div class="box">'+E.box.join(" · ")+'</div>';
+    if(E.fix) h += '<div class="box">'+E.fix.join(" · ")+'</div>';
+    h += '<div class="rows">';
+    E.items.forEach((r,i)=>{
+      const id = E.id+"_"+i;
+      h += '<div class="row" id="r_'+id+'"><div class="op"><span class="n">'+(i+1)+'.</span>';
+      if(E.tipo==="sel") h += r.q.replace("___", sel(id, E.box)) + spk(plain(r.q));
+      else if(E.tipo==="verb") h += r.q.replace("___", tin(id)) + spk(plain(r.q));
+      else if(E.tipo==="part") h += '<span class="base">'+r.b+'</span> → '+tin(id);
+      else if(E.tipo==="mc") h += (E.qbase ? '<span class="base">'+r.q+'</span>' : r.q.replace("___","<b>_____</b>")) + spk(plain(r.q));
+      else if(E.tipo==="typ") h += r.q.replace("___", tin(id)) + spk(plain(r.q));
+      else if(E.tipo==="tiles") h += r.it;
+      h += '</div>';
+      if(E.tipo==="mc"){
+        const opts = E.fix || r.o;
+        h += '<div class="opts '+(E.c1?"c1":((opts.length===2||opts.length===4)?"c2":""))+'" id="o_'+id+'">' + opts.map((o,k)=>'<button onclick="scegli(\''+id+'\','+k+')">'+o+'</button>').join("") + '</div>';
+      }
+      if(E.tipo==="tiles") h += '<div class="tline" id="tl_'+id+'"></div><div class="tpool" id="tp_'+id+'"></div><button class="clr" id="cl_'+id+'" onclick="clrK(\''+id+'\')">Ricomincia la frase</button>';
+      h += '<div class="fb" id="f_'+id+'"></div></div>';
+    });
+    h += '</div><div class="teo" id="teo_'+E.id+'"></div>'
+       + '<div class="acts"><button class="go" id="go_'+E.id+'" onclick="correggi(\''+E.id+'\')">Correggi</button>'
+       + '<button class="retry" id="rt_'+E.id+'" style="display:none" onclick="riprova(\''+E.id+'\')">Riprova quelli sbagliati</button></div>'
+       + '<div class="esito" id="es_'+E.id+'"></div></div>';
+    SEC[E.sec].push(h);
+  });
+  $("secV").innerHTML = SEC.V.join(""); $("secG").innerHTML = SEC.G.join(""); $("secT").innerHTML = SEC.T.join("");
+  EX.forEach(E=>{
+    E.items.forEach((r,i)=>{
+      const id = E.id+"_"+i;
+      if(E.tipo==="sel" || E.tipo==="verb" || E.tipo==="part" || E.tipo==="typ"){ const el = $(id); if(S.v[id]!=null) el.value = S.v[id]; if(el.tagName==="INPUT") el.addEventListener("keydown", function(e){ if(e.key==="Enter") this.blur(); }); }
+      if(E.tipo==="mc" && S.v[id]!=null){ const b = $("o_"+id).children[S.v[id]]; if(b) b.classList.add("sel"); }
+      if(E.tipo==="tiles") drawK(id);
+    });
+    if(S.st[E.id] && S.st[E.id].round>0) mostra(E.id);
+  });
+  riepilogo();
+}
+
+/* ═══════════ risposte ═══════════ */
+function tieni(el){ const E = exOf(el.id); if(S.ok[el.id]===true) return; S.v[el.id] = el.value; save(); }
+function exOf(id){ return EX.find(E=>id.indexOf(E.id+"_")===0); }
+function itemOf(id){ const E = exOf(id); return E.items[+id.split("_")[1]]; }
+function scegli(id,k){
+  if(S.ok[id]===true || bloccato(id)) return;
+  const box = $("o_"+id); Array.prototype.forEach.call(box.children,(b,i)=>b.classList.toggle("sel", i===k));
+  S.v[id] = k; save();
+}
+function bloccato(id){ return S.ok[id]===false && S.st[exOf(id).id] && S.st[exOf(id).id].attesa; }
+/* tessere */
+function tilesAll(r){ if(!r._all){ const all = r.t.concat(r.x||[]); r._all = all.slice().sort((a,b)=>(a.length*7+a.charCodeAt(0))%11 - (b.length*7+b.charCodeAt(0))%11); } return r._all; }
+function drawK(id){
+  const r = itemOf(id), all = tilesAll(r), line = Array.isArray(S.v[id]) ? S.v[id] : [];
+  const lock = S.ok[id]===true || bloccato(id);
+  $("tl_"+id).innerHTML = line.map((k,p)=>'<button class="tk" onclick="outK(\''+id+'\','+p+')"'+(lock?' disabled':'')+'>'+all[k]+'</button>').join("") + (line.length ? '<span class="tend">'+r.end+'</span>' : '');
+  let h = ""; all.forEach((w,k)=>{ if(line.indexOf(k)<0) h += '<button class="tk" onclick="inK(\''+id+'\','+k+')"'+(lock?' disabled':'')+'>'+w+'</button>'; });
+  $("tp_"+id).innerHTML = S.ok[id]===true ? "" : h;
+  const cl = $("cl_"+id); if(cl) cl.style.display = lock ? "none" : "";
+}
+function inK(id,k){ if(S.ok[id]===true || bloccato(id)) return; const l = Array.isArray(S.v[id]) ? S.v[id] : []; l.push(k); S.v[id] = l; save(); drawK(id); }
+function outK(id,p){ if(S.ok[id]===true || bloccato(id)) return; const l = S.v[id]; l.splice(p,1); save(); drawK(id); }
+function clrK(id){ if(S.ok[id]===true || bloccato(id)) return; S.v[id] = []; save(); drawK(id); }
+
+/* ═══════════ correzione ═══════════ */
+function valuta(E, r, id){
+  const v = S.v[id];
+  if(E.tipo==="sel"){
+    if(!v) return {vuoto:true};
+    return v===r.a ? {ok:true} : {msg:(r.tr && r.tr[v]) || "Non è la parola giusta: guarda nella tabella qui sotto che cosa vuol dire.", giusta:r.a, why:r.why};
+  }
+  if(E.tipo==="mc"){
+    if(v==null) return {vuoto:true};
+    const opts = E.fix || r.o;
+    const FIX = ["Been vuol dire andato e tornato. Qui è già tornato, o è ancora là?","Gone vuol dire che è ancora là. Qui è ancora là, o è già tornato?"];
+    return v===r.ok ? {ok:true} : {msg:(r.tr && r.tr[v]) || (E.fixmsg ? E.fixmsg[v] : (E.defmsg || "Non è giusta: rileggi la regola qui sotto.")), giusta:opts[r.ok], why:r.why};
+  }
+  if(E.tipo==="part"){
+    const a = nz(v); if(!a) return {vuoto:true};
+    if(a===r.pp || (r.alt||[]).indexOf(a)>=0 || (r.b==="go" && a==="been")) return {ok:true};
+    let m = null;
+    if(r.tr && r.tr[a]) m = r.tr[a];
+    else if(a===r.b) m = "Questa è la forma base. Ti serve la terza colonna.";
+    else if(a===r.ps && r.ps!==r.pp) m = "Questa è la seconda colonna, il past simple. Il participio è la terza: "+r.b+" – "+r.ps+" – "+r.pp+".";
+    else if(!r.reg && (a===r.b+"ed" || a===r.b+"d")) m = "«"+r.b+"» è irregolare: "+r.b+" – "+r.ps+" – "+r.pp+".";
+    else if(lev(a,r.pp)<=1) m = "Quasi: controlla le lettere.";
+    return {msg:m || "Non è il participio giusto.", giusta:r.b+" – "+r.ps+" – "+r.pp};
+  }
+  if(E.tipo==="typ"){
+    const a = nz(v); if(!a) return {vuoto:true};
+    const acc = r.a.map(nz), pre = nz(r.q.split("___")[0]);
+    if(acc.indexOf(a)>=0 || (pre && acc.some(x=>a===pre+" "+x))) return {ok:true};
+    let m = (r.tr && r.tr[a]) || null;
+    if(!m && E.diag==="comp") m = diagnose(r.base, r.want, a);
+    if(!m && E.diag==="adv") m = diagAdv(r, a);
+    if(!m && acc.some(x=>lev(a,x)<=1)) m = "Quasi: controlla le lettere.";
+    return {msg:m || "Non è giusto: rileggi la regola qui sotto.", giusta:r.a[0]};
+  }
+  if(E.tipo==="verb"){
+    const a = nz(v); if(!a) return {vuoto:true};
+    if(r.a.indexOf(a)>=0) return {ok:true};
+    const pre = nz(r.q.split("___")[0]);
+    if(pre && r.a.some(x=>a===pre+" "+x)) return {ok:true};
+    return {msg:diagVerb(r,a) || "Non è giusto.", giusta:r.a[0]};
+  }
+  if(E.tipo==="tiles"){
+    const line = Array.isArray(v) ? v : []; if(!line.length) return {vuoto:true};
+    const all = tilesAll(r), got = line.map(k=>all[k]);
+    const same = (x)=> x.join(" ").toLowerCase()===got.join(" ").toLowerCase();
+    if(same(r.t) || (r.alt||[]).some(same)) return {ok:true};
+    const extra = (r.x||[]).filter(x=>got.indexOf(x)>=0);
+    let m;
+    if(extra.length) m = r.tr[extra[0]];
+    else if(got.length<r.t.length) m = "Mancano dei pezzi.";
+    else m = "L'ordine non è giusto.";
+    return {msg:m, giusta:r.t.join(" ")+r.end};
+  }
+}
+/* perché è sbagliato un verbo tra parentesi (futuro) */
+function beOf(subj){ return subj==="i" ? "am" : (["he","she","it"].indexOf(subj)>=0 ? "is" : "are"); }
+function diagVerb(r, a){
+  const tok = a.split(" "), be = beOf(r.subj);
+  const hasWill = /\bwill\b/.test(a), hasGoing = /\bgoing to\b/.test(a);
+  const base = r.b.split(" ")[0], hasBe = /\b(am|is|are)\b/.test(a);
+  const hasDo = /\b(does|did|doesn't|don't)\b/.test(a) || (base!=="do" && /\bdo\b/.test(a));
+  if(r.t==="pc"){
+    if(hasWill) return "È già organizzato («"+r.sig+"»): present continuous, am / is / are + -ing, senza will.";
+    if(hasGoing) return "È già organizzato («"+r.sig+"»): basta il present continuous, "+be+" "+r.ing+".";
+    if(hasDo) return "Nel present continuous non si usa do: "+be+" + "+r.ing+".";
+    if(!hasBe) return "Manca "+be+": il present continuous è am / is / are + -ing.";
+    if(!new RegExp("\\b"+be+"\\b").test(a)) return "Con questo soggetto ci vuole "+be+": "+be+" "+r.ing+".";
+    if(r.neg && !/\bnot\b/.test(a)) return "La frase è negativa: "+be+" not (oppure "+(be==="am"?"'m not":be+"n't")+") + "+r.ing+".";
+    if(r.qn && tok[0]!==be) return "Nella domanda "+be+" va prima del soggetto: "+be.charAt(0).toUpperCase()+be.slice(1)+" "+r.subj+" "+r.ing+"…?";
+    if(a.indexOf(r.ing)<0) return "Manca il verbo in -ing: "+r.b+" → "+r.ing+".";
+  } else if(r.t==="gt"){
+    if(hasWill) return "Qui serve be going to, non will: "+be+" going to + "+r.b+".";
+    if(hasDo) return "Con be going to non si usa do: "+(r.neg ? be+" not going to" : be+" … going to")+".";
+    if(!hasBe) return "Manca "+be+": be going to è am / is / are + going to + forma base.";
+    if(!new RegExp("\\b"+be+"\\b").test(a)) return "Con questo soggetto ci vuole "+be+": "+be+" going to.";
+    if(!hasGoing) return /\bgoing\b/.test(a) ? "Dopo going ci vuole to: going to + forma base." : "Manca going to.";
+    if(r.neg && !/\bnot\b/.test(a)) return "La frase è negativa: "+be+" not going to (oppure "+(be==="am"?"'m not":be+"n't")+" going to).";
+    if(/\bgoing to not\b/.test(a)) return "not va dopo am / is / are: "+be+" not going to "+r.b+".";
+    if(r.qn && tok[0]!==be) return "Nella domanda "+be+" va prima del soggetto: "+be.charAt(0).toUpperCase()+be.slice(1)+" "+r.subj+" going to "+r.b+"?";
+    const dopo = a.split("going to ")[1]||"";
+    if(dopo && dopo.indexOf(base)<0 && /^\w+(ing|s|ed)\b/.test(dopo)) return "Dopo going to ci vuole la forma base: "+r.b+".";
+    if(dopo && dopo.split(" ")[0]!==base) return "Dopo going to ci vuole la forma base del verbo: "+r.b+".";
+  } else if(r.t==="will"){
+    if(hasGoing) return "C'è «"+r.sig+"»: qui serve will, non going to.";
+    if(!hasWill) return "Manca will"+(r.neg ? " not (won't)" : " ('ll)")+": soggetto + will + forma base.";
+    if(r.neg && !/\bwill not\b/.test(a)) return /\bnot will\b/.test(a) ? "L'ordine è will not (won't) + verbo." : "La frase è negativa: won't (will not) + forma base.";
+    if(r.qn && tok[0]!=="will") return "Nella domanda will va prima del soggetto: Will "+r.subj+" "+r.b+"…?";
+    if(hasDo) return "Con will non si usa do: "+(r.neg ? "won't " : "will ")+r.b+".";
+    if(/\bwill to\b/.test(a)) return "Dopo will niente to: will "+r.b+".";
+    if(r.adv){
+      if(a.indexOf(r.adv)<0) return "Manca «"+r.adv+"»: va tra will e il verbo.";
+      if(!new RegExp("\\bwill "+r.adv+"\\b").test(a)) return "«"+r.adv+"» va tra will e il verbo: will "+r.adv+" "+r.b+".";
+    }
+    if(new RegExp("\\b"+base+"(s|es|ed|ing)\\b").test(a) || (base==="apply" && /\bapplies\b/.test(a))) return "Dopo will il verbo resta alla forma base: "+r.b+", senza -s, -ed o -ing.";
+    if(a.indexOf(base)<0) return "Manca il verbo: will + "+r.b+".";
+  }
+  if(r.b.indexOf(" ")>0 && a.indexOf(r.b)<0 && a.indexOf(base)>=0) return "Il verbo è «"+r.b+"»: non dimenticare «"+r.b.split(" ").slice(1).join(" ")+"».";
+  if(r.a.some(x=>lev(a,x)<=1)) return "Quasi: controlla le lettere.";
+  return null;
+}
+function correggi(eid){
+  const E = EX.find(x=>x.id===eid);
+  const st = S.st[eid] || (S.st[eid] = {round:0, first:null});
+  let vuote = 0;
+  E.items.forEach((r,i)=>{ const id = eid+"_"+i; if(S.ok[id]!==true && valuta(E,r,id).vuoto) vuote++; });
+  const btn = $("go_"+eid);
+  if(vuote && !btn.dataset.armed){ btn.dataset.armed = "1"; btn.textContent = (vuote===1?"1 risposta vuota":vuote+" risposte vuote")+": tocca di nuovo"; return; }
+  delete btn.dataset.armed;
+  st.round++; st.attesa = true;
+  let ok = 0;
+  E.items.forEach((r,i)=>{
+    const id = eid+"_"+i;
+    if(S.ok[id]===true){ ok++; return; }
+    const res = valuta(E,r,id);
+    S.ok[id] = !!res.ok; if(res.ok) ok++;
+    S.why = S.why || {}; S.why[id] = res.ok ? null : res;
+  });
+  if(st.first==null) st.first = [ok, E.items.length];
+  save(); mostra(eid); riepilogo();
+}
+function mostra(eid){
+  const E = EX.find(x=>x.id===eid), st = S.st[eid];
+  let sbagliati = 0;
+  E.items.forEach((r,i)=>{
+    const id = eid+"_"+i, row = $("r_"+id), f = $("f_"+id);
+    row.classList.remove("y","n");
+    if(S.ok[id]===true){
+      row.classList.add("y"); f.className = "fb on y"; f.innerHTML = "✓ Giusto";
+      blocca(E,id,true);
+    } else if(S.ok[id]===false && st.attesa){
+      sbagliati++;
+      const res = (S.why && S.why[id]) || valuta(E,r,id);
+      row.classList.add("n");
+      let h = res.vuoto ? "<b>— Non hai risposto.</b>" : "<b>✗ "+res.msg+"</b>";
+      if(st.round>=2 && res.giusta) h += '<div class="giusta">Risposta giusta: '+res.giusta+(res.why ? ' — <span style="font-weight:400">'+res.why+'</span>' : '')+'</div>';
+      f.className = "fb on n"; f.innerHTML = h;
+      blocca(E,id,false);
+    } else {
+      f.className = "fb"; f.innerHTML = "";
+    }
+  });
+  const teo = $("teo_"+eid);
+  if(sbagliati){ teo.innerHTML = E.teo.map(k=>TEO[k]).join("<hr style='border:none;border-top:1px dashed #EBD9AE;margin:12px 0'>"); teo.className = "teo on"; }
+  else { teo.className = "teo"; teo.innerHTML = ""; }
+  $("go_"+eid).style.display = (sbagliati && st.attesa) ? "none" : (allOk(E) ? "none" : "");
+  $("go_"+eid).textContent = "Correggi";
+  $("rt_"+eid).style.display = (sbagliati && st.attesa) ? "" : "none";
+  const es = $("es_"+eid);
+  if(st.first){
+    const f = st.first;
+    es.className = "esito "+(allOk(E) ? "y" : "n");
+    es.innerHTML = allOk(E) ? "✓ Esercizio completato. Al primo tentativo: "+f[0]+" su "+f[1]+"."
+                 : (st.attesa ? "Al primo tentativo: "+f[0]+" su "+f[1]+". Leggi la regola qui sopra, poi tocca Riprova."
+                              : "Riprova quelli rimasti vuoti, poi tocca Correggi.");
+    $("pt_"+eid).textContent = "· "+f[0]+" su "+f[1];
+  }
+}
+function allOk(E){ return E.items.every((r,i)=>S.ok[E.id+"_"+i]===true); }
+function blocca(E,id,giusto){
+  if(E.tipo==="sel" || E.tipo==="verb" || E.tipo==="part" || E.tipo==="typ"){
+    const el = $(id); el.classList.remove("sok","sko"); el.classList.add(giusto ? "sok" : "sko");
+    if(el.tagName==="SELECT") el.disabled = true; else el.readOnly = true;
+  }
+  if(E.tipo==="mc"){
+    const box = $("o_"+id); box.classList.add("locked");
+    const v = S.v[id], r = itemOf(id);
+    Array.prototype.forEach.call(box.children,(b,k)=>{ b.classList.remove("sel","right","wrong"); if(giusto && k===r.ok) b.classList.add("right"); if(!giusto && k===v) b.classList.add("wrong"); });
+  }
+  if(E.tipo==="tiles"){ $("tl_"+id).className = "tline "+(giusto ? "okk" : "kko"); drawK(id); }
+}
+function riprova(eid){
+  const E = EX.find(x=>x.id===eid), st = S.st[eid];
+  st.attesa = false;
+  E.items.forEach((r,i)=>{
+    const id = eid+"_"+i;
+    if(S.ok[id]===true) return;
+    delete S.ok[id]; delete S.v[id];
+    const row = $("r_"+id); row.classList.remove("y","n");
+    if(E.tipo==="sel" || E.tipo==="verb" || E.tipo==="part" || E.tipo==="typ"){ const el = $(id); el.value = ""; el.classList.remove("sok","sko"); el.disabled = false; el.readOnly = false; }
+    if(E.tipo==="mc"){ const box = $("o_"+id); box.classList.remove("locked"); Array.prototype.forEach.call(box.children,b=>b.classList.remove("sel","right","wrong")); }
+    if(E.tipo==="tiles"){ $("tl_"+id).className = "tline"; drawK(id); }
+    const f = $("f_"+id); f.className = "fb"; f.innerHTML = "";
+  });
+  save();
+  $("rt_"+eid).style.display = "none"; $("go_"+eid).style.display = "";
+  $("es_"+eid).className = "esito"; $("es_"+eid).innerHTML = "Riprova quelli rimasti vuoti. La regola resta qui sopra.";
+}
+function riepilogo(){
+  let righe = "", tot = 0, n = 0, fatti = 0;
+  EX.forEach(E=>{
+    const st = S.st[E.id], f = st && st.first;
+    let v = '<span class="v">da fare</span>';
+    if(f){ fatti++; tot += f[0]; n += f[1]; const p = f[0]/f[1];
+      v = p>=0.75 ? '<span class="v ok">capito</span>' : (p>=0.5 ? '<span class="v mid">quasi</span>' : '<span class="v ko">da ripassare</span>'); }
+    righe += '<tr><td>'+E.tit.replace(/^Exercise /,"")+'</td><td class="c">'+(f ? f[0]+" su "+f[1] : "–")+'</td><td class="c">'+v+'</td></tr>';
+  });
+  $("sum").innerHTML = '<div class="qnum">Risultato al primo tentativo</div>'
+    + (fatti ? '<div style="font-size:17px;font-weight:700">'+tot+' su '+n+' ('+Math.round(tot/n*100)+'%) · esercizi fatti: '+fatti+' su '+EX.length+'</div>' : '<div style="font-size:16px">Ancora nessun esercizio corretto.</div>')
+    + '<table>'+righe+'</table><div style="font-size:14px;color:var(--soft)">capito = almeno 3 su 4 giusti al primo tentativo.</div>';
+}
+function ricomincia(){ if(!confirm("Cancellare tutte le risposte e ricominciare?")) return; S = {v:{}, ok:{}, st:{}}; save(); render(); window.scrollTo(0,0); }
+
+/* ═══════════ voce inglese ═══════════ */
+let voEn = null, parlaBtn = null, warmed = false;
+function pickVoice(){ const vs = window.speechSynthesis ? speechSynthesis.getVoices() : []; voEn = vs.find(v=>v.lang==="en-GB") || vs.find(v=>/^en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; }
+if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function warmUp(){ if(warmed || !window.speechSynthesis) return; warmed = true; try{ const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); }catch(e){} }
+document.addEventListener("touchstart", warmUp, {once:true});
+document.addEventListener("click", warmUp, {once:true});
+function leggi(btn){
+  if(!window.speechSynthesis) return;
+  const era = parlaBtn; try{ speechSynthesis.cancel(); }catch(e){}
+  if(parlaBtn){ parlaBtn.classList.remove("on"); parlaBtn = null; }
+  if(era===btn) return;
+  const u = new SpeechSynthesisUtterance(String(btn.getAttribute("data-say")||"").replace(/[‘’]/g,"'"));
+  u.lang = "en-GB"; u.rate = 0.85; if(voEn) u.voice = voEn;
+  u.onend = u.onerror = ()=>{ btn.classList.remove("on"); if(parlaBtn===btn) parlaBtn = null; };
+  parlaBtn = btn; btn.classList.add("on"); speechSynthesis.speak(u);
+}
+
+render();
+</script>
+</body>
+</html>
