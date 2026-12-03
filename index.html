@@ -274,10 +274,13 @@ const GH = {
 };
 /* ═════════════════════════════════════════════════════════ */
 
-const APPVER = "60";   /* si vede in fondo alla pagina: serve a capire quale versione e online */
+const APPVER = "61";   /* si vede in fondo alla pagina: serve a capire quale versione e online */
 const SUBJECTS = ["Inglese","Matematica","Fisica","Storia","Chimica","Biologia"];
 const SCHEDE = {
-  "Inglese":[{title:"Ripasso Unit 7 — verso la verifica",
+  "Inglese":[{title:"Unit 9 — il futuro e i lavori",
+             blurb:"Present continuous, be going to e will: il quadro, come scegliere, le forme · lavori, qualità, job / work · 21 esercizi, se sbagli compare la regola",
+             href:"schede/26-12-03-inglese-futuro.html"},
+            {title:"Ripasso Unit 7 — verso la verifica",
              blurb:"Carattere, modi di dire, emozioni, everyday English, comparativi e superlativi, uguaglianza, avverbi · se sbagli compare la regola",
              href:"schede/26-11-16-inglese-ripasso-unit7.html"},
             {title:"Ripasso Unit 8 — verso la verifica",
@@ -715,17 +718,21 @@ function startToday(){
   const t=todayPool();
   const chosen=shuffle(t.due).slice(0,MAX_DUE);
   let nCard=chosen.filter(o=>o.it._card).length;
-  const riempi=lista=>{
+  const riempi=(lista,fino)=>{
+    const tetto=fino||LEN_TODAY;
     for(const o of shuffle(lista)){
-      if(chosen.length>=LEN_TODAY) return;
+      if(chosen.length>=tetto) return;
+      if(chosen.indexOf(o)>=0) continue;
       if(o.it._card){ if(nCard>=CARD_MAX) continue; nCard++; }
       chosen.push(o);
     }
   };
-  /* prima le domande nuove degli argomenti recenti (pacchetti aggiornati da meno di 3 settimane) */
+  /* prima le domande nuove degli argomenti recenti (pacchetti aggiornati da meno di 3 settimane),
+     ma 4 posti restano agli argomenti piu vecchi, cosi il ripasso di tutto l'anno gira sempre */
   const recente=o=>{ const u=Date.parse(o.pk.updated||""); return !!u && (Date.now()-u)<21*DAY; };
-  riempi(t.fresh.filter(recente));
+  riempi(t.fresh.filter(recente), LEN_TODAY-4);
   riempi(t.fresh.filter(o=>!recente(o)));
+  riempi(t.fresh.filter(recente));
   if(chosen.length<LEN_TODAY) riempi(t.later);
   if(!chosen.length) return;
   pack={id:"__oggi", title:"Allenamento di oggi", subject:"Inglese", lang:"en", items:[]};
