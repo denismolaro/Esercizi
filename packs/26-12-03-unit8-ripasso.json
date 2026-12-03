@@ -1,0 +1,872 @@
+{
+ "id": "en-13-unit8-ripasso",
+ "subject": "Inglese",
+ "lang": "en",
+ "updated": "2026-11-10",
+ "title": "Unit 8 — ripasso di tutti i giorni",
+ "blurb": "Casa e mobili, ever / just / already / yet, past simple o present perfect, been / gone, for / since, used to / would.",
+ "items": [
+  {
+   "type": "info",
+   "title": "Unit 8 — ripasso di tutti i giorni",
+   "html": "<p style='margin:0;font-size:15px'>Casa e mobili, ever / just / already / yet, past simple o present perfect, been / gone, for / since, used to / would.</p>"
+  },
+  {
+   "type": "mc",
+   "area": "Parts of the house and furnishings",
+   "color": 0,
+   "lab": "What does it mean? Choose the Italian translation.",
+   "prompt": "stairs",
+   "options": [
+    "scale",
+    "stelle",
+    "sedie"
+   ],
+   "answer": "scale",
+   "why": "stairs = scale.",
+   "speak": "stairs"
+  },
+  {
+   "type": "mc",
+   "area": "Parts of the house and furnishings",
+   "color": 1,
+   "lab": "What does it mean? Choose the Italian translation.",
+   "prompt": "ceiling",
+   "options": [
+    "pavimento",
+    "soffitto",
+    "cantina"
+   ],
+   "answer": "soffitto",
+   "why": "ceiling = soffitto. Il pavimento è floor.",
+   "speak": "ceiling"
+  },
+  {
+   "type": "mc",
+   "area": "Parts of the house and furnishings",
+   "color": 2,
+   "lab": "What does it mean? Choose the Italian translation.",
+   "prompt": "attic",
+   "options": [
+    "atrio",
+    "balcone",
+    "soffitta"
+   ],
+   "answer": "soffitta",
+   "why": "attic = soffitta, sotto il tetto.",
+   "speak": "attic"
+  },
+  {
+   "type": "mc",
+   "area": "Parts of the house and furnishings",
+   "color": 0,
+   "lab": "What does it mean? Choose the Italian translation.",
+   "prompt": "chest of drawers",
+   "options": [
+    "cassettiera",
+    "petto",
+    "scrivania"
+   ],
+   "answer": "cassettiera",
+   "why": "drawers = cassetti: chest of drawers = cassettiera.",
+   "speak": "chest of drawers"
+  },
+  {
+   "type": "mc",
+   "area": "Parts of the house and furnishings",
+   "color": 1,
+   "lab": "What does it mean? Choose the Italian translation.",
+   "prompt": "cupboard",
+   "options": [
+    "tazza",
+    "armadietto, credenza",
+    "tavola"
+   ],
+   "answer": "armadietto, credenza",
+   "why": "cupboard = armadietto, credenza.",
+   "speak": "cupboard"
+  },
+  {
+   "type": "mc",
+   "area": "Parts of the house and furnishings",
+   "color": 2,
+   "lab": "What does it mean? Choose the Italian translation.",
+   "prompt": "washbasin",
+   "options": [
+    "lavatrice",
+    "lavastoviglie",
+    "lavandino del bagno"
+   ],
+   "answer": "lavandino del bagno",
+   "why": "washbasin = lavandino del bagno. La lavatrice è washing machine.",
+   "speak": "washbasin"
+  },
+  {
+   "type": "mc",
+   "area": "Parts of the house and furnishings",
+   "color": 0,
+   "lab": "What does it mean? Choose the Italian translation.",
+   "prompt": "bedside table",
+   "options": [
+    "comodino",
+    "tavolo da pranzo",
+    "letto"
+   ],
+   "answer": "comodino",
+   "why": "bedside table = comodino, il tavolino accanto al letto.",
+   "speak": "bedside table"
+  },
+  {
+   "type": "mc",
+   "area": "Parts of the house and furnishings",
+   "color": 1,
+   "lab": "What does it mean? Choose the Italian translation.",
+   "prompt": "rug",
+   "options": [
+    "tetto",
+    "tappeto",
+    "specchio"
+   ],
+   "answer": "tappeto",
+   "why": "rug = tappeto. Il tetto è roof.",
+   "speak": "rug"
+  },
+  {
+   "type": "mc",
+   "area": "Types of houses",
+   "color": 2,
+   "lab": "Which type of house is it?",
+   "prompt": "A house that isn't joined to any other house.",
+   "options": [
+    "detached house",
+    "semi-detached house",
+    "terraced house",
+    "block of flats"
+   ],
+   "answer": "detached house",
+   "why": "detached = staccata, casa singola.",
+   "speak": "A house that isn't joined to any other house."
+  },
+  {
+   "type": "mc",
+   "area": "Types of houses",
+   "color": 0,
+   "lab": "Which type of house is it?",
+   "prompt": "A house joined to one other house.",
+   "options": [
+    "detached house",
+    "semi-detached house",
+    "terraced house",
+    "block of flats"
+   ],
+   "answer": "semi-detached house",
+   "why": "semi-detached = attaccata a una sola casa.",
+   "speak": "A house joined to one other house."
+  },
+  {
+   "type": "mc",
+   "area": "Types of houses",
+   "color": 1,
+   "lab": "Which type of house is it?",
+   "prompt": "A house in a long row of houses joined together.",
+   "options": [
+    "detached house",
+    "semi-detached house",
+    "terraced house",
+    "block of flats"
+   ],
+   "answer": "terraced house",
+   "why": "terraced = a schiera.",
+   "speak": "A house in a long row of houses joined together."
+  },
+  {
+   "type": "mc",
+   "area": "Types of houses",
+   "color": 2,
+   "lab": "Which type of house is it?",
+   "prompt": "A tall building with a lot of flats.",
+   "options": [
+    "detached house",
+    "semi-detached house",
+    "terraced house",
+    "block of flats"
+   ],
+   "answer": "block of flats",
+   "why": "block of flats = condominio.",
+   "speak": "A tall building with a lot of flats."
+  },
+  {
+   "type": "mc",
+   "area": "Ever, never, just, already, yet",
+   "color": 0,
+   "lab": "Choose the correct word.",
+   "prompt": "Have you taken out the rubbish ___?",
+   "options": [
+    "already",
+    "yet",
+    "just"
+   ],
+   "answer": "yet",
+   "why": "Domanda, in fondo alla frase: yet.",
+   "speak": "Have you taken out the rubbish ...?"
+  },
+  {
+   "type": "mc",
+   "area": "Ever, never, just, already, yet",
+   "color": 1,
+   "lab": "Choose the correct word.",
+   "prompt": "She hasn't laid the table ___.",
+   "options": [
+    "yet",
+    "just",
+    "already"
+   ],
+   "answer": "yet",
+   "why": "Negativa, in fondo: yet = non ancora.",
+   "speak": "She hasn't laid the table ...."
+  },
+  {
+   "type": "mc",
+   "area": "Ever, never, just, already, yet",
+   "color": 2,
+   "lab": "Choose the correct word.",
+   "prompt": "I've ___ done the shopping: here are the bags!",
+   "options": [
+    "yet",
+    "ever",
+    "just"
+   ],
+   "answer": "just",
+   "why": "just = appena.",
+   "speak": "I've ... done the shopping: here are the bags!"
+  },
+  {
+   "type": "mc",
+   "area": "Ever, never, just, already, yet",
+   "color": 0,
+   "lab": "Choose the correct word.",
+   "prompt": "He has ___ swept the floor, so you don't need to do it.",
+   "options": [
+    "already",
+    "yet",
+    "ever"
+   ],
+   "answer": "already",
+   "why": "already = già, in una frase affermativa.",
+   "speak": "He has ... swept the floor, so you don't need to do it."
+  },
+  {
+   "type": "mc",
+   "area": "Ever, never, just, already, yet",
+   "color": 1,
+   "lab": "Choose the correct word.",
+   "prompt": "Have you ___ been to London?",
+   "options": [
+    "yet",
+    "ever",
+    "just"
+   ],
+   "answer": "ever",
+   "why": "Esperienza nella vita: ever.",
+   "speak": "Have you ... been to London?"
+  },
+  {
+   "type": "mc",
+   "area": "Ever, never, just, already, yet",
+   "color": 2,
+   "lab": "Choose the correct word.",
+   "prompt": "I have ___ done the dusting. I hate it!",
+   "options": [
+    "ever",
+    "yet",
+    "never"
+   ],
+   "answer": "never",
+   "why": "Mai fatto: never, con il verbo affermativo.",
+   "speak": "I have ... done the dusting. I hate it!"
+  },
+  {
+   "type": "mc",
+   "area": "Which tense?",
+   "color": 0,
+   "lab": "Does the expression need the past simple or the present perfect?",
+   "prompt": "yesterday",
+   "options": [
+    "past simple",
+    "present perfect"
+   ],
+   "answer": "past simple",
+   "why": "Momento finito: past simple.",
+   "speak": "yesterday"
+  },
+  {
+   "type": "mc",
+   "area": "Which tense?",
+   "color": 1,
+   "lab": "Does the expression need the past simple or the present perfect?",
+   "prompt": "in 1998",
+   "options": [
+    "past simple",
+    "present perfect"
+   ],
+   "answer": "past simple",
+   "why": "Anno preciso: past simple.",
+   "speak": "in 1998"
+  },
+  {
+   "type": "mc",
+   "area": "Which tense?",
+   "color": 2,
+   "lab": "Does the expression need the past simple or the present perfect?",
+   "prompt": "a few days ago",
+   "options": [
+    "past simple",
+    "present perfect"
+   ],
+   "answer": "past simple",
+   "why": "… ago: past simple.",
+   "speak": "a few days ago"
+  },
+  {
+   "type": "mc",
+   "area": "Which tense?",
+   "color": 0,
+   "lab": "Does the expression need the past simple or the present perfect?",
+   "prompt": "recently",
+   "options": [
+    "past simple",
+    "present perfect"
+   ],
+   "answer": "present perfect",
+   "why": "Tempo non preciso: present perfect.",
+   "speak": "recently"
+  },
+  {
+   "type": "mc",
+   "area": "Which tense?",
+   "color": 1,
+   "lab": "Does the expression need the past simple or the present perfect?",
+   "prompt": "so far",
+   "options": [
+    "past simple",
+    "present perfect"
+   ],
+   "answer": "present perfect",
+   "why": "Fino ad ora: present perfect.",
+   "speak": "so far"
+  },
+  {
+   "type": "mc",
+   "area": "Which tense?",
+   "color": 2,
+   "lab": "Does the expression need the past simple or the present perfect?",
+   "prompt": "last month",
+   "options": [
+    "past simple",
+    "present perfect"
+   ],
+   "answer": "past simple",
+   "why": "last …: past simple.",
+   "speak": "last month"
+  },
+  {
+   "type": "mc",
+   "area": "Which tense?",
+   "color": 0,
+   "lab": "Does the expression need the past simple or the present perfect?",
+   "prompt": "not … yet",
+   "options": [
+    "past simple",
+    "present perfect"
+   ],
+   "answer": "present perfect",
+   "why": "yet: present perfect.",
+   "speak": "not … yet"
+  },
+  {
+   "type": "mc",
+   "area": "Which tense?",
+   "color": 1,
+   "lab": "Does the expression need the past simple or the present perfect?",
+   "prompt": "today",
+   "options": [
+    "past simple",
+    "present perfect"
+   ],
+   "answer": "present perfect",
+   "why": "Tempo non ancora finito: present perfect.",
+   "speak": "today"
+  },
+  {
+   "type": "mc",
+   "area": "Which tense?",
+   "color": 2,
+   "lab": "Does the expression need the past simple or the present perfect?",
+   "prompt": "when I was five",
+   "options": [
+    "past simple",
+    "present perfect"
+   ],
+   "answer": "past simple",
+   "why": "Momento preciso del passato: past simple.",
+   "speak": "when I was five"
+  },
+  {
+   "type": "mc",
+   "area": "Which tense?",
+   "color": 0,
+   "lab": "Does the expression need the past simple or the present perfect?",
+   "prompt": "ever",
+   "options": [
+    "past simple",
+    "present perfect"
+   ],
+   "answer": "present perfect",
+   "why": "Esperienza nella vita: present perfect.",
+   "speak": "ever"
+  },
+  {
+   "type": "txt",
+   "area": "Past simple or present perfect?",
+   "color": 1,
+   "lab": "Completa",
+   "q": "David ___ (break) his left leg playing football a few years ago.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "broke",
+   "alts": [],
+   "why": "C'è «a few years ago»: momento finito, past simple. → broke."
+  },
+  {
+   "type": "txt",
+   "area": "Past simple or present perfect?",
+   "color": 2,
+   "lab": "Completa",
+   "q": "I ___ (never / use) a digital camera, but I hope to learn.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "have never used",
+   "alts": [],
+   "why": "C'è «never»: present perfect. → have never used."
+  },
+  {
+   "type": "txt",
+   "area": "Past simple or present perfect?",
+   "color": 0,
+   "lab": "Completa",
+   "q": "Mark ___ (play) volleyball twice this week.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "has played",
+   "alts": [],
+   "why": "C'è «this week, twice»: present perfect. → has played."
+  },
+  {
+   "type": "txt",
+   "area": "Past simple or present perfect?",
+   "color": 1,
+   "lab": "Completa",
+   "q": "Where ___ (you / go) for your summer holidays?",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "did you go",
+   "alts": [],
+   "why": "C'è «le vacanze estive, già finite»: momento finito, past simple. → did you go."
+  },
+  {
+   "type": "txt",
+   "area": "Past simple or present perfect?",
+   "color": 2,
+   "lab": "Completa",
+   "q": "___ (you / ever / eat) Chinese food?",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "have you ever eaten",
+   "alts": [],
+   "why": "C'è «ever»: present perfect. → have you ever eaten."
+  },
+  {
+   "type": "txt",
+   "area": "Past simple or present perfect?",
+   "color": 0,
+   "lab": "Completa",
+   "q": "She ___ (just / finish) her homework.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "has just finished",
+   "alts": [],
+   "why": "C'è «just»: present perfect. → has just finished."
+  },
+  {
+   "type": "mc",
+   "area": "Been or gone?",
+   "color": 1,
+   "lab": "Complete with been or gone.",
+   "prompt": "My sister has ___ to the park. She left fifteen minutes ago.",
+   "options": [
+    "been",
+    "gone"
+   ],
+   "answer": "gone",
+   "why": "È ancora al parco: gone.",
+   "speak": "My sister has ... to the park. She left fifteen minutes ago."
+  },
+  {
+   "type": "mc",
+   "area": "Been or gone?",
+   "color": 2,
+   "lab": "Complete with been or gone.",
+   "prompt": "Peter has ___ to school. He'll be back by 4.00.",
+   "options": [
+    "been",
+    "gone"
+   ],
+   "answer": "gone",
+   "why": "È ancora a scuola: gone.",
+   "speak": "Peter has ... to school. He'll be back by 4.00."
+  },
+  {
+   "type": "mc",
+   "area": "Been or gone?",
+   "color": 0,
+   "lab": "Complete with been or gone.",
+   "prompt": "‘Have you ever ___ to Japan?’ ‘No, never.’",
+   "options": [
+    "been",
+    "gone"
+   ],
+   "answer": "been",
+   "why": "Esperienza: been.",
+   "speak": "‘Have you ever ... to Japan?’ ‘No, never.’"
+  },
+  {
+   "type": "mc",
+   "area": "Been or gone?",
+   "color": 1,
+   "lab": "Complete with been or gone.",
+   "prompt": "You are all muddy. Where have you ___?",
+   "options": [
+    "been",
+    "gone"
+   ],
+   "answer": "been",
+   "why": "Sono qui, sono tornati: been.",
+   "speak": "You are all muddy. Where have you ...?"
+  },
+  {
+   "type": "mc",
+   "area": "For or since?",
+   "color": 2,
+   "lab": "Complete with for or since.",
+   "prompt": "I've lived here ___ 2010.",
+   "options": [
+    "for",
+    "since"
+   ],
+   "answer": "since",
+   "why": "2010 è il momento di inizio: since.",
+   "speak": "I've lived here ... 2010."
+  },
+  {
+   "type": "mc",
+   "area": "For or since?",
+   "color": 0,
+   "lab": "Complete with for or since.",
+   "prompt": "We've known each other ___ a few months.",
+   "options": [
+    "for",
+    "since"
+   ],
+   "answer": "for",
+   "why": "Un periodo: for.",
+   "speak": "We've known each other ... a few months."
+  },
+  {
+   "type": "mc",
+   "area": "For or since?",
+   "color": 1,
+   "lab": "Complete with for or since.",
+   "prompt": "She hasn't phoned ___ Christmas.",
+   "options": [
+    "for",
+    "since"
+   ],
+   "answer": "since",
+   "why": "Momento di inizio: since.",
+   "speak": "She hasn't phoned ... Christmas."
+  },
+  {
+   "type": "mc",
+   "area": "For or since?",
+   "color": 2,
+   "lab": "Complete with for or since.",
+   "prompt": "They've been married ___ two years.",
+   "options": [
+    "for",
+    "since"
+   ],
+   "answer": "for",
+   "why": "Un periodo: for.",
+   "speak": "They've been married ... two years."
+  },
+  {
+   "type": "mc",
+   "area": "For or since?",
+   "color": 0,
+   "lab": "Complete with for or since.",
+   "prompt": "I haven't seen him ___ ages.",
+   "options": [
+    "for",
+    "since"
+   ],
+   "answer": "for",
+   "why": "for ages = da secoli.",
+   "speak": "I haven't seen him ... ages."
+  },
+  {
+   "type": "mc",
+   "area": "For or since?",
+   "color": 1,
+   "lab": "Complete with for or since.",
+   "prompt": "It has rained ___ March.",
+   "options": [
+    "for",
+    "since"
+   ],
+   "answer": "since",
+   "why": "Momento di inizio: since.",
+   "speak": "It has rained ... March."
+  },
+  {
+   "type": "mc",
+   "area": "For or since?",
+   "color": 2,
+   "lab": "Complete with for or since.",
+   "prompt": "We've waited ___ half an hour.",
+   "options": [
+    "for",
+    "since"
+   ],
+   "answer": "for",
+   "why": "Un periodo: for.",
+   "speak": "We've waited ... half an hour."
+  },
+  {
+   "type": "mc",
+   "area": "For or since?",
+   "color": 0,
+   "lab": "Complete with for or since.",
+   "prompt": "He's been here ___ 3 o'clock.",
+   "options": [
+    "for",
+    "since"
+   ],
+   "answer": "since",
+   "why": "Un'ora precisa di inizio: since.",
+   "speak": "He's been here ... 3 o'clock."
+  },
+  {
+   "type": "mc",
+   "area": "It's … since",
+   "color": 1,
+   "lab": "Choose the sentence with the same meaning.",
+   "prompt": "He visited his parents two years ago.",
+   "options": [
+    "It's two years since he visited his parents.",
+    "It's two years ago he visited his parents.",
+    "It's since two years he visited his parents."
+   ],
+   "answer": "It's two years since he visited his parents.",
+   "why": "It's + periodo + since + past simple.",
+   "speak": "He visited his parents two years ago."
+  },
+  {
+   "type": "mc",
+   "area": "It's … since",
+   "color": 2,
+   "lab": "Choose the sentence with the same meaning.",
+   "prompt": "It's three months since he last visited us.",
+   "options": [
+    "He didn't visit us since three months.",
+    "He hasn't visited us for three months.",
+    "He hasn't visited us since three months."
+   ],
+   "answer": "He hasn't visited us for three months.",
+   "why": "Present perfect + for + periodo.",
+   "speak": "It's three months since he last visited us."
+  },
+  {
+   "type": "mc",
+   "area": "It's … since",
+   "color": 0,
+   "lab": "Choose the sentence with the same meaning.",
+   "prompt": "It's two hours since they arrived.",
+   "options": [
+    "They arrived two hours ago.",
+    "They have arrived two hours ago.",
+    "They arrived since two hours."
+   ],
+   "answer": "They arrived two hours ago.",
+   "why": "Past simple + ago.",
+   "speak": "It's two hours since they arrived."
+  },
+  {
+   "type": "mc",
+   "area": "Used to or would?",
+   "color": 1,
+   "lab": "Choose the correct alternative.",
+   "prompt": "When I was a child I ___ play with dolls.",
+   "options": [
+    "use to",
+    "used to",
+    "would to"
+   ],
+   "answer": "used to",
+   "why": "Affermativa: used to + forma base.",
+   "speak": "When I was a child I ... play with dolls."
+  },
+  {
+   "type": "mc",
+   "area": "Used to or would?",
+   "color": 2,
+   "lab": "Choose the correct alternative.",
+   "prompt": "Tom ___ like vegetables, but now he loves them.",
+   "options": [
+    "didn't use to",
+    "didn't used to",
+    "wouldn't"
+   ],
+   "answer": "didn't use to",
+   "why": "Negativa: didn't use to, senza d.",
+   "speak": "Tom ... like vegetables, but now he loves them."
+  },
+  {
+   "type": "mc",
+   "area": "Used to or would?",
+   "color": 0,
+   "lab": "Choose the correct alternative.",
+   "prompt": "___ you use to walk to school?",
+   "options": [
+    "Were",
+    "Do",
+    "Did"
+   ],
+   "answer": "Did",
+   "why": "Domanda: Did … use to …?",
+   "speak": "... you use to walk to school?"
+  },
+  {
+   "type": "mc",
+   "area": "Used to or would?",
+   "color": 1,
+   "lab": "Choose the correct alternative.",
+   "prompt": "My grandfather ___ be a firefighter.",
+   "options": [
+    "used to",
+    "would"
+   ],
+   "answer": "used to",
+   "why": "Be è uno stato: solo used to.",
+   "speak": "My grandfather ... be a firefighter."
+  },
+  {
+   "type": "mc",
+   "area": "Used to or would?",
+   "color": 2,
+   "lab": "Choose the correct alternative.",
+   "prompt": "Every summer we ___ go to the same beach.",
+   "options": [
+    "would",
+    "was",
+    "use"
+   ],
+   "answer": "would",
+   "why": "Azione ripetuta: would (o used to).",
+   "speak": "Every summer we ... go to the same beach."
+  },
+  {
+   "type": "mc",
+   "area": "Used to or would?",
+   "color": 0,
+   "lab": "Choose the correct alternative.",
+   "prompt": "I used to ___ to bed late.",
+   "options": [
+    "going",
+    "go",
+    "went"
+   ],
+   "answer": "go",
+   "why": "Dopo used to: forma base.",
+   "speak": "I used to ... to bed late."
+  },
+  {
+   "type": "mc",
+   "area": "Revision: verb tenses",
+   "color": 1,
+   "lab": "Choose the correct option.",
+   "prompt": "First he had dinner, then he ___ TV.",
+   "options": [
+    "watched",
+    "was watching",
+    "is watching"
+   ],
+   "answer": "watched",
+   "why": "Azioni una dopo l'altra: past simple.",
+   "speak": "First he had dinner, then he ... TV."
+  },
+  {
+   "type": "mc",
+   "area": "Revision: verb tenses",
+   "color": 2,
+   "lab": "Choose the correct option.",
+   "prompt": "John was listening to music when Paul ___ in.",
+   "options": [
+    "was coming",
+    "came",
+    "comes"
+   ],
+   "answer": "came",
+   "why": "Azione breve che interrompe: past simple.",
+   "speak": "John was listening to music when Paul ... in."
+  },
+  {
+   "type": "mc",
+   "area": "Revision: verb tenses",
+   "color": 0,
+   "lab": "Choose the correct option.",
+   "prompt": "My grandfather often ___ old films.",
+   "options": [
+    "is watching",
+    "watches",
+    "was watching"
+   ],
+   "answer": "watches",
+   "why": "Abitudine (often): present simple.",
+   "speak": "My grandfather often ... old films."
+  },
+  {
+   "type": "mc",
+   "area": "Revision: verb tenses",
+   "color": 1,
+   "lab": "Choose the correct option.",
+   "prompt": "Peter never ___ go abroad for a holiday when he was a teenager.",
+   "options": [
+    "didn't use to",
+    "didn't",
+    "used to"
+   ],
+   "answer": "used to",
+   "why": "never + used to: non andava mai.",
+   "speak": "Peter never ... go abroad for a holiday when he was a teenager."
+  },
+  {
+   "type": "mc",
+   "area": "Revision: verb tenses",
+   "color": 2,
+   "lab": "Choose the correct option.",
+   "prompt": "Alan was making the beds while Susan ___ the grass in the garden.",
+   "options": [
+    "cut",
+    "cuts",
+    "was cutting"
+   ],
+   "answer": "was cutting",
+   "why": "Due azioni lunghe insieme (while): past continuous.",
+   "speak": "Alan was making the beds while Susan ... the grass in the garden."
+  }
+ ]
+}

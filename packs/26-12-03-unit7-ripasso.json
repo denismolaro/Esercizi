@@ -1,0 +1,762 @@
+{
+ "id": "en-12-unit7-ripasso",
+ "subject": "Inglese",
+ "lang": "en",
+ "updated": "2026-11-10",
+ "title": "Unit 7 — ripasso di tutti i giorni",
+ "blurb": "Carattere, modi di dire, emozioni, everyday English, comparativi e superlativi, avverbi: gli esercizi della scheda di ripasso Unit 7.",
+ "items": [
+  {
+   "type": "info",
+   "title": "Unit 7 — ripasso di tutti i giorni",
+   "html": "<p style='margin:0;font-size:15px'>Carattere, modi di dire, emozioni, everyday English, comparativi e superlativi, avverbi: gli esercizi della scheda di ripasso Unit 7.</p>"
+  },
+  {
+   "type": "mc",
+   "area": "Personality",
+   "color": 0,
+   "lab": "Quale aggettivo corrisponde?",
+   "prompt": "authoritarian",
+   "options": [
+    "bossy",
+    "brave",
+    "hard-working",
+    "serious"
+   ],
+   "answer": "bossy",
+   "why": "bossy = prepotente, dà ordini.",
+   "speak": "bossy"
+  },
+  {
+   "type": "mc",
+   "area": "Personality",
+   "color": 1,
+   "lab": "Quale aggettivo corrisponde?",
+   "prompt": "happy, good-humoured",
+   "options": [
+    "cheerful",
+    "generous",
+    "selfish",
+    "confident"
+   ],
+   "answer": "cheerful",
+   "why": "cheerful = allegro.",
+   "speak": "cheerful"
+  },
+  {
+   "type": "mc",
+   "area": "Personality",
+   "color": 2,
+   "lab": "Quale aggettivo corrisponde?",
+   "prompt": "self-assured",
+   "options": [
+    "confident",
+    "outgoing",
+    "brave",
+    "lively"
+   ],
+   "answer": "confident",
+   "why": "confident = sicuro di sé.",
+   "speak": "confident"
+  },
+  {
+   "type": "mc",
+   "area": "Personality",
+   "color": 0,
+   "lab": "Quale aggettivo corrisponde?",
+   "prompt": "courageous, fearless",
+   "options": [
+    "brave",
+    "bossy",
+    "hard-working",
+    "serious"
+   ],
+   "answer": "brave",
+   "why": "brave = coraggioso.",
+   "speak": "brave"
+  },
+  {
+   "type": "mc",
+   "area": "Personality",
+   "color": 1,
+   "lab": "Quale aggettivo corrisponde?",
+   "prompt": "kind, altruistic",
+   "options": [
+    "generous",
+    "confident",
+    "selfish",
+    "cheerful"
+   ],
+   "answer": "generous",
+   "why": "generous = generoso.",
+   "speak": "generous"
+  },
+  {
+   "type": "mc",
+   "area": "Personality",
+   "color": 2,
+   "lab": "Quale aggettivo corrisponde?",
+   "prompt": "self-centred",
+   "options": [
+    "selfish",
+    "lively",
+    "brave",
+    "hard-working"
+   ],
+   "answer": "selfish",
+   "why": "selfish = egoista: pensa solo a sé (self).",
+   "speak": "selfish"
+  },
+  {
+   "type": "mc",
+   "area": "Personality",
+   "color": 0,
+   "lab": "Quale aggettivo corrisponde?",
+   "prompt": "diligent",
+   "options": [
+    "hard-working",
+    "bossy",
+    "generous",
+    "serious"
+   ],
+   "answer": "hard-working",
+   "why": "hard-working = gran lavoratore.",
+   "speak": "hard-working"
+  },
+  {
+   "type": "mc",
+   "area": "Personality",
+   "color": 1,
+   "lab": "Quale aggettivo corrisponde?",
+   "prompt": "full of life, energetic",
+   "options": [
+    "lively",
+    "confident",
+    "selfish",
+    "cheerful"
+   ],
+   "answer": "lively",
+   "why": "lively = vivace, pieno di vita (life).",
+   "speak": "lively"
+  },
+  {
+   "type": "mc",
+   "area": "Idioms",
+   "color": 2,
+   "lab": "Choose the idiom that matches the definition.",
+   "prompt": "Someone who is outgoing and sociable is…",
+   "options": [
+    "a daydreamer",
+    "a people person",
+    "down-to-earth"
+   ],
+   "answer": "a people person",
+   "why": "a people person: ama stare con la gente.",
+   "speak": "Someone who is outgoing and sociable is…"
+  },
+  {
+   "type": "mc",
+   "area": "Idioms",
+   "color": 0,
+   "lab": "Choose the idiom that matches the definition.",
+   "prompt": "Someone who is practical and realistic is…",
+   "options": [
+    "down-to-earth",
+    "the life and soul of the party",
+    "as cool as a cucumber"
+   ],
+   "answer": "down-to-earth",
+   "why": "down-to-earth: con i piedi per terra.",
+   "speak": "Someone who is practical and realistic is…"
+  },
+  {
+   "type": "mc",
+   "area": "Idioms",
+   "color": 1,
+   "lab": "Choose the idiom that matches the definition.",
+   "prompt": "Someone who has dreamlike thoughts is…",
+   "options": [
+    "a people person",
+    "as cool as a cucumber",
+    "a daydreamer"
+   ],
+   "answer": "a daydreamer",
+   "why": "a daydreamer: sogna a occhi aperti.",
+   "speak": "Someone who has dreamlike thoughts is…"
+  },
+  {
+   "type": "mc",
+   "area": "Idioms",
+   "color": 2,
+   "lab": "Choose the idiom that matches the definition.",
+   "prompt": "Someone who is very calm and relaxed is…",
+   "options": [
+    "as cool as a cucumber",
+    "a daydreamer",
+    "down-to-earth"
+   ],
+   "answer": "as cool as a cucumber",
+   "why": "as cool as a cucumber: calmissimo.",
+   "speak": "Someone who is very calm and relaxed is…"
+  },
+  {
+   "type": "mc",
+   "area": "Idioms",
+   "color": 0,
+   "lab": "Choose the idiom that matches the definition.",
+   "prompt": "Someone who is lively and funny at parties is…",
+   "options": [
+    "down-to-earth",
+    "the life and soul of the party",
+    "a daydreamer"
+   ],
+   "answer": "the life and soul of the party",
+   "why": "the life and soul of the party: l'anima della festa.",
+   "speak": "Someone who is lively and funny at parties is…"
+  },
+  {
+   "type": "mc",
+   "area": "Feelings and prepositions",
+   "color": 1,
+   "lab": "Choose the adjective with the correct preposition.",
+   "prompt": "She is ___ him because of his delay.",
+   "options": [
+    "proud with",
+    "cross with",
+    "cross of"
+   ],
+   "answer": "cross with",
+   "why": "cross with = arrabbiata con una persona.",
+   "speak": "She is ... him because of his delay."
+  },
+  {
+   "type": "mc",
+   "area": "Feelings and prepositions",
+   "color": 2,
+   "lab": "Choose the adjective with the correct preposition.",
+   "prompt": "My team is ___ the match: we think we will win.",
+   "options": [
+    "hopeful about",
+    "hopeful of",
+    "afraid about"
+   ],
+   "answer": "hopeful about",
+   "why": "hopeful about = fiduciosi per.",
+   "speak": "My team is ... the match: we think we will win."
+  },
+  {
+   "type": "mc",
+   "area": "Feelings and prepositions",
+   "color": 0,
+   "lab": "Choose the adjective with the correct preposition.",
+   "prompt": "My little brother is ___ the dark.",
+   "options": [
+    "afraid with",
+    "cross of",
+    "afraid of"
+   ],
+   "answer": "afraid of",
+   "why": "afraid of = ha paura di.",
+   "speak": "My little brother is ... the dark."
+  },
+  {
+   "type": "mc",
+   "area": "Feelings and prepositions",
+   "color": 1,
+   "lab": "Choose the adjective with the correct preposition.",
+   "prompt": "Be ___ what you have!",
+   "options": [
+    "grateful for",
+    "grateful of",
+    "proud for"
+   ],
+   "answer": "grateful for",
+   "why": "grateful for = grato per.",
+   "speak": "Be ... what you have!"
+  },
+  {
+   "type": "mc",
+   "area": "Feelings and prepositions",
+   "color": 2,
+   "lab": "Choose the adjective with the correct preposition.",
+   "prompt": "Dan was very ___ his rude behaviour.",
+   "options": [
+    "sorry with",
+    "ashamed for",
+    "ashamed of"
+   ],
+   "answer": "ashamed of",
+   "why": "ashamed of = si vergogna di.",
+   "speak": "Dan was very ... his rude behaviour."
+  },
+  {
+   "type": "mc",
+   "area": "Feelings and prepositions",
+   "color": 0,
+   "lab": "Choose the adjective with the correct preposition.",
+   "prompt": "The teacher was ___ her students' progress.",
+   "options": [
+    "proud of",
+    "proud about",
+    "delighted of"
+   ],
+   "answer": "proud of",
+   "why": "proud of = orgogliosa di.",
+   "speak": "The teacher was ... her students' progress."
+  },
+  {
+   "type": "mc",
+   "area": "Everyday English",
+   "color": 1,
+   "lab": "How do you say it in English?",
+   "prompt": "Come vanno le cose?",
+   "options": [
+    "How are things?",
+    "How go the things?",
+    "How do things go well?"
+   ],
+   "answer": "How are things?",
+   "why": "How are things? (anche How's life? / How's it going?)",
+   "speak": "Come vanno le cose?"
+  },
+  {
+   "type": "mc",
+   "area": "Everyday English",
+   "color": 2,
+   "lab": "How do you say it in English?",
+   "prompt": "Va tutto bene.",
+   "options": [
+    "All goes good.",
+    "Everything's going well.",
+    "Everything is going good?"
+   ],
+   "answer": "Everything's going well.",
+   "why": "Everything's going well.",
+   "speak": "Va tutto bene."
+  },
+  {
+   "type": "mc",
+   "area": "Everyday English",
+   "color": 0,
+   "lab": "How do you say it in English?",
+   "prompt": "Sto attraversando un periodo difficile.",
+   "options": [
+    "I'm crossing a difficult period.",
+    "I go across a hard time.",
+    "I'm going through a difficult time."
+   ],
+   "answer": "I'm going through a difficult time.",
+   "why": "go through = attraversare un periodo.",
+   "speak": "Sto attraversando un periodo difficile."
+  },
+  {
+   "type": "mc",
+   "area": "Everyday English",
+   "color": 1,
+   "lab": "How do you say it in English?",
+   "prompt": "Siamo tutti nella stessa barca.",
+   "options": [
+    "We're all in the same boat.",
+    "We are all on the same ship.",
+    "All of us are in the boat same."
+   ],
+   "answer": "We're all in the same boat.",
+   "why": "We're all in the same boat.",
+   "speak": "Siamo tutti nella stessa barca."
+  },
+  {
+   "type": "mc",
+   "area": "Everyday English",
+   "color": 2,
+   "lab": "How do you say it in English?",
+   "prompt": "Non concentrarti solo sulle cose negative.",
+   "options": [
+    "Not focus only negatives.",
+    "Don't just focus on the negatives.",
+    "Don't focus you only on the negatives."
+   ],
+   "answer": "Don't just focus on the negatives.",
+   "why": "Don't just focus on the negatives.",
+   "speak": "Non concentrarti solo sulle cose negative."
+  },
+  {
+   "type": "mc",
+   "area": "Everyday English",
+   "color": 0,
+   "lab": "How do you say it in English?",
+   "prompt": "È più facile a dirsi che a farsi.",
+   "options": [
+    "It's more easy to say that to do.",
+    "It's easy to say and to do.",
+    "It's easier said than done."
+   ],
+   "answer": "It's easier said than done.",
+   "why": "It's easier said than done."
+  },
+  {
+   "type": "mc",
+   "area": "Everyday English",
+   "color": 1,
+   "lab": "How do you say it in English?",
+   "prompt": "Non succede da un giorno all'altro.",
+   "options": [
+    "It doesn't happen overnight.",
+    "It doesn't happen from a day to the other.",
+    "It not happens overnight."
+   ],
+   "answer": "It doesn't happen overnight.",
+   "why": "overnight = da un giorno all'altro.",
+   "speak": "Non succede da un giorno all'altro."
+  },
+  {
+   "type": "txt",
+   "area": "Comparatives and superlatives",
+   "color": 2,
+   "lab": "Completa",
+   "q": "Alice is ___ (lively) girl I know.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "the liveliest",
+   "alts": [],
+   "why": "Non c'è than: superlativo, con the. → the liveliest."
+  },
+  {
+   "type": "txt",
+   "area": "Comparatives and superlatives",
+   "color": 0,
+   "lab": "Completa",
+   "q": "Last Sunday was ___ (bad) day in my life.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "the worst",
+   "alts": [],
+   "why": "Non c'è than: superlativo, con the. → the worst."
+  },
+  {
+   "type": "txt",
+   "area": "Comparatives and superlatives",
+   "color": 1,
+   "lab": "Completa",
+   "q": "She's one of ___ (famous) celebrities in the world.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "the most famous",
+   "alts": [],
+   "why": "Non c'è than: superlativo, con the. → the most famous."
+  },
+  {
+   "type": "txt",
+   "area": "Comparatives and superlatives",
+   "color": 2,
+   "lab": "Completa",
+   "q": "Tom is ___ (funny) friend that I have.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "the funniest",
+   "alts": [],
+   "why": "Non c'è than: superlativo, con the. → the funniest."
+  },
+  {
+   "type": "txt",
+   "area": "Comparatives and superlatives",
+   "color": 0,
+   "lab": "Completa",
+   "q": "Yours is ___ (tidy) room in this house.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "the tidiest",
+   "alts": [],
+   "why": "Non c'è than: superlativo, con the. → the tidiest."
+  },
+  {
+   "type": "txt",
+   "area": "Comparatives and superlatives",
+   "color": 1,
+   "lab": "Completa",
+   "q": "I wasn't well yesterday, but today I feel ___ (good).",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "better",
+   "alts": [],
+   "why": "C'è than: comparativo. → better."
+  },
+  {
+   "type": "txt",
+   "area": "Comparatives and superlatives",
+   "color": 2,
+   "lab": "Completa",
+   "q": "This hotel is ___ (comfortable) than the one we stayed at last year.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "more comfortable",
+   "alts": [],
+   "why": "C'è than: comparativo. → more comfortable."
+  },
+  {
+   "type": "txt",
+   "area": "Comparatives and superlatives",
+   "color": 0,
+   "lab": "Completa",
+   "q": "Jennifer's dog is ___ (big) than Janet's.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "bigger",
+   "alts": [],
+   "why": "C'è than: comparativo. → bigger."
+  },
+  {
+   "type": "mc",
+   "area": "Same meaning",
+   "color": 1,
+   "lab": "Choose the sentence with the same meaning.",
+   "prompt": "Paris and London are both beautiful cities.",
+   "options": [
+    "London is more beautiful than Paris.",
+    "London is as beautiful as Paris.",
+    "London is as beautiful than Paris."
+   ],
+   "answer": "London is as beautiful as Paris.",
+   "why": "Uguali: as beautiful as.",
+   "speak": "Paris and London are both beautiful cities."
+  },
+  {
+   "type": "mc",
+   "area": "Same meaning",
+   "color": 2,
+   "lab": "Choose the sentence with the same meaning.",
+   "prompt": "Isabelle has got ten T-shirts; Lyla only three.",
+   "options": [
+    "Lyla has got fewer T-shirts than Isabelle.",
+    "Lyla has got less T-shirts than Isabelle.",
+    "Lyla has got fewer T-shirts that Isabelle."
+   ],
+   "answer": "Lyla has got fewer T-shirts than Isabelle.",
+   "why": "Le magliette si contano: fewer.",
+   "speak": "Isabelle has got ten T-shirts; Lyla only three."
+  },
+  {
+   "type": "mc",
+   "area": "Same meaning",
+   "color": 0,
+   "lab": "Choose the sentence with the same meaning.",
+   "prompt": "Tom has got a good English accent. David's is terrible.",
+   "options": [
+    "David's accent is not good as Tom's.",
+    "David's accent is not as better as Tom's.",
+    "David's accent is not as good as Tom's."
+   ],
+   "answer": "David's accent is not as good as Tom's.",
+   "why": "not as good as.",
+   "speak": "Tom has got a good English accent. David's is terrible."
+  },
+  {
+   "type": "mc",
+   "area": "Same meaning",
+   "color": 1,
+   "lab": "Choose the sentence with the same meaning.",
+   "prompt": "My brother spends one hour online every day. Me too.",
+   "options": [
+    "I spend as much time online as my brother.",
+    "I spend as many time online as my brother.",
+    "I spend as much time online than my brother."
+   ],
+   "answer": "I spend as much time online as my brother.",
+   "why": "Il tempo non si conta: as much time as.",
+   "speak": "My brother spends one hour online every day. Me too."
+  },
+  {
+   "type": "mc",
+   "area": "Same meaning",
+   "color": 2,
+   "lab": "Choose the sentence with the same meaning.",
+   "prompt": "Jo earns $100 a day, Mary $80, Sam $150.",
+   "options": [
+    "Mary earns the fewest money among her friends.",
+    "Mary earns less money among her friends.",
+    "Mary earns the least money among her friends."
+   ],
+   "answer": "Mary earns the least money among her friends.",
+   "why": "Il meno di tutti, soldi (non si contano): the least.",
+   "speak": "Jo earns $100 a day, Mary $80, Sam $150."
+  },
+  {
+   "type": "mc",
+   "area": "Same meaning",
+   "color": 0,
+   "lab": "Choose the sentence with the same meaning.",
+   "prompt": "John has got three cats. Sarah has got three cats, too.",
+   "options": [
+    "Sarah has got as much cats as John.",
+    "Sarah has got as many cats as John.",
+    "Sarah has got as many cats than John."
+   ],
+   "answer": "Sarah has got as many cats as John.",
+   "why": "I gatti si contano: as many … as.",
+   "speak": "John has got three cats. Sarah has got three cats, too."
+  },
+  {
+   "type": "txt",
+   "area": "Adverbs of manner",
+   "color": 1,
+   "lab": "Scrivi l'avverbio di «careful»",
+   "q": "careful → ___",
+   "sub": "Scrivi solo l'avverbio.",
+   "answer": "carefully",
+   "alts": [],
+   "why": "careful → carefully."
+  },
+  {
+   "type": "txt",
+   "area": "Adverbs of manner",
+   "color": 2,
+   "lab": "Scrivi l'avverbio di «easy»",
+   "q": "easy → ___",
+   "sub": "Scrivi solo l'avverbio.",
+   "answer": "easily",
+   "alts": [],
+   "why": "easy → easily."
+  },
+  {
+   "type": "txt",
+   "area": "Adverbs of manner",
+   "color": 0,
+   "lab": "Scrivi l'avverbio di «happy»",
+   "q": "happy → ___",
+   "sub": "Scrivi solo l'avverbio.",
+   "answer": "happily",
+   "alts": [],
+   "why": "happy → happily."
+  },
+  {
+   "type": "txt",
+   "area": "Adverbs of manner",
+   "color": 1,
+   "lab": "Scrivi l'avverbio di «terrible»",
+   "q": "terrible → ___",
+   "sub": "Scrivi solo l'avverbio.",
+   "answer": "terribly",
+   "alts": [],
+   "why": "terrible → terribly."
+  },
+  {
+   "type": "txt",
+   "area": "Adverbs of manner",
+   "color": 2,
+   "lab": "Scrivi l'avverbio di «fantastic»",
+   "q": "fantastic → ___",
+   "sub": "Scrivi solo l'avverbio.",
+   "answer": "fantastically",
+   "alts": [],
+   "why": "fantastic → fantastically."
+  },
+  {
+   "type": "txt",
+   "area": "Adverbs of manner",
+   "color": 0,
+   "lab": "Scrivi l'avverbio di «fast»",
+   "q": "fast → ___",
+   "sub": "Scrivi solo l'avverbio.",
+   "answer": "fast",
+   "alts": [],
+   "why": "fast → fast."
+  },
+  {
+   "type": "txt",
+   "area": "Adverbs of manner",
+   "color": 1,
+   "lab": "Scrivi l'avverbio di «hard»",
+   "q": "hard → ___",
+   "sub": "Scrivi solo l'avverbio.",
+   "answer": "hard",
+   "alts": [],
+   "why": "hard → hard."
+  },
+  {
+   "type": "txt",
+   "area": "Adverbs of manner",
+   "color": 2,
+   "lab": "Scrivi l'avverbio di «good»",
+   "q": "good → ___",
+   "sub": "Scrivi solo l'avverbio.",
+   "answer": "well",
+   "alts": [],
+   "why": "good → well."
+  },
+  {
+   "type": "mc",
+   "area": "Adjective or adverb?",
+   "color": 0,
+   "lab": "Choose the correct alternative.",
+   "prompt": "Their house was built very ___.",
+   "options": [
+    "bad",
+    "badly"
+   ],
+   "answer": "badly",
+   "why": "Descrive come è stata costruita (verbo): badly.",
+   "speak": "Their house was built very ...."
+  },
+  {
+   "type": "mc",
+   "area": "Adjective or adverb?",
+   "color": 1,
+   "lab": "Choose the correct alternative.",
+   "prompt": "The workers did a very ___ job.",
+   "options": [
+    "bad",
+    "badly"
+   ],
+   "answer": "bad",
+   "why": "Descrive un nome (job): bad.",
+   "speak": "The workers did a very ... job."
+  },
+  {
+   "type": "mc",
+   "area": "Adjective or adverb?",
+   "color": 2,
+   "lab": "Choose the correct alternative.",
+   "prompt": "We had ___ rain all day.",
+   "options": [
+    "heavily",
+    "heavy"
+   ],
+   "answer": "heavy",
+   "why": "Descrive un nome (rain): heavy.",
+   "speak": "We had ... rain all day."
+  },
+  {
+   "type": "mc",
+   "area": "Adjective or adverb?",
+   "color": 0,
+   "lab": "Choose the correct alternative.",
+   "prompt": "Rain fell ___ all day.",
+   "options": [
+    "heavily",
+    "heavy"
+   ],
+   "answer": "heavily",
+   "why": "Descrive un verbo (fell): heavily.",
+   "speak": "Rain fell ... all day."
+  },
+  {
+   "type": "mc",
+   "area": "Adjective or adverb?",
+   "color": 1,
+   "lab": "Choose the correct alternative.",
+   "prompt": "He is very ___ at French.",
+   "options": [
+    "good",
+    "well"
+   ],
+   "answer": "good",
+   "why": "Dopo be: aggettivo. be good at = essere bravo in.",
+   "speak": "He is very ... at French."
+  },
+  {
+   "type": "mc",
+   "area": "Adjective or adverb?",
+   "color": 2,
+   "lab": "Choose the correct alternative.",
+   "prompt": "He can speak French very ___.",
+   "options": [
+    "good",
+    "well"
+   ],
+   "answer": "well",
+   "why": "Descrive come parla (verbo): well.",
+   "speak": "He can speak French very ...."
+  }
+ ]
+}

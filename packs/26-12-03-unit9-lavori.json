@@ -1,0 +1,895 @@
+{
+ "id": "en-14-unit9-lavori",
+ "subject": "Inglese",
+ "lang": "en",
+ "updated": "2026-12-03",
+ "title": "Unit 9 — i lavori e il mondo del lavoro",
+ "blurb": "Lavori, qualità, job / work, wage / salary, employer / employee, job + …, take up, carry out.",
+ "items": [
+  {
+   "type": "info",
+   "title": "Unit 9 — i lavori e il mondo del lavoro",
+   "html": "<p style='margin:0 0 6px;font-size:15px'><b>Lavori</b>: surgeon (chirurgo) · vet · architect · firefighter (vigile del fuoco) · accountant (commercialista) · lawyer (avvocato) · engineer · mechanic · electrician · scientist · bricklayer (muratore) · carpenter (falegname) · hairdresser · flight attendant · tour guide</p><p style='margin:0 0 6px;font-size:15px'><b>job</b> = un posto (si conta) · <b>work</b> = il lavoro, la fatica · <b>wage</b> = paga settimanale · <b>salary</b> = stipendio · <b>employer</b> = datore di lavoro · <b>employee</b> = dipendente</p><p style='margin:0;font-size:15px'><b>take up</b> = iniziare · <b>carry out</b> = svolgere</p>"
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 0,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person operates on the human body.",
+   "options": [
+    "scientist",
+    "surgeon",
+    "mechanic"
+   ],
+   "answer": "surgeon",
+   "why": "surgeon = chirurgo.",
+   "speak": "This person operates on the human body."
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 1,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person takes care of animals.",
+   "options": [
+    "vet",
+    "nurse",
+    "chef"
+   ],
+   "answer": "vet",
+   "why": "vet = veterinario.",
+   "speak": "This person takes care of animals."
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 2,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person designs buildings.",
+   "options": [
+    "engineer",
+    "electrician",
+    "architect"
+   ],
+   "answer": "architect",
+   "why": "architect = architetto. L'engineer progetta macchine e strutture.",
+   "speak": "This person designs buildings."
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 0,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person extinguishes fires.",
+   "options": [
+    "firefighter",
+    "police officer",
+    "pilot"
+   ],
+   "answer": "firefighter",
+   "why": "firefighter = vigile del fuoco.",
+   "speak": "This person extinguishes fires."
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 1,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person prepares financial reports.",
+   "options": [
+    "lawyer",
+    "accountant",
+    "manager"
+   ],
+   "answer": "accountant",
+   "why": "accountant = commercialista, contabile.",
+   "speak": "This person prepares financial reports."
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 2,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person represents clients in court.",
+   "options": [
+    "accountant",
+    "journalist",
+    "lawyer"
+   ],
+   "answer": "lawyer",
+   "why": "lawyer = avvocato. Court = tribunale.",
+   "speak": "This person represents clients in court."
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 0,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person designs machines or structures.",
+   "options": [
+    "engineer",
+    "architect",
+    "mechanic"
+   ],
+   "answer": "engineer",
+   "why": "engineer = ingegnere.",
+   "speak": "This person designs machines or structures."
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 1,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person prepares meals.",
+   "options": [
+    "waiter",
+    "cook",
+    "surgeon"
+   ],
+   "answer": "cook",
+   "why": "cook / chef = cuoco. Il waiter porta i piatti al tavolo.",
+   "speak": "This person prepares meals."
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 2,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person repairs cars.",
+   "options": [
+    "electrician",
+    "engineer",
+    "mechanic"
+   ],
+   "answer": "mechanic",
+   "why": "mechanic = meccanico.",
+   "speak": "This person repairs cars."
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 0,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person installs electrical equipment.",
+   "options": [
+    "electrician",
+    "scientist",
+    "carpenter"
+   ],
+   "answer": "electrician",
+   "why": "electrician = elettricista.",
+   "speak": "This person installs electrical equipment."
+  },
+  {
+   "type": "mc",
+   "area": "Who does it?",
+   "color": 1,
+   "lab": "Quale lavoro è?",
+   "prompt": "This person conducts research in a particular field.",
+   "options": [
+    "teacher",
+    "scientist",
+    "dentist"
+   ],
+   "answer": "scientist",
+   "why": "scientist = scienziato. Research = ricerca.",
+   "speak": "This person conducts research in a particular field."
+  },
+  {
+   "type": "txt",
+   "area": "Spell the job",
+   "color": 2,
+   "lab": "Scrivi il lavoro: insegnante",
+   "q": "t _ _ c h _",
+   "sub": "Le lettere che vedi ti aiutano.",
+   "answer": "teacher",
+   "why": "t _ _ c h _ = teacher (insegnante)."
+  },
+  {
+   "type": "txt",
+   "area": "Spell the job",
+   "color": 0,
+   "lab": "Scrivi il lavoro: cameriere",
+   "q": "w a _ t _ r",
+   "sub": "Le lettere che vedi ti aiutano.",
+   "answer": "waiter",
+   "why": "w a _ t _ r = waiter (cameriere)."
+  },
+  {
+   "type": "txt",
+   "area": "Spell the job",
+   "color": 1,
+   "lab": "Scrivi il lavoro: infermiere",
+   "q": "n _ r _ e",
+   "sub": "Le lettere che vedi ti aiutano.",
+   "answer": "nurse",
+   "why": "n _ r _ e = nurse (infermiere)."
+  },
+  {
+   "type": "txt",
+   "area": "Spell the job",
+   "color": 2,
+   "lab": "Scrivi il lavoro: dentista",
+   "q": "d e n _ _ _ t",
+   "sub": "Le lettere che vedi ti aiutano.",
+   "answer": "dentist",
+   "why": "d e n _ _ _ t = dentist (dentista)."
+  },
+  {
+   "type": "txt",
+   "area": "Spell the job",
+   "color": 0,
+   "lab": "Scrivi il lavoro: segretario",
+   "q": "s _ c r _ t _ _ y",
+   "sub": "Le lettere che vedi ti aiutano.",
+   "answer": "secretary",
+   "why": "s _ c r _ t _ _ y = secretary (segretario)."
+  },
+  {
+   "type": "txt",
+   "area": "Spell the job",
+   "color": 1,
+   "lab": "Scrivi il lavoro",
+   "q": "Martin is a f… d…. He creates really trendy clothes.",
+   "sub": "Scrivi il nome del lavoro in inglese.",
+   "answer": "fashion designer",
+   "why": "fashion designer."
+  },
+  {
+   "type": "txt",
+   "area": "Spell the job",
+   "color": 2,
+   "lab": "Scrivi il lavoro",
+   "q": "Emma is a p…. She flies an airplane.",
+   "sub": "Scrivi il nome del lavoro in inglese.",
+   "answer": "pilot",
+   "why": "pilot."
+  },
+  {
+   "type": "txt",
+   "area": "Spell the job",
+   "color": 0,
+   "lab": "Scrivi il lavoro",
+   "q": "Zara is a j…. She works for a famous magazine.",
+   "sub": "Scrivi il nome del lavoro in inglese.",
+   "answer": "journalist",
+   "why": "journalist."
+  },
+  {
+   "type": "txt",
+   "area": "Spell the job",
+   "color": 1,
+   "lab": "Scrivi il lavoro",
+   "q": "Meg is an a…. She works in an office and deals with different areas of business.",
+   "sub": "Scrivi il nome del lavoro in inglese.",
+   "answer": "accountant",
+   "why": "accountant."
+  },
+  {
+   "type": "txt",
+   "area": "Spell the job",
+   "color": 2,
+   "lab": "Scrivi il lavoro",
+   "q": "Luke is a v…. He looks after animals.",
+   "sub": "Scrivi il nome del lavoro in inglese.",
+   "answer": "vet",
+   "why": "vet."
+  },
+  {
+   "type": "mc",
+   "area": "Jobs in English",
+   "color": 0,
+   "lab": "Come si dice in inglese?",
+   "prompt": "muratore",
+   "options": [
+    "carpenter",
+    "bricklayer",
+    "mechanic"
+   ],
+   "answer": "bricklayer",
+   "why": "bricklayer = muratore (brick = mattone)."
+  },
+  {
+   "type": "mc",
+   "area": "Jobs in English",
+   "color": 1,
+   "lab": "Come si dice in inglese?",
+   "prompt": "falegname",
+   "options": [
+    "carpenter",
+    "hairdresser",
+    "engineer"
+   ],
+   "answer": "carpenter",
+   "why": "carpenter = falegname."
+  },
+  {
+   "type": "mc",
+   "area": "Jobs in English",
+   "color": 2,
+   "lab": "Come si dice in inglese?",
+   "prompt": "parrucchiere",
+   "options": [
+    "tour guide",
+    "hairdresser",
+    "fashion designer"
+   ],
+   "answer": "hairdresser",
+   "why": "hairdresser = parrucchiere (hair = capelli)."
+  },
+  {
+   "type": "mc",
+   "area": "Jobs in English",
+   "color": 0,
+   "lab": "Come si dice in inglese?",
+   "prompt": "assistente di volo",
+   "options": [
+    "pilot",
+    "flight attendant",
+    "tour guide"
+   ],
+   "answer": "flight attendant",
+   "why": "flight attendant = assistente di volo. Il pilot guida l'aereo."
+  },
+  {
+   "type": "mc",
+   "area": "Jobs in English",
+   "color": 1,
+   "lab": "Come si dice in inglese?",
+   "prompt": "guida turistica",
+   "options": [
+    "tour guide",
+    "manager",
+    "journalist"
+   ],
+   "answer": "tour guide",
+   "why": "tour guide = guida turistica."
+  },
+  {
+   "type": "mc",
+   "area": "Jobs in English",
+   "color": 2,
+   "lab": "Come si dice in inglese?",
+   "prompt": "poliziotto",
+   "options": [
+    "firefighter",
+    "lawyer",
+    "police officer"
+   ],
+   "answer": "police officer",
+   "why": "police officer = poliziotto."
+  },
+  {
+   "type": "mc",
+   "area": "Jobs in English",
+   "color": 0,
+   "lab": "Come si dice in inglese?",
+   "prompt": "fisioterapista",
+   "options": [
+    "psychologist",
+    "physiotherapist",
+    "surgeon"
+   ],
+   "answer": "physiotherapist",
+   "why": "physiotherapist = fisioterapista. Lo psychologist è lo psicologo."
+  },
+  {
+   "type": "mc",
+   "area": "Jobs in English",
+   "color": 1,
+   "lab": "Come si dice in inglese?",
+   "prompt": "dirigente, direttore",
+   "options": [
+    "manager",
+    "employee",
+    "secretary"
+   ],
+   "answer": "manager",
+   "why": "manager = dirigente."
+  },
+  {
+   "type": "mc",
+   "area": "Qualities",
+   "color": 2,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "punctual",
+   "options": [
+    "puntuale",
+    "preciso",
+    "pratico"
+   ],
+   "answer": "puntuale",
+   "why": "punctual = puntuale, mai in ritardo.",
+   "speak": "punctual"
+  },
+  {
+   "type": "mc",
+   "area": "Qualities",
+   "color": 0,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "skilful",
+   "options": [
+    "abile",
+    "pieno",
+    "severo"
+   ],
+   "answer": "abile",
+   "why": "skilful = abile, bravo (skill = abilità).",
+   "speak": "skilful"
+  },
+  {
+   "type": "mc",
+   "area": "Qualities",
+   "color": 1,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "enterprising",
+   "options": [
+    "efficiente",
+    "intraprendente",
+    "interessante"
+   ],
+   "answer": "intraprendente",
+   "why": "enterprising = intraprendente, ha iniziativa.",
+   "speak": "enterprising"
+  },
+  {
+   "type": "mc",
+   "area": "Qualities",
+   "color": 2,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "imaginative",
+   "options": [
+    "immaginario",
+    "fantasioso, creativo",
+    "paziente"
+   ],
+   "answer": "fantasioso, creativo",
+   "why": "imaginative = fantasioso, pieno di idee.",
+   "speak": "imaginative"
+  },
+  {
+   "type": "mc",
+   "area": "Qualities",
+   "color": 0,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "qualified",
+   "options": [
+    "qualificato",
+    "di qualità",
+    "competente"
+   ],
+   "answer": "qualificato",
+   "why": "qualified = qualificato, ha il titolo di studio per quel lavoro.",
+   "speak": "qualified"
+  },
+  {
+   "type": "mc",
+   "area": "Qualities",
+   "color": 1,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "patient",
+   "options": [
+    "paziente",
+    "malato",
+    "puntuale"
+   ],
+   "answer": "paziente",
+   "why": "patient = paziente (che sa aspettare). Come nome è anche il paziente del medico.",
+   "speak": "patient"
+  },
+  {
+   "type": "mc",
+   "area": "Qualities",
+   "color": 2,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "efficient",
+   "options": [
+    "sufficiente",
+    "efficiente",
+    "flessibile"
+   ],
+   "answer": "efficiente",
+   "why": "efficient = efficiente, lavora bene senza perdere tempo.",
+   "speak": "efficient"
+  },
+  {
+   "type": "mc",
+   "area": "Qualities",
+   "color": 0,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "flexible",
+   "options": [
+    "fragile",
+    "flessibile",
+    "felice"
+   ],
+   "answer": "flessibile",
+   "why": "flexible = flessibile, si adatta ai cambiamenti.",
+   "speak": "flexible"
+  },
+  {
+   "type": "mc",
+   "area": "Which quality?",
+   "color": 1,
+   "lab": "Quale qualità serve?",
+   "prompt": "A pilot must be ___: one small mistake can be dangerous.",
+   "options": [
+    "precise",
+    "enterprising",
+    "imaginative"
+   ],
+   "answer": "precise",
+   "why": "precise = preciso: niente errori.",
+   "speak": "A pilot must be ...: one small mistake can be dangerous."
+  },
+  {
+   "type": "mc",
+   "area": "Which quality?",
+   "color": 2,
+   "lab": "Quale qualità serve?",
+   "prompt": "A tour guide must be ___: the group can't wait for him.",
+   "options": [
+    "innovative",
+    "punctual",
+    "practical"
+   ],
+   "answer": "punctual",
+   "why": "punctual = puntuale.",
+   "speak": "A tour guide must be ...: the group can't wait for him."
+  },
+  {
+   "type": "mc",
+   "area": "Which quality?",
+   "color": 0,
+   "lab": "Quale qualità serve?",
+   "prompt": "A fashion designer must be innovative and ___.",
+   "options": [
+    "patient",
+    "punctual",
+    "imaginative"
+   ],
+   "answer": "imaginative",
+   "why": "imaginative = fantasioso: inventa vestiti nuovi.",
+   "speak": "A fashion designer must be innovative and ...."
+  },
+  {
+   "type": "mc",
+   "area": "Which quality?",
+   "color": 1,
+   "lab": "Quale qualità serve?",
+   "prompt": "A physiotherapist must be ___ with people who take a long time to get better.",
+   "options": [
+    "patient",
+    "efficient",
+    "enterprising"
+   ],
+   "answer": "patient",
+   "why": "patient = paziente: sa aspettare.",
+   "speak": "A physiotherapist must be ... with people who take a long time to get better."
+  },
+  {
+   "type": "mc",
+   "area": "The world of work",
+   "color": 2,
+   "lab": "Scegli la parola giusta",
+   "prompt": "The ___ sent Ava on a training course. (the owner of the company)",
+   "options": [
+    "employer",
+    "employee",
+    "job",
+    "work"
+   ],
+   "answer": "employer",
+   "why": "employer = datore di lavoro.",
+   "speak": "The employer sent Ava on a training course."
+  },
+  {
+   "type": "mc",
+   "area": "The world of work",
+   "color": 0,
+   "lab": "Scegli la parola giusta",
+   "prompt": "She is a government ___. (a worker)",
+   "options": [
+    "employee",
+    "employer",
+    "work",
+    "job"
+   ],
+   "answer": "employee",
+   "why": "employee = dipendente.",
+   "speak": "She is a government employee."
+  },
+  {
+   "type": "mc",
+   "area": "The world of work",
+   "color": 1,
+   "lab": "Scegli la parola giusta",
+   "prompt": "My ___ in the company involves a lot of effort. (my position)",
+   "options": [
+    "job",
+    "work",
+    "wage",
+    "salary"
+   ],
+   "answer": "job",
+   "why": "job = il posto, il lavoro che fai.",
+   "speak": "My job in the company involves a lot of effort."
+  },
+  {
+   "type": "mc",
+   "area": "The world of work",
+   "color": 2,
+   "lab": "Scegli la parola giusta",
+   "prompt": "Being a nurse is hard ___. (effort)",
+   "options": [
+    "work",
+    "job",
+    "salary",
+    "wage"
+   ],
+   "answer": "work",
+   "why": "work = lavoro come fatica: hard work.",
+   "speak": "Being a nurse is hard work."
+  },
+  {
+   "type": "mc",
+   "area": "The world of work",
+   "color": 0,
+   "lab": "Scegli la parola giusta",
+   "prompt": "What is the annual ___ for this management position?",
+   "options": [
+    "salary",
+    "wage",
+    "job",
+    "work"
+   ],
+   "answer": "salary",
+   "why": "salary = stipendio annuale o mensile.",
+   "speak": "What is the annual salary for this management position?"
+  },
+  {
+   "type": "mc",
+   "area": "The world of work",
+   "color": 1,
+   "lab": "Scegli la parola giusta",
+   "prompt": "The weekly ___ for a worker is often not very high.",
+   "options": [
+    "wage",
+    "salary",
+    "work",
+    "job"
+   ],
+   "answer": "wage",
+   "why": "wage = paga settimanale.",
+   "speak": "The weekly wage for a worker is often not very high."
+  },
+  {
+   "type": "mc",
+   "area": "The world of work",
+   "color": 2,
+   "lab": "Scegli la parola giusta",
+   "prompt": "I'm going to ___ for that position as a manager.",
+   "options": [
+    "apply",
+    "work",
+    "job",
+    "wage"
+   ],
+   "answer": "apply",
+   "why": "apply for = fare domanda per un lavoro.",
+   "speak": "I'm going to apply for that position as a manager."
+  },
+  {
+   "type": "mc",
+   "area": "The world of work",
+   "color": 0,
+   "lab": "Scegli la parola giusta",
+   "prompt": "Susan's boss appreciates her ___ and thinks she is hard-working.",
+   "options": [
+    "work",
+    "job",
+    "salary",
+    "wage"
+   ],
+   "answer": "work",
+   "why": "her work = il suo lavoro, quello che fa.",
+   "speak": "Susan's boss appreciates her work and thinks she is hard-working."
+  },
+  {
+   "type": "mc",
+   "area": "What kind of job?",
+   "color": 1,
+   "lab": "Che tipo di lavoro è?",
+   "prompt": "Every day Kyra starts work at 9 a.m. and finishes in the late afternoon.",
+   "options": [
+    "nine-to-five job",
+    "summer job",
+    "part-time job"
+   ],
+   "answer": "nine-to-five job",
+   "why": "Dalle 9 alle 5, tutti i giorni: nine-to-five job.",
+   "speak": "Every day Kyra starts work at 9 a.m. and finishes in the late afternoon."
+  },
+  {
+   "type": "mc",
+   "area": "What kind of job?",
+   "color": 2,
+   "lab": "Che tipo di lavoro è?",
+   "prompt": "He works a lot and has little free time, but he earns a good salary.",
+   "options": [
+    "low-paid job",
+    "well-paid job",
+    "temporary job"
+   ],
+   "answer": "well-paid job",
+   "why": "Guadagna bene: well-paid job.",
+   "speak": "He works a lot and has little free time, but he earns a good salary."
+  },
+  {
+   "type": "mc",
+   "area": "What kind of job?",
+   "color": 0,
+   "lab": "Che tipo di lavoro è?",
+   "prompt": "Daisy earns very little money.",
+   "options": [
+    "well-paid job",
+    "full-time job",
+    "low-paid job"
+   ],
+   "answer": "low-paid job",
+   "why": "Guadagna poco: low-paid job.",
+   "speak": "Daisy earns very little money."
+  },
+  {
+   "type": "mc",
+   "area": "What kind of job?",
+   "color": 1,
+   "lab": "Che tipo di lavoro è?",
+   "prompt": "Maggie works at the hospital two days a week.",
+   "options": [
+    "part-time job",
+    "full-time job",
+    "nine-to-five job"
+   ],
+   "answer": "part-time job",
+   "why": "Solo due giorni a settimana: part-time job.",
+   "speak": "Maggie works at the hospital two days a week."
+  },
+  {
+   "type": "mc",
+   "area": "What kind of job?",
+   "color": 2,
+   "lab": "Che tipo di lavoro è?",
+   "prompt": "Ian works for a local restaurant in the summer holidays.",
+   "options": [
+    "full-time job",
+    "summer job",
+    "well-paid job"
+   ],
+   "answer": "summer job",
+   "why": "Solo d'estate: summer job.",
+   "speak": "Ian works for a local restaurant in the summer holidays."
+  },
+  {
+   "type": "mc",
+   "area": "What kind of job?",
+   "color": 0,
+   "lab": "Che tipo di lavoro è?",
+   "prompt": "When I left college, I sent my CV and a cover letter to several companies.",
+   "options": [
+    "have a job interview",
+    "apply for a job",
+    "take up a job"
+   ],
+   "answer": "apply for a job",
+   "why": "Mandare il CV = apply for a job.",
+   "speak": "When I left college, I sent my CV and a cover letter to several companies."
+  },
+  {
+   "type": "mc",
+   "area": "What kind of job?",
+   "color": 1,
+   "lab": "Che tipo di lavoro è?",
+   "prompt": "A few companies invited Harry to come and talk about why he wanted the job.",
+   "options": [
+    "apply for a job",
+    "have a job interview",
+    "do a paper round"
+   ],
+   "answer": "have a job interview",
+   "why": "Andare a parlare con l'azienda = have a job interview.",
+   "speak": "A few companies invited Harry to come and talk about why he wanted the job."
+  },
+  {
+   "type": "mc",
+   "area": "Phrasal verbs and idioms",
+   "color": 2,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "take up a career",
+   "options": [
+    "iniziare una carriera",
+    "lasciare una carriera",
+    "raccontare la carriera"
+   ],
+   "answer": "iniziare una carriera",
+   "why": "take up = iniziare (un lavoro, una carriera).",
+   "speak": "take up a career"
+  },
+  {
+   "type": "mc",
+   "area": "Phrasal verbs and idioms",
+   "color": 0,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "carry out a task",
+   "options": [
+    "portare via un compito",
+    "svolgere un compito",
+    "rifiutare un compito"
+   ],
+   "answer": "svolgere un compito",
+   "why": "carry out = svolgere, eseguire.",
+   "speak": "carry out a task"
+  },
+  {
+   "type": "mc",
+   "area": "Phrasal verbs and idioms",
+   "color": 1,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "follow in your father's footsteps",
+   "options": [
+    "camminare dietro al papà",
+    "fare lo stesso lavoro del papà",
+    "andare a lavorare a piedi"
+   ],
+   "answer": "fare lo stesso lavoro del papà",
+   "why": "Seguire le orme: fare quello che ha fatto lui.",
+   "speak": "follow in your father's footsteps"
+  },
+  {
+   "type": "mc",
+   "area": "Phrasal verbs and idioms",
+   "color": 2,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "She did a good job.",
+   "options": [
+    "Ha trovato un buon lavoro.",
+    "Ha fatto bene il suo lavoro.",
+    "Ha fatto un lavoro ben pagato."
+   ],
+   "answer": "Ha fatto bene il suo lavoro.",
+   "why": "do a good job = fare bene un lavoro.",
+   "speak": "She did a good job."
+  },
+  {
+   "type": "mc",
+   "area": "Phrasal verbs and idioms",
+   "color": 0,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "make a living",
+   "options": [
+    "guadagnarsi da vivere",
+    "fare una vita tranquilla",
+    "fare un soggiorno"
+   ],
+   "answer": "guadagnarsi da vivere",
+   "why": "make a living = guadagnare i soldi per vivere.",
+   "speak": "make a living"
+  },
+  {
+   "type": "mc",
+   "area": "Phrasal verbs and idioms",
+   "color": 1,
+   "lab": "Che cosa vuol dire?",
+   "prompt": "do a paper round",
+   "options": [
+    "scrivere un tema",
+    "consegnare i giornali",
+    "fare un giro di carta"
+   ],
+   "answer": "consegnare i giornali",
+   "why": "paper round = il giro di consegna dei giornali.",
+   "speak": "do a paper round"
+  }
+ ]
+}

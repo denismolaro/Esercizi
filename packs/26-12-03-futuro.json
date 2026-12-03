@@ -1,0 +1,1438 @@
+{
+ "id": "en-15-futuro",
+ "subject": "Inglese",
+ "lang": "en",
+ "updated": "2026-12-03",
+ "title": "Il futuro — present continuous, be going to, will",
+ "blurb": "Già organizzato → present continuous · intenzione o prova davanti agli occhi → be going to · decisione ora, promessa, offerta, opinione → will.",
+ "items": [
+  {
+   "type": "info",
+   "title": "Il futuro — present continuous, be going to, will",
+   "html": "<p style='margin:0 0 6px;font-size:15px'><b style='color:#1F7A4D'>📅 present continuous</b>: già organizzato (orario, biglietto, appuntamento). <i>I'm meeting Jenny at 5.</i></p><p style='margin:0 0 6px;font-size:15px'><b style='color:#1D5FA8'>🎯 be going to</b>: deciso prima, oppure lo vedo arrivare. <i>I'm going to study Law. · Look! It's going to rain.</i></p><p style='margin:0;font-size:15px'><b style='color:#B4531A'>💡 will</b>: lo decido adesso, prometto, offro, penso. <i>I'll answer it. · I think it will rain.</i> Niente will can / will must: will be able to, will have to.</p>"
+  },
+  {
+   "type": "mc",
+   "area": "Now or future?",
+   "color": 0,
+   "lab": "Present continuous: adesso o futuro?",
+   "prompt": "What are you doing next summer? Have you got any plans?",
+   "options": [
+    "adesso, in corso",
+    "futuro programmato"
+   ],
+   "answer": "futuro programmato",
+   "why": "next summer = futuro.",
+   "speak": "What are you doing next summer? Have you got any plans?"
+  },
+  {
+   "type": "mc",
+   "area": "Now or future?",
+   "color": 1,
+   "lab": "Present continuous: adesso o futuro?",
+   "prompt": "Rick is in the kitchen. He's having a snack.",
+   "options": [
+    "adesso, in corso",
+    "futuro programmato"
+   ],
+   "answer": "adesso, in corso",
+   "why": "È in cucina adesso: azione in corso.",
+   "speak": "Rick is in the kitchen. He's having a snack."
+  },
+  {
+   "type": "mc",
+   "area": "Now or future?",
+   "color": 2,
+   "lab": "Present continuous: adesso o futuro?",
+   "prompt": "'What time are they leaving?' 'In a few minutes.'",
+   "options": [
+    "adesso, in corso",
+    "futuro programmato"
+   ],
+   "answer": "futuro programmato",
+   "why": "in a few minutes = tra pochi minuti: futuro.",
+   "speak": "'What time are they leaving?' 'In a few minutes.'"
+  },
+  {
+   "type": "mc",
+   "area": "Now or future?",
+   "color": 0,
+   "lab": "Present continuous: adesso o futuro?",
+   "prompt": "'What are you doing?' 'I'm writing an email.'",
+   "options": [
+    "adesso, in corso",
+    "futuro programmato"
+   ],
+   "answer": "adesso, in corso",
+   "why": "Lo sta facendo adesso.",
+   "speak": "'What are you doing?' 'I'm writing an email.'"
+  },
+  {
+   "type": "mc",
+   "area": "Now or future?",
+   "color": 1,
+   "lab": "Present continuous: adesso o futuro?",
+   "prompt": "Mary's working at a supermarket at the moment.",
+   "options": [
+    "adesso, in corso",
+    "futuro programmato"
+   ],
+   "answer": "adesso, in corso",
+   "why": "at the moment = adesso.",
+   "speak": "Mary's working at a supermarket at the moment."
+  },
+  {
+   "type": "mc",
+   "area": "Now or future?",
+   "color": 2,
+   "lab": "Present continuous: adesso o futuro?",
+   "prompt": "He's taking an exam next week.",
+   "options": [
+    "adesso, in corso",
+    "futuro programmato"
+   ],
+   "answer": "futuro programmato",
+   "why": "next week = futuro programmato.",
+   "speak": "He's taking an exam next week."
+  },
+  {
+   "type": "txt",
+   "area": "Future arrangements",
+   "color": 0,
+   "lab": "Completa con present continuous",
+   "q": "We ___ (play) football this afternoon.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "are playing",
+   "alts": [
+    "'re playing"
+   ],
+   "why": "Già organizzato («this afternoon»): present continuous → are playing."
+  },
+  {
+   "type": "txt",
+   "area": "Future arrangements",
+   "color": 1,
+   "lab": "Completa con present continuous",
+   "q": "I ___ (leave) for Greece next Friday.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "am leaving",
+   "alts": [
+    "'m leaving"
+   ],
+   "why": "Già organizzato («next Friday»): present continuous → am leaving."
+  },
+  {
+   "type": "txt",
+   "area": "Future arrangements",
+   "color": 2,
+   "lab": "Completa con present continuous",
+   "q": "Betty and Alan ___ (visit) their grandparents next Sunday.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "are visiting",
+   "alts": [
+    "'re visiting"
+   ],
+   "why": "Già organizzato («next Sunday»): present continuous → are visiting."
+  },
+  {
+   "type": "txt",
+   "area": "Future arrangements",
+   "color": 0,
+   "lab": "Completa con present continuous",
+   "q": "My cousin ___ (come) over for the weekend.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "is coming",
+   "alts": [
+    "'s coming"
+   ],
+   "why": "Già organizzato («for the weekend»): present continuous → is coming."
+  },
+  {
+   "type": "txt",
+   "area": "Future arrangements",
+   "color": 1,
+   "lab": "Completa con present continuous",
+   "q": "Sandra ___ (meet) Jane for coffee at 11 a.m.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "is meeting",
+   "alts": [
+    "'s meeting"
+   ],
+   "why": "Già organizzato («at 11 a.m.»): present continuous → is meeting."
+  },
+  {
+   "type": "txt",
+   "area": "Future arrangements",
+   "color": 2,
+   "lab": "Completa con present continuous",
+   "q": "___ (you / do) anything tomorrow afternoon?",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "are you doing",
+   "alts": [],
+   "why": "Già organizzato («tomorrow afternoon»): present continuous → are you doing."
+  },
+  {
+   "type": "txt",
+   "area": "Future arrangements",
+   "color": 0,
+   "lab": "Completa con present continuous",
+   "q": "She ___ (not / come) to the party tonight.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "is not coming",
+   "alts": [
+    "'s not coming"
+   ],
+   "why": "Già organizzato («tonight»): present continuous → is not coming."
+  },
+  {
+   "type": "mc",
+   "area": "Intention or arrangement?",
+   "color": 1,
+   "lab": "Intenzione o azione programmata?",
+   "prompt": "I'm meeting the manager at 3 o'clock.",
+   "options": [
+    "intenzione",
+    "azione programmata"
+   ],
+   "answer": "azione programmata",
+   "why": "Appuntamento con orario: azione programmata.",
+   "speak": "I'm meeting the manager at 3 o'clock."
+  },
+  {
+   "type": "mc",
+   "area": "Intention or arrangement?",
+   "color": 2,
+   "lab": "Intenzione o azione programmata?",
+   "prompt": "I'm going to become a lawyer.",
+   "options": [
+    "intenzione",
+    "azione programmata"
+   ],
+   "answer": "intenzione",
+   "why": "be going to: intenzione.",
+   "speak": "I'm going to become a lawyer."
+  },
+  {
+   "type": "mc",
+   "area": "Intention or arrangement?",
+   "color": 0,
+   "lab": "Intenzione o azione programmata?",
+   "prompt": "We're going to the theatre tonight.",
+   "options": [
+    "intenzione",
+    "azione programmata"
+   ],
+   "answer": "azione programmata",
+   "why": "Attenzione: è il present continuous di go (going + to the theatre), con tonight. Azione programmata.",
+   "speak": "We're going to the theatre tonight."
+  },
+  {
+   "type": "mc",
+   "area": "Intention or arrangement?",
+   "color": 1,
+   "lab": "Intenzione o azione programmata?",
+   "prompt": "They're having a party next Saturday.",
+   "options": [
+    "intenzione",
+    "azione programmata"
+   ],
+   "answer": "azione programmata",
+   "why": "Present continuous + next Saturday: programmata.",
+   "speak": "They're having a party next Saturday."
+  },
+  {
+   "type": "mc",
+   "area": "Intention or arrangement?",
+   "color": 2,
+   "lab": "Intenzione o azione programmata?",
+   "prompt": "Pamela is going to study Chemistry.",
+   "options": [
+    "intenzione",
+    "azione programmata"
+   ],
+   "answer": "intenzione",
+   "why": "is going to + study: intenzione.",
+   "speak": "Pamela is going to study Chemistry."
+  },
+  {
+   "type": "mc",
+   "area": "Intention or arrangement?",
+   "color": 0,
+   "lab": "Intenzione o azione programmata?",
+   "prompt": "I'm going to learn to drive one day.",
+   "options": [
+    "intenzione",
+    "azione programmata"
+   ],
+   "answer": "intenzione",
+   "why": "one day = un giorno, prima o poi: intenzione.",
+   "speak": "I'm going to learn to drive one day."
+  },
+  {
+   "type": "txt",
+   "area": "Be going to",
+   "color": 1,
+   "lab": "Completa con be going to",
+   "q": "Aisha ___ (study) Law at university.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "is going to study",
+   "alts": [
+    "'s going to study"
+   ],
+   "why": "Intenzione: be going to → is going to study."
+  },
+  {
+   "type": "txt",
+   "area": "Be going to",
+   "color": 2,
+   "lab": "Completa con be going to",
+   "q": "They ___ (look for) a new place to live after the summer holidays.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "are going to look for",
+   "alts": [
+    "'re going to look for"
+   ],
+   "why": "Intenzione: be going to → are going to look for."
+  },
+  {
+   "type": "txt",
+   "area": "Be going to",
+   "color": 0,
+   "lab": "Completa con be going to",
+   "q": "'___ (you / take up) acting?' 'Yes, I am.'",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "are you going to take up",
+   "alts": [],
+   "why": "Intenzione: be going to → are you going to take up."
+  },
+  {
+   "type": "txt",
+   "area": "Be going to",
+   "color": 1,
+   "lab": "Completa con be going to",
+   "q": "Ted ___ (not choose) a job in health care.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "is not going to choose",
+   "alts": [
+    "'s not going to choose"
+   ],
+   "why": "Intenzione: be going to → is not going to choose."
+  },
+  {
+   "type": "txt",
+   "area": "Be going to",
+   "color": 2,
+   "lab": "Completa con be going to",
+   "q": "I ___ (go) to an art exhibition this weekend.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "am going to go",
+   "alts": [
+    "'m going",
+    "'m going to",
+    "'m going to go",
+    "am going",
+    "am going to"
+   ],
+   "why": "Intenzione: be going to → am going to go."
+  },
+  {
+   "type": "txt",
+   "area": "Be going to",
+   "color": 0,
+   "lab": "Completa con be going to",
+   "q": "My half-sister ___ (become) a pilot.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "is going to become",
+   "alts": [
+    "'s going to become"
+   ],
+   "why": "Intenzione: be going to → is going to become."
+  },
+  {
+   "type": "txt",
+   "area": "Be going to",
+   "color": 1,
+   "lab": "Completa con be going to",
+   "q": "We ___ (not / help) you again.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "are not going to help",
+   "alts": [
+    "'re not going to help"
+   ],
+   "why": "Intenzione: be going to → are not going to help."
+  },
+  {
+   "type": "txt",
+   "area": "Be going to",
+   "color": 2,
+   "lab": "Completa con be going to",
+   "q": "___ (you / cook) dinner?",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "are you going to cook",
+   "alts": [],
+   "why": "Intenzione: be going to → are you going to cook."
+  },
+  {
+   "type": "txt",
+   "area": "Be going to",
+   "color": 0,
+   "lab": "Completa con be going to",
+   "q": "Sarah ___ (not / share) her biscuits.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "is not going to share",
+   "alts": [
+    "'s not going to share"
+   ],
+   "why": "Intenzione: be going to → is not going to share."
+  },
+  {
+   "type": "mc",
+   "area": "Why will?",
+   "color": 1,
+   "lab": "Perché will?",
+   "prompt": "She expects she'll receive a rise in salary.",
+   "options": [
+    "previsione / opinione",
+    "decisione del momento",
+    "promessa",
+    "offerta"
+   ],
+   "answer": "previsione / opinione",
+   "why": "expects = si aspetta: previsione.",
+   "speak": "She expects she'll receive a rise in salary."
+  },
+  {
+   "type": "mc",
+   "area": "Why will?",
+   "color": 2,
+   "lab": "Perché will?",
+   "prompt": "This bag is very heavy. I'll ask Dad to help me carry it.",
+   "options": [
+    "previsione / opinione",
+    "decisione del momento",
+    "promessa",
+    "offerta"
+   ],
+   "answer": "decisione del momento",
+   "why": "Si accorge ora che la borsa è pesante e decide.",
+   "speak": "This bag is very heavy. I'll ask Dad to help me carry it."
+  },
+  {
+   "type": "mc",
+   "area": "Why will?",
+   "color": 0,
+   "lab": "Perché will?",
+   "prompt": "I'm a good cook. I'll teach you how to cook delicious meals.",
+   "options": [
+    "previsione / opinione",
+    "decisione del momento",
+    "promessa",
+    "offerta"
+   ],
+   "answer": "offerta",
+   "why": "Si offre di insegnare: offerta.",
+   "speak": "I'm a good cook. I'll teach you how to cook delicious meals."
+  },
+  {
+   "type": "mc",
+   "area": "Why will?",
+   "color": 1,
+   "lab": "Perché will?",
+   "prompt": "Don't be afraid! We'll always stand by you.",
+   "options": [
+    "previsione / opinione",
+    "decisione del momento",
+    "promessa",
+    "offerta"
+   ],
+   "answer": "promessa",
+   "why": "Ti staremo sempre vicino: promessa.",
+   "speak": "Don't be afraid! We'll always stand by you."
+  },
+  {
+   "type": "mc",
+   "area": "Why will?",
+   "color": 2,
+   "lab": "Perché will?",
+   "prompt": "I think green jobs will interest young generations.",
+   "options": [
+    "previsione / opinione",
+    "decisione del momento",
+    "promessa",
+    "offerta"
+   ],
+   "answer": "previsione / opinione",
+   "why": "I think: opinione.",
+   "speak": "I think green jobs will interest young generations."
+  },
+  {
+   "type": "mc",
+   "area": "Why will?",
+   "color": 0,
+   "lab": "Perché will?",
+   "prompt": "The phone is ringing. I'll answer it.",
+   "options": [
+    "previsione / opinione",
+    "decisione del momento",
+    "promessa",
+    "offerta"
+   ],
+   "answer": "decisione del momento",
+   "why": "Squilla adesso: decisione del momento.",
+   "speak": "The phone is ringing. I'll answer it."
+  },
+  {
+   "type": "mc",
+   "area": "Why will?",
+   "color": 1,
+   "lab": "Perché will?",
+   "prompt": "I promise I'll phone you this evening.",
+   "options": [
+    "previsione / opinione",
+    "decisione del momento",
+    "promessa",
+    "offerta"
+   ],
+   "answer": "promessa",
+   "why": "I promise: promessa.",
+   "speak": "I promise I'll phone you this evening."
+  },
+  {
+   "type": "mc",
+   "area": "Why will?",
+   "color": 2,
+   "lab": "Perché will?",
+   "prompt": "Those bags look heavy. I'll help you carry them.",
+   "options": [
+    "previsione / opinione",
+    "decisione del momento",
+    "promessa",
+    "offerta"
+   ],
+   "answer": "offerta",
+   "why": "Aiuto offerto: offerta.",
+   "speak": "Those bags look heavy. I'll help you carry them."
+  },
+  {
+   "type": "txt",
+   "area": "Will",
+   "color": 0,
+   "lab": "Completa con will",
+   "q": "I think he ___ (apply for) the position of tour guide.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "will apply for",
+   "alts": [
+    "'ll apply for"
+   ],
+   "why": "I think: will → will apply for."
+  },
+  {
+   "type": "txt",
+   "area": "Will",
+   "color": 1,
+   "lab": "Completa con will",
+   "q": "___ (robots / do) most jobs in 50 years?",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "will robots do",
+   "alts": [],
+   "why": "Una domanda sul futuro: will → will robots do."
+  },
+  {
+   "type": "txt",
+   "area": "Will",
+   "color": 2,
+   "lab": "Completa con will",
+   "q": "I hope she ___ (not accept) that job because it's very hard and low-paid.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "will not accept",
+   "alts": [],
+   "why": "I hope: will → will not accept."
+  },
+  {
+   "type": "txt",
+   "area": "Will",
+   "color": 0,
+   "lab": "Completa con will",
+   "q": "'I must write my CV.' 'I ___ (help) you!'",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "will help",
+   "alts": [
+    "'ll help"
+   ],
+   "why": "Un'offerta: will → will help."
+  },
+  {
+   "type": "txt",
+   "area": "Will",
+   "color": 1,
+   "lab": "Completa con will",
+   "q": "She expects she ___ (receive) a rise in salary.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "will receive",
+   "alts": [
+    "'ll receive"
+   ],
+   "why": "Expects: will → will receive."
+  },
+  {
+   "type": "txt",
+   "area": "Will",
+   "color": 2,
+   "lab": "Completa con will",
+   "q": "Don't be afraid! We ___ (always / stand) by you.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "will always stand",
+   "alts": [
+    "'ll always stand"
+   ],
+   "why": "Una promessa: will → will always stand."
+  },
+  {
+   "type": "txt",
+   "area": "Will",
+   "color": 0,
+   "lab": "Completa con will",
+   "q": "I promise I ___ (not tell) anyone your secret.",
+   "sub": "Scrivi tutto quello che va nello spazio.",
+   "answer": "will not tell",
+   "alts": [],
+   "why": "I promise: will → will not tell."
+  },
+  {
+   "type": "mc",
+   "area": "Do you see it or think it?",
+   "color": 1,
+   "lab": "Lo vedi (going to) o lo pensi (will)?",
+   "prompt": "Look at that girl on her bicycle! She ___ fall off!",
+   "options": [
+    "is going to",
+    "will"
+   ],
+   "answer": "is going to",
+   "why": "Look! La vedi: going to.",
+   "speak": "Look at that girl on her bicycle! She ... fall off!"
+  },
+  {
+   "type": "mc",
+   "area": "Do you see it or think it?",
+   "color": 2,
+   "lab": "Lo vedi (going to) o lo pensi (will)?",
+   "prompt": "I'm sure they ___ enjoy the party.",
+   "options": [
+    "are going to",
+    "will"
+   ],
+   "answer": "will",
+   "why": "I'm sure: opinione → will.",
+   "speak": "I'm sure they ... enjoy the party."
+  },
+  {
+   "type": "mc",
+   "area": "Do you see it or think it?",
+   "color": 0,
+   "lab": "Lo vedi (going to) o lo pensi (will)?",
+   "prompt": "We expect that our team ___ win the next World Cup.",
+   "options": [
+    "is going to",
+    "will"
+   ],
+   "answer": "will",
+   "why": "expect: previsione che pensi → will.",
+   "speak": "We expect that our team ... win the next World Cup."
+  },
+  {
+   "type": "mc",
+   "area": "Do you see it or think it?",
+   "color": 1,
+   "lab": "Lo vedi (going to) o lo pensi (will)?",
+   "prompt": "There are black clouds in the sky. It looks like it ___ rain.",
+   "options": [
+    "is going to",
+    "will"
+   ],
+   "answer": "is going to",
+   "why": "Nuvole nere: la prova → going to.",
+   "speak": "There are black clouds in the sky. It looks like it ... rain."
+  },
+  {
+   "type": "mc",
+   "area": "Do you see it or think it?",
+   "color": 2,
+   "lab": "Lo vedi (going to) o lo pensi (will)?",
+   "prompt": "Look! They're closing the gate. We ___ miss the plane.",
+   "options": [
+    "are going to",
+    "will"
+   ],
+   "answer": "are going to",
+   "why": "Il cancello si sta chiudendo: lo vedi → going to.",
+   "speak": "Look! They're closing the gate. We ... miss the plane."
+  },
+  {
+   "type": "mc",
+   "area": "Do you see it or think it?",
+   "color": 0,
+   "lab": "Lo vedi (going to) o lo pensi (will)?",
+   "prompt": "Experts believe that green jobs ___ become the jobs of the future.",
+   "options": [
+    "are going to",
+    "will"
+   ],
+   "answer": "will",
+   "why": "believe: opinione → will.",
+   "speak": "Experts believe that green jobs ... become the jobs of the future."
+  },
+  {
+   "type": "mc",
+   "area": "Do you see it or think it?",
+   "color": 1,
+   "lab": "Lo vedi (going to) o lo pensi (will)?",
+   "prompt": "It's very windy! It ___ be a cold day.",
+   "options": [
+    "is going to",
+    "will"
+   ],
+   "answer": "is going to",
+   "why": "Il vento c'è adesso: prova → going to.",
+   "speak": "It's very windy! It ... be a cold day."
+  },
+  {
+   "type": "mc",
+   "area": "Do you see it or think it?",
+   "color": 2,
+   "lab": "Lo vedi (going to) o lo pensi (will)?",
+   "prompt": "'Do you feel ready for the interview?' 'No, I don't think I ___ get the job.'",
+   "options": [
+    "am going to",
+    "will"
+   ],
+   "answer": "will",
+   "why": "I don't think … will.",
+   "speak": "'Do you feel ready for the interview?' 'No, I don't think I ... get the job.'"
+  },
+  {
+   "type": "mc",
+   "area": "Do you see it or think it?",
+   "color": 0,
+   "lab": "Lo vedi (going to) o lo pensi (will)?",
+   "prompt": "Look out! You ___ fall off your bike!",
+   "options": [
+    "are going to",
+    "will"
+   ],
+   "answer": "are going to",
+   "why": "Look out! = attento: lo vedi succedere → going to.",
+   "speak": "Look out! You ... fall off your bike!"
+  },
+  {
+   "type": "mc",
+   "area": "Do you see it or think it?",
+   "color": 1,
+   "lab": "Lo vedi (going to) o lo pensi (will)?",
+   "prompt": "I think he ___ come back from Ibiza tomorrow.",
+   "options": [
+    "is going to",
+    "will"
+   ],
+   "answer": "will",
+   "why": "I think → will.",
+   "speak": "I think he ... come back from Ibiza tomorrow."
+  },
+  {
+   "type": "mc",
+   "area": "Decided before or now?",
+   "color": 2,
+   "lab": "Deciso prima (going to) o adesso (will)?",
+   "prompt": "A: It's so hot in here! B: I ___ turn the air conditioning on.",
+   "options": [
+    "'m going to",
+    "'ll"
+   ],
+   "answer": "'ll",
+   "why": "Decide adesso, appena sente il caldo → will.",
+   "speak": "A: It's so hot in here! B: I ... turn the air conditioning on."
+  },
+  {
+   "type": "mc",
+   "area": "Decided before or now?",
+   "color": 0,
+   "lab": "Deciso prima (going to) o adesso (will)?",
+   "prompt": "A: Your trousers are dirty. B: I know. I ___ wash them this afternoon.",
+   "options": [
+    "'m going to",
+    "'ll"
+   ],
+   "answer": "'m going to",
+   "why": "I know: l'aveva già deciso → going to.",
+   "speak": "A: Your trousers are dirty. B: I know. I ... wash them this afternoon."
+  },
+  {
+   "type": "mc",
+   "area": "Decided before or now?",
+   "color": 1,
+   "lab": "Deciso prima (going to) o adesso (will)?",
+   "prompt": "A: Did you email Susan? B: Oh, I forgot! I ___ email her immediately.",
+   "options": [
+    "'m going to",
+    "'ll"
+   ],
+   "answer": "'ll",
+   "why": "Se n'era dimenticato: decide adesso → will.",
+   "speak": "A: Did you email Susan? B: Oh, I forgot! I ... email her immediately."
+  },
+  {
+   "type": "mc",
+   "area": "Decided before or now?",
+   "color": 2,
+   "lab": "Deciso prima (going to) o adesso (will)?",
+   "prompt": "A: Have you decided which dress to buy? B: Yes, I ___ buy the red one.",
+   "options": [
+    "'m going to",
+    "'ll"
+   ],
+   "answer": "'m going to",
+   "why": "Ha già deciso → going to.",
+   "speak": "A: Have you decided which dress to buy? B: Yes, I ... buy the red one."
+  },
+  {
+   "type": "mc",
+   "area": "Decided before or now?",
+   "color": 0,
+   "lab": "Deciso prima (going to) o adesso (will)?",
+   "prompt": "A: Why are you wearing your tennis shoes? B: I ___ play tennis.",
+   "options": [
+    "'m going to",
+    "'ll"
+   ],
+   "answer": "'m going to",
+   "why": "Si è già messo le scarpe: piano già deciso → going to.",
+   "speak": "A: Why are you wearing your tennis shoes? B: I ... play tennis."
+  },
+  {
+   "type": "mc",
+   "area": "Decided before or now?",
+   "color": 1,
+   "lab": "Deciso prima (going to) o adesso (will)?",
+   "prompt": "What a mess! I ___ tidy up.",
+   "options": [
+    "'m going to",
+    "'ll"
+   ],
+   "answer": "'ll",
+   "why": "Vede il disordine e decide adesso → will.",
+   "speak": "What a mess! I ... tidy up."
+  },
+  {
+   "type": "mc",
+   "area": "Decided before or now?",
+   "color": 2,
+   "lab": "Deciso prima (going to) o adesso (will)?",
+   "prompt": "'What are your plans after secondary school?' 'I don't want to go to university, so I ___ work.'",
+   "options": [
+    "'m going to",
+    "'ll"
+   ],
+   "answer": "'m going to",
+   "why": "Plans = progetti: è un'intenzione → going to.",
+   "speak": "'What are your plans after secondary school?' 'I don't want to go to university, so I ... work.'"
+  },
+  {
+   "type": "mc",
+   "area": "Decided before or now?",
+   "color": 0,
+   "lab": "Deciso prima (going to) o adesso (will)?",
+   "prompt": "A: I'm hungry. B: I ___ make a sandwich for you.",
+   "options": [
+    "'m going to",
+    "'ll"
+   ],
+   "answer": "'ll",
+   "why": "Offerta fatta sul momento → will.",
+   "speak": "A: I'm hungry. B: I ... make a sandwich for you."
+  },
+  {
+   "type": "mc",
+   "area": "Decided before or now?",
+   "color": 1,
+   "lab": "Deciso prima (going to) o adesso (will)?",
+   "prompt": "'I can't find my keys.' '___ help you look for them.'",
+   "options": [
+    "I'm going to",
+    "I'll"
+   ],
+   "answer": "I'll",
+   "why": "Offerta del momento → will.",
+   "speak": "'I can't find my keys.' '... help you look for them.'"
+  },
+  {
+   "type": "mc",
+   "area": "Three futures",
+   "color": 2,
+   "lab": "Quale futuro?",
+   "prompt": "They ___ lunch at 'The Ambassador' today. Andrew booked the table weeks ago.",
+   "options": [
+    "are having",
+    "are going to have",
+    "will have"
+   ],
+   "answer": "are having",
+   "why": "Tavolo prenotato: già organizzato → present continuous.",
+   "speak": "They ... lunch at 'The Ambassador' today. Andrew booked the table weeks ago."
+  },
+  {
+   "type": "mc",
+   "area": "Three futures",
+   "color": 0,
+   "lab": "Quale futuro?",
+   "prompt": "Relax. I ___ the cat to the vet for you.",
+   "options": [
+    "am taking",
+    "am going to take",
+    "'ll take"
+   ],
+   "answer": "'ll take",
+   "why": "Offerta fatta adesso → will.",
+   "speak": "Relax. I ... the cat to the vet for you."
+  },
+  {
+   "type": "mc",
+   "area": "Three futures",
+   "color": 1,
+   "lab": "Quale futuro?",
+   "prompt": "It's a competitive industry. I'm sure they ___ her a good salary.",
+   "options": [
+    "are offering",
+    "are going to offer",
+    "'ll offer"
+   ],
+   "answer": "'ll offer",
+   "why": "I'm sure: opinione → will.",
+   "speak": "It's a competitive industry. I'm sure they ... her a good salary."
+  },
+  {
+   "type": "mc",
+   "area": "Three futures",
+   "color": 2,
+   "lab": "Quale futuro?",
+   "prompt": "Ben and Kate have decided: one day they ___ a rescue dog.",
+   "options": [
+    "are adopting",
+    "are going to adopt",
+    "'ll adopt"
+   ],
+   "answer": "are going to adopt",
+   "why": "Deciso, ma «one day»: intenzione → going to.",
+   "speak": "Ben and Kate have decided: one day they ... a rescue dog."
+  },
+  {
+   "type": "mc",
+   "area": "Three futures",
+   "color": 0,
+   "lab": "Quale futuro?",
+   "prompt": "Linda's diary: Monday 6 p.m. – tennis with Matt. On Monday Linda ___ tennis with Matt.",
+   "options": [
+    "is playing",
+    "is going to play",
+    "will play"
+   ],
+   "answer": "is playing",
+   "why": "Orario e accordo con Matt → present continuous.",
+   "speak": "Linda's diary: Monday 6 p.m. – tennis with Matt. On Monday Linda ... tennis with Matt."
+  },
+  {
+   "type": "mc",
+   "area": "Three futures",
+   "color": 1,
+   "lab": "Quale futuro?",
+   "prompt": "Linda's diary: Tuesday – paint my nails. On Tuesday Linda ___ her nails.",
+   "options": [
+    "is painting",
+    "is going to paint",
+    "will paint"
+   ],
+   "answer": "is going to paint",
+   "why": "Nessun accordo con altri: intenzione → going to.",
+   "speak": "Linda's diary: Tuesday – paint my nails. On Tuesday Linda ... her nails."
+  },
+  {
+   "type": "mc",
+   "area": "Three futures",
+   "color": 2,
+   "lab": "Quale futuro?",
+   "prompt": "Look at those dark clouds! It ___.",
+   "options": [
+    "is raining",
+    "is going to rain",
+    "will rain"
+   ],
+   "answer": "is going to rain",
+   "why": "Nuvole: la prova → going to.",
+   "speak": "Look at those dark clouds! It ...."
+  },
+  {
+   "type": "mc",
+   "area": "Three futures",
+   "color": 0,
+   "lab": "Quale futuro?",
+   "prompt": "I promise I ___ anyone your secret.",
+   "options": [
+    "am not telling",
+    "am not going to tell",
+    "won't tell"
+   ],
+   "answer": "won't tell",
+   "why": "I promise → will.",
+   "speak": "I promise I ... anyone your secret."
+  },
+  {
+   "type": "mc",
+   "area": "Three futures",
+   "color": 1,
+   "lab": "Quale futuro?",
+   "prompt": "We ___ on 1st July: we've got the plane tickets.",
+   "options": [
+    "are leaving",
+    "are going to leave",
+    "will leave"
+   ],
+   "answer": "are leaving",
+   "why": "Biglietti comprati: organizzato → present continuous.",
+   "speak": "We ... on 1st July: we've got the plane tickets."
+  },
+  {
+   "type": "mc",
+   "area": "Three futures",
+   "color": 2,
+   "lab": "Quale futuro?",
+   "prompt": "Mark ___ 67 next year.",
+   "options": [
+    "is being",
+    "is going to be",
+    "will be"
+   ],
+   "answer": "will be",
+   "why": "Compiere gli anni è inevitabile → will.",
+   "speak": "Mark ... 67 next year."
+  },
+  {
+   "type": "mc",
+   "area": "Careful with will",
+   "color": 0,
+   "lab": "Scegli la frase giusta",
+   "prompt": "Mark ___ retire next year.",
+   "options": [
+    "will can",
+    "will be able to",
+    "is able"
+   ],
+   "answer": "will be able to",
+   "why": "can non ha il futuro: will be able to.",
+   "speak": "Mark ... retire next year."
+  },
+  {
+   "type": "mc",
+   "area": "Careful with will",
+   "color": 1,
+   "lab": "Scegli la frase giusta",
+   "prompt": "I ___ find a summer job.",
+   "options": [
+    "'ll have to",
+    "will must",
+    "must will"
+   ],
+   "answer": "'ll have to",
+   "why": "must non ha il futuro: will have to.",
+   "speak": "I ... find a summer job."
+  },
+  {
+   "type": "mc",
+   "area": "Careful with will",
+   "color": 2,
+   "lab": "Scegli la frase giusta",
+   "prompt": "___ identify your strengths in the job interview?",
+   "options": [
+    "Will you can",
+    "Can you will",
+    "Will you be able to"
+   ],
+   "answer": "Will you be able to",
+   "why": "Will you be able to…? = Riuscirai a…?",
+   "speak": "... identify your strengths in the job interview?"
+  },
+  {
+   "type": "mc",
+   "area": "Careful with will",
+   "color": 0,
+   "lab": "Scegli la frase giusta",
+   "prompt": "That company ___ mechanics with temporary contracts.",
+   "options": [
+    "won't employ",
+    "doesn't will employ",
+    "won't to employ"
+   ],
+   "answer": "won't employ",
+   "why": "won't + forma base.",
+   "speak": "That company ... mechanics with temporary contracts."
+  },
+  {
+   "type": "mc",
+   "area": "Careful with will",
+   "color": 1,
+   "lab": "Scegli la frase giusta",
+   "prompt": "Who ___ those clients in court next month?",
+   "options": [
+    "will represents",
+    "will represent",
+    "will to represent"
+   ],
+   "answer": "will represent",
+   "why": "will + forma base, senza -s.",
+   "speak": "Who ... those clients in court next month?"
+  },
+  {
+   "type": "mc",
+   "area": "Careful with will",
+   "color": 2,
+   "lab": "Scegli la frase giusta",
+   "prompt": "Non credo che stasera pioverà.",
+   "options": [
+    "I think it won't rain tonight.",
+    "I don't think it will rain tonight.",
+    "I don't think it rains tonight."
+   ],
+   "answer": "I don't think it will rain tonight.",
+   "why": "I don't think … will."
+  },
+  {
+   "type": "mc",
+   "area": "Short answers and tags",
+   "color": 0,
+   "lab": "Risposte brevi e tags",
+   "prompt": "'Are you going to apply for a part-time job?' 'Yes, I ___.'",
+   "options": [
+    "am",
+    "do",
+    "will"
+   ],
+   "answer": "am",
+   "why": "Are you…? → Yes, I am.",
+   "speak": "'Are you going to apply for a part-time job?' 'Yes, I ....'"
+  },
+  {
+   "type": "mc",
+   "area": "Short answers and tags",
+   "color": 1,
+   "lab": "Risposte brevi e tags",
+   "prompt": "'Is Ted going to choose a job in health care?' 'No, he ___.'",
+   "options": [
+    "doesn't",
+    "isn't",
+    "won't"
+   ],
+   "answer": "isn't",
+   "why": "Is he…? → No, he isn't.",
+   "speak": "'Is Ted going to choose a job in health care?' 'No, he ....'"
+  },
+  {
+   "type": "mc",
+   "area": "Short answers and tags",
+   "color": 2,
+   "lab": "Risposte brevi e tags",
+   "prompt": "'Will robots do most jobs in 50 years?' 'Yes, they ___.'",
+   "options": [
+    "do",
+    "are",
+    "will"
+   ],
+   "answer": "will",
+   "why": "Will…? → Yes, they will.",
+   "speak": "'Will robots do most jobs in 50 years?' 'Yes, they ....'"
+  },
+  {
+   "type": "mc",
+   "area": "Short answers and tags",
+   "color": 0,
+   "lab": "Risposte brevi e tags",
+   "prompt": "'Will you be free tomorrow?' 'No, I ___.'",
+   "options": [
+    "won't",
+    "don't",
+    "'m not going"
+   ],
+   "answer": "won't",
+   "why": "Will you…? → No, I won't.",
+   "speak": "'Will you be free tomorrow?' 'No, I ....'"
+  },
+  {
+   "type": "mc",
+   "area": "Short answers and tags",
+   "color": 1,
+   "lab": "Risposte brevi e tags",
+   "prompt": "You're going to book the tickets, ___?",
+   "options": [
+    "don't you",
+    "aren't you",
+    "won't you"
+   ],
+   "answer": "aren't you",
+   "why": "Frase con are, affermativa → aren't you?",
+   "speak": "You're going to book the tickets, ...?"
+  },
+  {
+   "type": "mc",
+   "area": "Short answers and tags",
+   "color": 2,
+   "lab": "Risposte brevi e tags",
+   "prompt": "He will win the championship, ___?",
+   "options": [
+    "won't he",
+    "doesn't he",
+    "isn't he"
+   ],
+   "answer": "won't he",
+   "why": "Frase con will → won't he?",
+   "speak": "He will win the championship, ...?"
+  },
+  {
+   "type": "mc",
+   "area": "Short answers and tags",
+   "color": 0,
+   "lab": "Risposte brevi e tags",
+   "prompt": "They aren't going to sell their flat, ___?",
+   "options": [
+    "aren't they",
+    "are they",
+    "do they"
+   ],
+   "answer": "are they",
+   "why": "Frase negativa → tag positivo: are they?",
+   "speak": "They aren't going to sell their flat, ...?"
+  },
+  {
+   "type": "mc",
+   "area": "Short answers and tags",
+   "color": 1,
+   "lab": "Risposte brevi e tags",
+   "prompt": "'I'm going to give a party for my birthday.' '___ am I.'",
+   "options": [
+    "So",
+    "Neither",
+    "Too"
+   ],
+   "answer": "So",
+   "why": "Frase positiva → So am I (anch'io).",
+   "speak": "'I'm going to give a party for my birthday.' '... am I.'"
+  },
+  {
+   "type": "mc",
+   "area": "Short answers and tags",
+   "color": 2,
+   "lab": "Risposte brevi e tags",
+   "prompt": "'I'm not going to help him.' '___ am I.'",
+   "options": [
+    "So",
+    "Neither",
+    "Too"
+   ],
+   "answer": "Neither",
+   "why": "Frase negativa → Neither am I (neanch'io).",
+   "speak": "'I'm not going to help him.' '... am I.'"
+  },
+  {
+   "type": "order",
+   "area": "Build the sentence",
+   "color": 0,
+   "q": "Metti in ordine: Hai intenzione di fare domanda per il lavoro?",
+   "steps": [
+    "Are",
+    "you",
+    "going to",
+    "apply for",
+    "the job?"
+   ],
+   "why": "Con be going to la domanda si fa con are, non con do."
+  },
+  {
+   "type": "order",
+   "area": "Build the sentence",
+   "color": 1,
+   "q": "Metti in ordine: Non penso che lei avrà il lavoro.",
+   "steps": [
+    "I",
+    "don't think",
+    "she",
+    "will",
+    "get",
+    "the job."
+   ],
+   "why": "Si dice I don't think she will…: il no va su think."
+  },
+  {
+   "type": "order",
+   "area": "Build the sentence",
+   "color": 2,
+   "q": "Metti in ordine: Vediamo Jenny alle cinque (è già fissato).",
+   "steps": [
+    "We're",
+    "meeting",
+    "Jenny",
+    "at five."
+   ],
+   "why": "È un appuntamento già fissato: present continuous, senza will."
+  },
+  {
+   "type": "order",
+   "area": "Build the sentence",
+   "color": 0,
+   "q": "Metti in ordine: Lui non ha intenzione di studiare legge.",
+   "steps": [
+    "He",
+    "isn't",
+    "going to",
+    "study",
+    "Law."
+   ],
+   "why": "Con be going to la negativa è isn't, non doesn't."
+  },
+  {
+   "type": "order",
+   "area": "Build the sentence",
+   "color": 1,
+   "q": "Metti in ordine: Riuscirai a venire domani?",
+   "steps": [
+    "Will",
+    "you",
+    "be able to",
+    "come",
+    "tomorrow?"
+   ],
+   "why": "can non ha il futuro: will be able to."
+  },
+  {
+   "type": "order",
+   "area": "Build the sentence",
+   "color": 2,
+   "q": "Metti in ordine: Guarda le nuvole! Sta per piovere.",
+   "steps": [
+    "Look at the clouds!",
+    "It's",
+    "going to",
+    "rain."
+   ],
+   "why": "Vedi le nuvole: c'è la prova → going to, non will."
+  },
+  {
+   "type": "mc",
+   "area": "A careers fair",
+   "color": 0,
+   "lab": "Scegli",
+   "prompt": "Our class ___ organise a careers fair. (we decided it last week)",
+   "options": [
+    "is going to",
+    "will"
+   ],
+   "answer": "is going to",
+   "why": "Deciso prima: intenzione → going to.",
+   "speak": "Our class ... organise a careers fair. (we decided it last week)"
+  },
+  {
+   "type": "mc",
+   "area": "A careers fair",
+   "color": 1,
+   "lab": "Scegli",
+   "prompt": "We expect we ___ have a few speakers to talk about their jobs.",
+   "options": [
+    "are going to",
+    "will"
+   ],
+   "answer": "will",
+   "why": "We expect: previsione → will.",
+   "speak": "We expect we ... have a few speakers to talk about their jobs."
+  },
+  {
+   "type": "mc",
+   "area": "A careers fair",
+   "color": 2,
+   "lab": "Scegli",
+   "prompt": "Every student in the class has asked their ___.",
+   "options": [
+    "parents to come and talk about their works",
+    "parents to come and talk about their jobs"
+   ],
+   "answer": "parents to come and talk about their jobs",
+   "why": "I lavori dei genitori: jobs (si contano).",
+   "speak": "Every student in the class has asked their ...."
+  },
+  {
+   "type": "mc",
+   "area": "A careers fair",
+   "color": 0,
+   "lab": "Scegli",
+   "prompt": "They are going to come in and ___ a presentation.",
+   "options": [
+    "take up",
+    "carry out"
+   ],
+   "answer": "carry out",
+   "why": "carry out = svolgere, fare (un compito, una presentazione).",
+   "speak": "They are going to come in and ... a presentation."
+  },
+  {
+   "type": "mc",
+   "area": "A careers fair",
+   "color": 1,
+   "lab": "Scegli",
+   "prompt": "We are going to have a ___ nurse.",
+   "options": [
+    "qualified",
+    "flexible"
+   ],
+   "answer": "qualified",
+   "why": "qualified nurse = infermiera con il titolo.",
+   "speak": "We are going to have a ... nurse."
+  },
+  {
+   "type": "mc",
+   "area": "A careers fair",
+   "color": 2,
+   "lab": "Scegli",
+   "prompt": "…a flight ___, a human rights lawyer and a sustainable chef.",
+   "options": [
+    "attendant",
+    "designer"
+   ],
+   "answer": "attendant",
+   "why": "flight attendant = assistente di volo.",
+   "speak": "…a flight ..., a human rights lawyer and a sustainable chef."
+  },
+  {
+   "type": "mc",
+   "area": "A careers fair",
+   "color": 0,
+   "lab": "Scegli",
+   "prompt": "I am going to ask my mum to come too. I expect she ___ be the only clerk.",
+   "options": [
+    "will",
+    "is going to"
+   ],
+   "answer": "will",
+   "why": "I expect → will.",
+   "speak": "I am going to ask my mum to come too. I expect she ... be the only clerk."
+  },
+  {
+   "type": "mc",
+   "area": "A careers fair",
+   "color": 1,
+   "lab": "Scegli",
+   "prompt": "She works in an office from 9 to 5: a good example of a ___ job.",
+   "options": [
+    "temporary",
+    "nine-to-five"
+   ],
+   "answer": "nine-to-five",
+   "why": "Dalle 9 alle 5 → nine-to-five job.",
+   "speak": "She works in an office from 9 to 5: a good example of a ... job."
+  }
+ ],
+ "len": 14
+}
