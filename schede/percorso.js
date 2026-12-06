@@ -23,7 +23,7 @@ const PERCORSI = {
    "t": "4 · Temperatura, calore ed energia",
    "href": "26-11-10-chim04-calore.html",
    "key": "chim04-idx",
-   "n": 12
+   "n": 16
   },
   {
    "t": "5 · Stati della materia e passaggi di stato",
@@ -35,13 +35,13 @@ const PERCORSI = {
    "t": "6 · L'atomo",
    "href": "26-11-10-chim06-atomo.html",
    "key": "chim06-idx",
-   "n": 10
+   "n": 11
   },
   {
    "t": "7 · Ioni e composti ionici",
    "href": "26-11-10-chim07-ioni.html",
    "key": "chim07-idx",
-   "n": 11
+   "n": 12
   },
   {
    "t": "8 · Leggi ponderali e calcoli",
@@ -54,6 +54,12 @@ const PERCORSI = {
    "href": "26-11-10-chim09-legami.html",
    "key": "chim09-idx",
    "n": 11
+  },
+  {
+   "t": "10 · Simulazione del compito",
+   "href": "26-12-06-chim10-simulazione.html",
+   "key": "chim10-idx",
+   "n": 14
   }
  ],
  "Biologia": [
