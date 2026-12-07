@@ -2,7 +2,7 @@
    Tiene in cache le pagine dell'app, così si apre anche senza rete.
    Gli esercizi arrivano da GitHub e l'app li tiene già in localStorage:
    qui le chiamate esterne non vengono toccate. */
-const CACHE = "palestra-58";
+const CACHE = "palestra-59";
 const SHELL = [
   "./",
   "./index.html",

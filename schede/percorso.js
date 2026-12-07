@@ -60,6 +60,12 @@ const PERCORSI = {
    "href": "26-12-06-chim10-simulazione.html",
    "key": "chim10-idx",
    "n": 14
+  },
+  {
+   "t": "11 · Simulazione lunga del compito",
+   "href": "26-12-07-chim11-simulazione-lunga.html",
+   "key": "chim11-idx",
+   "n": 28
   }
  ],
  "Biologia": [
