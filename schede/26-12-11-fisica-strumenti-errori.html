@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fisica — Strumenti ed errori</title>
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#1B2430; --soft:#5A6473; --rule:#DCD7CC;
+  --accent:#1D4E89; --accent-soft:#E7EEF7;
+  --warn:#8A5A00; --warn-soft:#FBF3E2;
+  --ok:#1F5C4B; --ok-soft:#E8F0EC; --no:#9B2C2C;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--paper); color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Verdana,Arial,sans-serif;
+  font-size:18px; line-height:1.7; letter-spacing:.005em; padding:0 0 env(safe-area-inset-bottom);}
+.wrap{max-width:660px; margin:0 auto; padding:0 20px 60px}
+header{padding:26px 0 6px}
+.tag{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+h1{font-size:26px; line-height:1.25; margin:6px 0 4px; letter-spacing:-.02em}
+p.lead{color:var(--soft); margin:6px 0 20px; font-size:16px}
+h2{font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); font-weight:700;
+   margin:38px 0 10px; border-top:1px solid var(--rule); padding-top:18px}
+.card{border:1px solid var(--rule); border-radius:14px; background:#fff; padding:18px; margin:14px 0}
+.card h3{font-size:19px; margin:0 0 10px; letter-spacing:-.01em}
+.qnum{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.qtext{font-size:19px; line-height:1.6; margin:0 0 14px}
+.box{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:14px 16px; margin:12px 0}
+.box .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.dati{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:12px 16px; margin:12px 0; font-size:17px}
+.trap{background:var(--warn-soft); border:1px solid #EBD9AE; border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px}
+.trap b{color:var(--warn)}
+.f{font-family:"Times New Roman",Georgia,serif; font-size:21px; text-align:center; display:block; margin:10px 0; line-height:1.5}
+.f i{font-style:italic}
+mark{background:#FFF3C4; padding:0 3px; border-radius:3px}
+ul{margin:8px 0; padding-left:22px} li{margin:6px 0}
+button{font:inherit; cursor:pointer}
+.btn{width:100%; border:2px solid var(--accent); background:#fff; color:var(--accent); border-radius:12px;
+  padding:13px 14px; font-size:17px; font-weight:600; margin-top:10px}
+.btn.solid{background:var(--accent); color:#fff}
+.step{display:none; border-left:4px solid var(--accent); padding:2px 0 2px 14px; margin:14px 0}
+.step.on{display:block}
+.step .sn{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); font-weight:700}
+.res{display:none; background:var(--ok-soft); border:1px solid #BFD6CC; border-radius:12px; padding:14px 16px; margin:14px 0}
+.res.on{display:block}
+.res .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ok); font-weight:700; margin-bottom:4px}
+.res b{font-size:20px}
+.chk{display:flex; gap:8px; margin:10px 0 0; align-items:stretch}
+.chk input{flex:1; font:inherit; font-size:18px; padding:12px 14px; border:2px solid var(--rule);
+  border-radius:12px; background:#fff; color:var(--ink); min-width:0}
+.chk input:focus{outline:none; border-color:var(--accent)}
+.chk button{border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:12px; padding:0 18px; font-weight:600}
+.lab{font-size:15px; color:var(--soft); font-weight:600; margin-top:12px}
+.fb{font-size:16px; font-weight:700; margin-top:8px; min-height:1.2em}
+.fb.y{color:var(--ok)} .fb.n{color:var(--no)}
+.row{border-top:1px solid var(--rule); padding:14px 0 4px}
+.row:first-of-type{border-top:none}
+.sit{font-size:17px; margin-bottom:8px}
+.two,.four{display:grid; gap:7px}
+.two{grid-template-columns:1fr 1fr}
+.four{grid-template-columns:1fr 1fr}
+.two button,.four button{border:2px solid var(--rule); background:#fff; border-radius:11px; padding:11px 4px;
+  font-size:15px; font-weight:600; color:var(--soft); line-height:1.3}
+.two button.right,.four button.right{border-color:var(--ok); background:var(--ok-soft); color:var(--ok)}
+.two button.wrong,.four button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.opts button{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--rule);
+  border-radius:12px; padding:12px 16px; margin:0 0 8px; font-size:17px; color:var(--ink); font-weight:400}
+.opts button.right{border-color:var(--ok); background:var(--ok-soft); font-weight:600; color:var(--ok)}
+.opts button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.score{font-size:15px; color:var(--soft); margin-top:14px; font-weight:600}
+table{border-collapse:collapse; width:100%; margin:10px 0; font-size:17px}
+th,td{border:1px solid var(--rule); padding:8px 6px; text-align:center}
+th{background:var(--accent-soft); font-size:15px}
+td.l,th.l{text-align:left}
+svg{display:block; width:100%; height:auto; margin:10px 0}
+.foot{color:var(--soft); font-size:15px; text-align:center; margin-top:40px}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">Fisica · la misura (1 di 3)</div>
+  <h1>Strumenti ed errori</h1>
+  <p class="lead">Portata, sensibilità, prontezza — e la differenza fra errori sistematici e casuali.</p>
+</header>
+
+<div class="card">
+  <h3>Le tre parole sugli strumenti</h3>
+  <div class="box">
+    <div class="lbl">Portata</div>
+    Il valore <b>massimo</b> che lo strumento può misurare.<br>
+    <span style="font-size:16px;color:#5A6473">Bilancia da cucina: 5 kg. Oltre, non legge.</span>
+  </div>
+  <div class="box">
+    <div class="lbl">Sensibilità</div>
+    La <b>minima variazione</b> che lo strumento riesce ad apprezzare: il "gradino" più piccolo.<br>
+    <span style="font-size:16px;color:#5A6473">Righello con tacche ogni mm → sensibilità 1 mm.</span>
+  </div>
+  <div class="box">
+    <div class="lbl">Prontezza</div>
+    La <b>rapidità</b> con cui lo strumento segue una variazione.<br>
+    <span style="font-size:16px;color:#5A6473">Un termometro digitale è più pronto di uno a mercurio.</span>
+  </div>
+  <div class="trap"><b>Da ricordare:</b> in una <b>misura singola</b> l'incertezza è proprio la
+  <mark>sensibilità</mark> dello strumento.</div>
+</div>
+
+<div class="card">
+  <h3>I due tipi di errore</h3>
+  <table>
+    <tr><th class="l">Sistematico</th><th class="l">Casuale</th></tr>
+    <tr><td class="l">Sbaglia <b>sempre nello stesso verso</b>: sempre in più o sempre in meno</td>
+        <td class="l">Sbaglia <b>a caso</b>: a volte in più, a volte in meno</td></tr>
+    <tr><td class="l">Causa: strumento tarato male, metodo sbagliato</td>
+        <td class="l">Causa: disturbi imprevedibili, reazione di chi misura</td></tr>
+    <tr><td class="l">Ripetere la misura <b>non</b> aiuta</td>
+        <td class="l">Ripetere la misura e fare la <b>media</b> lo riduce</td></tr>
+  </table>
+  <div class="trap"><b>La domanda che decide:</b> se rifaccio la misura dieci volte, l'errore si sposta
+  sempre dalla stessa parte (sistematico) o salta di qua e di là (casuale)?</div>
+</div>
+
+<h2>Blocco A — che errore è?</h2>
+
+<div class="card blk" id="A">
+  <p class="qtext" style="font-size:17px">Per ogni situazione: l'errore è sistematico o casuale?</p>
+<div class="row"><div class="sit">Un righello di legno ha il primo centimetro consumato, e si parte sempre da lì.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">sistematico</button><button onclick="cls(this,1)">casuale</button></div></div><div class="row"><div class="sit">Fai partire il cronometro a mano: a volte un attimo prima, a volte un attimo dopo.</div><div class="two" data-ok="1"><button onclick="cls(this,0)">sistematico</button><button onclick="cls(this,1)">casuale</button></div></div><div class="row"><div class="sit">La bilancia segna 0,5 g anche quando il piatto è vuoto.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">sistematico</button><button onclick="cls(this,1)">casuale</button></div></div><div class="row"><div class="sit">Spifferi d'aria muovono il piatto della bilancia mentre pesi.</div><div class="two" data-ok="1"><button onclick="cls(this,0)">sistematico</button><button onclick="cls(this,1)">casuale</button></div></div><div class="row"><div class="sit">Il metro a nastro di plastica viene tirato ogni volta un po' troppo.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">sistematico</button><button onclick="cls(this,1)">casuale</button></div></div><div class="row"><div class="sit">Leggi la scala del cilindro graduato ogni volta da un'angolazione diversa.</div><div class="two" data-ok="1"><button onclick="cls(this,0)">sistematico</button><button onclick="cls(this,1)">casuale</button></div></div><div class="row"><div class="sit">Il termometro è tarato male e segna sempre 1 °C in più.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">sistematico</button><button onclick="cls(this,1)">casuale</button></div></div><div class="row"><div class="sit">Mentre misuri, la temperatura della stanza cambia in modo imprevedibile.</div><div class="two" data-ok="1"><button onclick="cls(this,0)">sistematico</button><button onclick="cls(this,1)">casuale</button></div></div>
+  <div class="score" id="scoreA">0 / 8</div>
+  <button class="btn" onclick="step(this,'A')">Vedi il ragionamento</button>
+  <div class="step" id="sA_1"><div class="sn">Il filo comune</div>
+    <p>Righello consumato, bilancia non azzerata, nastro tirato troppo, termometro tarato male:
+    sbagliano <b>sempre nello stesso verso</b> → <mark>sistematici</mark>.</p></div>
+  <div class="step" id="sA_2"><div class="sn">Gli altri</div>
+    <p>Mano sul cronometro, spifferi, angolazione diversa, temperatura che cambia:
+    ogni volta va <b>diversamente</b> → <mark>casuali</mark>.</p>
+    <p>Solo questi si riducono ripetendo la misura e facendo la media.</p></div>
+  <div class="res" id="rA"><div class="lbl">Da ricordare</div>
+    <b>Stesso verso = sistematico. Verso che cambia = casuale.</b><br>
+    <span style="font-size:16px">Un errore sistematico si toglie solo correggendo lo strumento o il metodo.</span></div>
+</div>
+
+<h2>Blocco B — leggere lo strumento</h2>
+
+<div class="card">
+  <div class="qnum">Esercizio 1</div>
+  <p class="qtext">Un cilindro graduato ha tacche ogni <b>2 mL</b> e l'ultima tacca segna <b>250 mL</b>.</p>
+  <div class="lab">Sensibilità (mL)</div>
+  <div class="chk"><input id="i1a" inputmode="decimal" placeholder="..."><button onclick="chk('1a',[2])">Controlla</button></div>
+  <div class="fb" id="f1a"></div>
+  <div class="lab">Portata (mL)</div>
+  <div class="chk"><input id="i1b" inputmode="decimal" placeholder="..."><button onclick="chk('1b',[250])">Controlla</button></div>
+  <div class="fb" id="f1b"></div>
+  <button class="btn" onclick="step(this,'1')">Mostra il ragionamento</button>
+  <div class="step" id="s1_1"><div class="sn">Le due parole</div>
+    <p><b>Sensibilità</b> = il gradino più piccolo = <b>2 mL</b>.<br>
+    <b>Portata</b> = il massimo leggibile = <b>250 mL</b>.</p></div>
+  <div class="step" id="s1_2"><div class="sn">E se misuro una volta sola?</div>
+    <p>Leggendo 148 mL scriverei <b>V = (148 ± 2) mL</b>: in una misura singola l'incertezza è la sensibilità.</p></div>
+  <div class="res" id="r1"><div class="lbl">Risposta</div><b>Sensibilità 2 mL · Portata 250 mL</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 2</div>
+  <p class="qtext">Devi misurare lo <b>spessore di un foglio di carta</b>, circa 0,1 mm. Quale strumento scegli?</p>
+  <div class="opts" data-ok="2">
+    <button onclick="pick(this,0,'f2')">Metro da sarta (sensibilità 1 cm)</button>
+    <button onclick="pick(this,1,'f2')">Righello (sensibilità 1 mm)</button>
+    <button onclick="pick(this,2,'f2')">Micrometro (sensibilità 0,01 mm)</button>
+    <button onclick="pick(this,3,'f2')">Bilancia (sensibilità 0,1 g)</button>
+  </div>
+  <div class="fb" id="f2"></div>
+  <button class="btn" onclick="step(this,'2')">Mostra il ragionamento</button>
+  <div class="step" id="s2_1"><div class="sn">Confronta con la sensibilità</div>
+    <p>Col righello (1 mm) lo spessore 0,1 mm sta <b>dentro un solo gradino</b>: non lo vedi nemmeno.<br>
+    Col micrometro (0,01 mm) lo spessore vale <b>10 gradini</b>: la misura ha senso.</p></div>
+  <div class="step" id="s2_2"><div class="sn">La regola pratica</div>
+    <p>La sensibilità deve essere <b>molto più piccola</b> di quello che vuoi misurare.
+    E la portata deve essere <b>più grande</b>: con una bilancia da 2 kg non pesi 5 kg.</p></div>
+  <div class="res" id="r2"><div class="lbl">Risposta</div><b>Il micrometro.</b><br>
+    <span style="font-size:16px">Sensibilità abbastanza fine da apprezzare 0,1 mm.</span></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 3</div>
+  <p class="qtext">Due termometri misurano entrambi fino a 100 °C con gradini di 0,1 °C.
+  Il primo dà il valore dopo 1 secondo, il secondo dopo 30 secondi.<br>In che cosa sono diversi?</p>
+  <div class="opts" data-ok="2">
+    <button onclick="pick(this,0,'f3')">Nella portata</button>
+    <button onclick="pick(this,1,'f3')">Nella sensibilità</button>
+    <button onclick="pick(this,2,'f3')">Nella prontezza</button>
+    <button onclick="pick(this,3,'f3')">Nell'errore sistematico</button>
+  </div>
+  <div class="fb" id="f3"></div>
+  <button class="btn" onclick="step(this,'3')">Mostra il ragionamento</button>
+  <div class="step" id="s3_1"><div class="sn">Escludi quello che è uguale</div>
+    <p>Stesso massimo (100 °C) → stessa <b>portata</b>.<br>
+    Stessi gradini (0,1 °C) → stessa <b>sensibilità</b>.<br>
+    Cambia solo il <b>tempo di risposta</b>.</p></div>
+  <div class="res" id="r3"><div class="lbl">Risposta</div><b>La prontezza.</b><br>
+    <span style="font-size:16px">Conta quando la grandezza cambia in fretta: con il secondo termometro
+    la temperatura è già cambiata prima che lui finisca di leggerla.</span></div>
+</div>
+
+<p class="foot">Palestra · Fisica — strumenti ed errori</p>
+</div>
+
+<script>
+var N={'A':2,'1':2,'2':2,'3':1};
+var cur={};
+for(var k in N) cur[k]=0;
+
+function step(btn,q){
+  cur[q]++;
+  var el=document.getElementById('s'+q+'_'+cur[q]);
+  if(el) el.classList.add('on');
+  if(cur[q]>=N[q]){ var r=document.getElementById('r'+q); if(r) r.classList.add('on'); btn.style.display='none'; }
+  else { btn.textContent='Continua'; btn.classList.add('solid'); }
+  if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function num(s){
+  var t=String(s).replace(',', '.').replace(/[^0-9.eE\-]/g,'');
+  var v=parseFloat(t);
+  return isNaN(v)?null:v;
+}
+function chk(q,ok,tol){
+  var v=num(document.getElementById('i'+q).value);
+  var f=document.getElementById('f'+q);
+  if(v===null){ f.className='fb'; f.textContent=''; return; }
+  var t=(typeof tol==='number')?tol:0;
+  var hit=ok.some(function(a){ return Math.abs(a-v)<=t+Math.abs(a)*1e-9+1e-9; });
+  f.className='fb '+(hit?'y':'n');
+  f.textContent=hit?'\u2713 Esatto.':'\u2717 Non ancora. Apri i passi e ricontrolla.';
+}
+
+function segna(box,btn,scelta){
+  var bs=box.querySelectorAll('button'), i;
+  var giusta=+box.getAttribute('data-ok');
+  for(i=0;i<bs.length;i++) bs[i].className='';
+  var ok=(scelta===giusta);
+  btn.className=ok?'right':'wrong';
+  if(!ok) bs[giusta].className='right';
+  return ok;
+}
+function pick(btn,scelta,fbid){
+  var ok=segna(btn.parentNode,btn,scelta);
+  var f=document.getElementById(fbid);
+  f.className='fb '+(ok?'y':'n');
+  f.textContent=ok?'\u2713 Esatto.':'\u2717 No. Apri i passi e guarda il ragionamento.';
+}
+function cls(btn,scelta){
+  var box=btn.parentNode;
+  var ok=segna(box,btn,scelta);
+  box.setAttribute('data-done',ok?'1':'0');
+  var blk=box;
+  while(blk && !(typeof blk.className==='string' && blk.className.indexOf('blk')>=0)) blk=blk.parentNode;
+  if(!blk) return;
+  var all=blk.querySelectorAll('[data-ok]'), n=0, t=0, i;
+  for(i=0;i<all.length;i++){
+    var v=all[i].getAttribute('data-done');
+    if(v!==null){ t++; if(v==='1') n++; }
+  }
+  var sc=document.getElementById('score'+blk.id);
+  if(sc) sc.textContent=n+' / '+all.length+(t<all.length?' (ne mancano '+(all.length-t)+')':'');
+}
+</script>
+</body>
+</html>

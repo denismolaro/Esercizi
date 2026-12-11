@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fisica — Cifre significative</title>
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#1B2430; --soft:#5A6473; --rule:#DCD7CC;
+  --accent:#1D4E89; --accent-soft:#E7EEF7;
+  --warn:#8A5A00; --warn-soft:#FBF3E2;
+  --ok:#1F5C4B; --ok-soft:#E8F0EC; --no:#9B2C2C;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--paper); color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Verdana,Arial,sans-serif;
+  font-size:18px; line-height:1.7; letter-spacing:.005em; padding:0 0 env(safe-area-inset-bottom);}
+.wrap{max-width:660px; margin:0 auto; padding:0 20px 60px}
+header{padding:26px 0 6px}
+.tag{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+h1{font-size:26px; line-height:1.25; margin:6px 0 4px; letter-spacing:-.02em}
+p.lead{color:var(--soft); margin:6px 0 20px; font-size:16px}
+h2{font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); font-weight:700;
+   margin:38px 0 10px; border-top:1px solid var(--rule); padding-top:18px}
+.card{border:1px solid var(--rule); border-radius:14px; background:#fff; padding:18px; margin:14px 0}
+.card h3{font-size:19px; margin:0 0 10px; letter-spacing:-.01em}
+.qnum{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.qtext{font-size:19px; line-height:1.6; margin:0 0 14px}
+.box{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:14px 16px; margin:12px 0}
+.box .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.dati{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:12px 16px; margin:12px 0; font-size:17px}
+.trap{background:var(--warn-soft); border:1px solid #EBD9AE; border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px}
+.trap b{color:var(--warn)}
+.f{font-family:"Times New Roman",Georgia,serif; font-size:21px; text-align:center; display:block; margin:10px 0; line-height:1.5}
+.f i{font-style:italic}
+mark{background:#FFF3C4; padding:0 3px; border-radius:3px}
+ul{margin:8px 0; padding-left:22px} li{margin:6px 0}
+button{font:inherit; cursor:pointer}
+.btn{width:100%; border:2px solid var(--accent); background:#fff; color:var(--accent); border-radius:12px;
+  padding:13px 14px; font-size:17px; font-weight:600; margin-top:10px}
+.btn.solid{background:var(--accent); color:#fff}
+.step{display:none; border-left:4px solid var(--accent); padding:2px 0 2px 14px; margin:14px 0}
+.step.on{display:block}
+.step .sn{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); font-weight:700}
+.res{display:none; background:var(--ok-soft); border:1px solid #BFD6CC; border-radius:12px; padding:14px 16px; margin:14px 0}
+.res.on{display:block}
+.res .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ok); font-weight:700; margin-bottom:4px}
+.res b{font-size:20px}
+.chk{display:flex; gap:8px; margin:10px 0 0; align-items:stretch}
+.chk input{flex:1; font:inherit; font-size:18px; padding:12px 14px; border:2px solid var(--rule);
+  border-radius:12px; background:#fff; color:var(--ink); min-width:0}
+.chk input:focus{outline:none; border-color:var(--accent)}
+.chk button{border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:12px; padding:0 18px; font-weight:600}
+.lab{font-size:15px; color:var(--soft); font-weight:600; margin-top:12px}
+.fb{font-size:16px; font-weight:700; margin-top:8px; min-height:1.2em}
+.fb.y{color:var(--ok)} .fb.n{color:var(--no)}
+.row{border-top:1px solid var(--rule); padding:14px 0 4px}
+.row:first-of-type{border-top:none}
+.sit{font-size:17px; margin-bottom:8px}
+.two,.four{display:grid; gap:7px}
+.two{grid-template-columns:1fr 1fr}
+.four{grid-template-columns:1fr 1fr}
+.two button,.four button{border:2px solid var(--rule); background:#fff; border-radius:11px; padding:11px 4px;
+  font-size:15px; font-weight:600; color:var(--soft); line-height:1.3}
+.two button.right,.four button.right{border-color:var(--ok); background:var(--ok-soft); color:var(--ok)}
+.two button.wrong,.four button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.opts button{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--rule);
+  border-radius:12px; padding:12px 16px; margin:0 0 8px; font-size:17px; color:var(--ink); font-weight:400}
+.opts button.right{border-color:var(--ok); background:var(--ok-soft); font-weight:600; color:var(--ok)}
+.opts button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.score{font-size:15px; color:var(--soft); margin-top:14px; font-weight:600}
+table{border-collapse:collapse; width:100%; margin:10px 0; font-size:17px}
+th,td{border:1px solid var(--rule); padding:8px 6px; text-align:center}
+th{background:var(--accent-soft); font-size:15px}
+td.l,th.l{text-align:left}
+svg{display:block; width:100%; height:auto; margin:10px 0}
+.foot{color:var(--soft); font-size:15px; text-align:center; margin-top:40px}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">Fisica · la misura (3 di 3)</div>
+  <h1>Cifre significative e scrittura della misura</h1>
+  <p class="lead">Quante cifre tenere, come arrotondare l'incertezza e come allineare le due parti.</p>
+</header>
+
+<div class="card">
+  <h3>Le due regole</h3>
+  <div class="box">
+    <div class="lbl">Che cosa sono le cifre significative</div>
+    Tutte le cifre <b>esatte</b> di una misura, <b>più la prima incerta</b>.
+    <span class="f"><i>l</i> = (4,26 ± 0,03) cm → <b>3</b> cifre significative</span>
+    Il 4 e il 2 sono sicuri, il 6 è quello incerto.
+  </div>
+  <div class="box">
+    <div class="lbl">Come si scrive una misura</div>
+    <b>1.</b> L'incertezza si arrotonda a <mark>una sola cifra significativa</mark>.<br>
+    <b>2.</b> La misura si taglia alla <mark>stessa posizione decimale</mark> dell'incertezza.
+    <span class="f">t̄ = 15,58 s &nbsp; e<sub>a</sub> = 0,21 s &nbsp;→&nbsp; <i>t</i> = (15,6 ± 0,2) s</span>
+  </div>
+  <div class="trap"><b>Perché:</b> scrivere 15,58 ± 0,2 significa dichiarare i centesimi quando già i
+  decimi sono incerti. È come dire "sono alto 1,8234 metri, più o meno un centimetro".</div>
+  <div class="box">
+    <div class="lbl">Gli zeri</div>
+    <ul>
+      <li>Zeri <b>davanti</b> non contano: 0,0035 → <b>2</b> cifre (3 e 5)</li>
+      <li>Zeri <b>in mezzo</b> contano: 1,208 → <b>4</b> cifre</li>
+      <li>Zeri <b>finali dopo la virgola</b> contano: 1,200 → <b>4</b> cifre</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Blocco A — quante cifre significative?</h2>
+
+<div class="card">
+  <p class="qtext" style="font-size:17px">Scrivi solo il numero di cifre significative.</p>
+  <div class="lab">4,26 cm</div>
+  <div class="chk"><input id="iA1" inputmode="numeric" placeholder="..."><button onclick="chk('A1',[3])">Controlla</button></div>
+  <div class="fb" id="fA1"></div>
+  <div class="lab">0,0035 kg</div>
+  <div class="chk"><input id="iA2" inputmode="numeric" placeholder="..."><button onclick="chk('A2',[2])">Controlla</button></div>
+  <div class="fb" id="fA2"></div>
+  <div class="lab">1,200 m</div>
+  <div class="chk"><input id="iA3" inputmode="numeric" placeholder="..."><button onclick="chk('A3',[4])">Controlla</button></div>
+  <div class="fb" id="fA3"></div>
+  <div class="lab">20,05 s</div>
+  <div class="chk"><input id="iA4" inputmode="numeric" placeholder="..."><button onclick="chk('A4',[4])">Controlla</button></div>
+  <div class="fb" id="fA4"></div>
+  <div class="lab">2,0 · 10³ N</div>
+  <div class="chk"><input id="iA5" inputmode="numeric" placeholder="..."><button onclick="chk('A5',[2])">Controlla</button></div>
+  <div class="fb" id="fA5"></div>
+  <button class="btn" onclick="step(this,'A')">Vedi le risposte</button>
+  <div class="step" id="sA_1"><div class="sn">Una per una</div>
+    <p><b>4,26</b> → 3 · <b>0,0035</b> → 2 (gli zeri davanti servono solo a mettere la virgola)<br>
+    <b>1,200</b> → 4 (gli zeri finali dicono che ho misurato fino ai millesimi)<br>
+    <b>20,05</b> → 4 (lo zero in mezzo è una cifra misurata)<br>
+    <b>2,0·10³</b> → 2 (la potenza di 10 non aggiunge cifre)</p></div>
+  <div class="step" id="sA_2"><div class="sn">Il trucco della notazione scientifica</div>
+    <p>Riscrivi il numero come "una cifra, virgola, il resto · 10<sup>n</sup>":
+    0,0035 = 3,5·10<sup>−3</sup> → si vedono subito le <b>2</b> cifre.</p></div>
+  <div class="res" id="rA"><div class="lbl">Risposte</div><b>3 · 2 · 4 · 4 · 2</b></div>
+</div>
+
+<h2>Blocco B — scrivere la misura</h2>
+
+<div class="card">
+  <div class="qnum">Esercizio 1</div>
+  <p class="qtext">Media = <b>7,4821 m</b> &nbsp; errore assoluto = <b>0,0345 m</b></p>
+  <div class="lab">Incertezza da scrivere (m)</div>
+  <div class="chk"><input id="i1a" inputmode="decimal" placeholder="..."><button onclick="chk('1a',[0.03])">Controlla</button></div>
+  <div class="fb" id="f1a"></div>
+  <div class="lab">Misura da scrivere (m)</div>
+  <div class="chk"><input id="i1b" inputmode="decimal" placeholder="..."><button onclick="chk('1b',[7.48])">Controlla</button></div>
+  <div class="fb" id="f1b"></div>
+  <button class="btn" onclick="step(this,'1')">Mostra il passo 1</button>
+  <div class="step" id="s1_1"><div class="sn">Passo 1 · prima l'incertezza</div>
+    <p>0,0345 → una sola cifra significativa → <b>0,03 m</b> (il 3 è la prima cifra diversa da zero).</p></div>
+  <div class="step" id="s1_2"><div class="sn">Passo 2 · poi la misura</div>
+    <p>0,03 arriva ai <b>centesimi</b> → taglio anche la media ai centesimi: 7,4821 → <b>7,48</b>.</p></div>
+  <div class="res" id="r1"><div class="lbl">Risposta</div><b>(7,48 ± 0,03) m</b> — 3 cifre significative</div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 2</div>
+  <p class="qtext">Media = <b>123,7 g</b> &nbsp; errore assoluto = <b>4,6 g</b></p>
+  <div class="lab">Incertezza da scrivere (g)</div>
+  <div class="chk"><input id="i2a" inputmode="decimal" placeholder="..."><button onclick="chk('2a',[5])">Controlla</button></div>
+  <div class="fb" id="f2a"></div>
+  <div class="lab">Misura da scrivere (g)</div>
+  <div class="chk"><input id="i2b" inputmode="decimal" placeholder="..."><button onclick="chk('2b',[124])">Controlla</button></div>
+  <div class="fb" id="f2b"></div>
+  <button class="btn" onclick="step(this,'2')">Mostra il passo 1</button>
+  <div class="step" id="s2_1"><div class="sn">Passo 1 · l'incertezza</div>
+    <p>4,6 → una cifra significativa → si arrotonda a <b>5 g</b>.</p></div>
+  <div class="step" id="s2_2"><div class="sn">Passo 2 · la misura</div>
+    <p>Adesso l'incertezza arriva alle <b>unità</b>: anche la media va alle unità.<br>
+    123,7 → <b>124 g</b> (si arrotonda, non si taglia e basta).</p></div>
+  <div class="res" id="r2"><div class="lbl">Risposta</div><b>(124 ± 5) g</b><br>
+    <span style="font-size:16px">Scrivere 123,7 ± 5 sarebbe sbagliato: il decimo non ha senso se sbaglio di 5 g.</span></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 3</div>
+  <p class="qtext">Media = <b>0,004712 A</b> &nbsp; errore assoluto = <b>0,000283 A</b></p>
+  <div class="lab">Incertezza da scrivere (A)</div>
+  <div class="chk"><input id="i3a" inputmode="decimal" placeholder="..."><button onclick="chk('3a',[0.0003])">Controlla</button></div>
+  <div class="fb" id="f3a"></div>
+  <div class="lab">Misura da scrivere (A)</div>
+  <div class="chk"><input id="i3b" inputmode="decimal" placeholder="..."><button onclick="chk('3b',[0.0047])">Controlla</button></div>
+  <div class="fb" id="f3b"></div>
+  <button class="btn" onclick="step(this,'3')">Mostra il passo 1</button>
+  <div class="step" id="s3_1"><div class="sn">Passo 1 · l'incertezza</div>
+    <p>0,000283 → prima cifra diversa da zero: il 2 → <b>0,0003 A</b> (0,000283 si arrotonda a 0,0003).</p></div>
+  <div class="step" id="s3_2"><div class="sn">Passo 2 · la misura</div>
+    <p>L'incertezza arriva ai <b>decimillesimi</b> → 0,004712 → <b>0,0047 A</b>.</p></div>
+  <div class="step" id="s3_3"><div class="sn">Passo 3 · più leggibile</div>
+    <span class="f"><i>I</i> = (4,7 ± 0,3) · 10<sup>−3</sup> A</span>
+    <p>Stessa cosa, scritta in notazione scientifica: si vedono subito le <b>2</b> cifre significative.</p></div>
+  <div class="res" id="r3"><div class="lbl">Risposta</div><b>(0,0047 ± 0,0003) A</b></div>
+</div>
+
+<h2>Blocco C — corretta o sbagliata?</h2>
+
+<div class="card blk" id="C">
+  <p class="qtext" style="font-size:17px">Controlla le due regole: incertezza a <b>una</b> cifra, misura
+  allineata alla <b>stessa posizione decimale</b>.</p>
+<div class="row"><div class="op" style="font-family:Georgia,serif;font-size:21px;margin-bottom:8px"><i>l</i> = (4,26 ± 0,03) cm</div><div class="two" data-ok="0"><button onclick="cls(this,0)">corretta</button><button onclick="cls(this,1)">sbagliata</button></div></div><div class="row"><div class="op" style="font-family:Georgia,serif;font-size:21px;margin-bottom:8px"><i>t</i> = (15,58 ± 0,2) s</div><div class="two" data-ok="1"><button onclick="cls(this,0)">corretta</button><button onclick="cls(this,1)">sbagliata</button></div></div><div class="row"><div class="op" style="font-family:Georgia,serif;font-size:21px;margin-bottom:8px"><i>d</i> = (12,6 ± 0,15) cm</div><div class="two" data-ok="1"><button onclick="cls(this,0)">corretta</button><button onclick="cls(this,1)">sbagliata</button></div></div><div class="row"><div class="op" style="font-family:Georgia,serif;font-size:21px;margin-bottom:8px"><i>m</i> = (250 ± 10) g</div><div class="two" data-ok="0"><button onclick="cls(this,0)">corretta</button><button onclick="cls(this,1)">sbagliata</button></div></div><div class="row"><div class="op" style="font-family:Georgia,serif;font-size:21px;margin-bottom:8px"><i>V</i> = (3,7 ± 0,05) mL</div><div class="two" data-ok="1"><button onclick="cls(this,0)">corretta</button><button onclick="cls(this,1)">sbagliata</button></div></div><div class="row"><div class="op" style="font-family:Georgia,serif;font-size:21px;margin-bottom:8px"><i>T</i> = (21,5 ± 0,5) °C</div><div class="two" data-ok="0"><button onclick="cls(this,0)">corretta</button><button onclick="cls(this,1)">sbagliata</button></div></div>
+  <div class="score" id="scoreC">0 / 6</div>
+  <button class="btn" onclick="step(this,'C')">Vedi il ragionamento</button>
+  <div class="step" id="sC_1"><div class="sn">Le sbagliate</div>
+    <p><b>(15,58 ± 0,2) s</b> → l'incertezza arriva ai decimi, la misura ai centesimi:
+    va scritta <b>(15,6 ± 0,2) s</b>.<br>
+    <b>(12,6 ± 0,15) cm</b> → l'incertezza ha <b>due</b> cifre: va arrotondata a 0,2 → <b>(12,6 ± 0,2) cm</b>.<br>
+    <b>(3,7 ± 0,05) mL</b> → l'incertezza arriva ai centesimi, la misura ai decimi:
+    va scritta <b>(3,70 ± 0,05) mL</b>.</p></div>
+  <div class="step" id="sC_2"><div class="sn">Le corrette</div>
+    <p><b>(4,26 ± 0,03)</b> e <b>(21,5 ± 0,5)</b>: incertezza a una cifra, stessa posizione decimale ✓<br>
+    <b>(250 ± 10) g</b>: l'incertezza è 10, cioè una cifra significativa (l'1), e arriva alle decine come
+    l'ultima cifra scritta della misura ✓</p></div>
+  <div class="res" id="rC"><div class="lbl">Il controllo in due secondi</div>
+    <b>Conta i decimali:</b> misura e incertezza devono finire allo stesso posto. E l'incertezza
+    deve avere <b>una sola</b> cifra diversa da zero.</div>
+</div>
+
+<p class="foot">Palestra · Fisica — cifre significative</p>
+</div>
+
+<script>
+var N={'A':2,'1':2,'2':2,'3':3,'C':2};
+var cur={};
+for(var k in N) cur[k]=0;
+
+function step(btn,q){
+  cur[q]++;
+  var el=document.getElementById('s'+q+'_'+cur[q]);
+  if(el) el.classList.add('on');
+  if(cur[q]>=N[q]){ var r=document.getElementById('r'+q); if(r) r.classList.add('on'); btn.style.display='none'; }
+  else { btn.textContent='Continua'; btn.classList.add('solid'); }
+  if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function num(s){
+  var t=String(s).replace(',', '.').replace(/[^0-9.eE\-]/g,'');
+  var v=parseFloat(t);
+  return isNaN(v)?null:v;
+}
+function chk(q,ok,tol){
+  var v=num(document.getElementById('i'+q).value);
+  var f=document.getElementById('f'+q);
+  if(v===null){ f.className='fb'; f.textContent=''; return; }
+  var t=(typeof tol==='number')?tol:0;
+  var hit=ok.some(function(a){ return Math.abs(a-v)<=t+Math.abs(a)*1e-9+1e-9; });
+  f.className='fb '+(hit?'y':'n');
+  f.textContent=hit?'\u2713 Esatto.':'\u2717 Non ancora. Apri i passi e ricontrolla.';
+}
+
+function segna(box,btn,scelta){
+  var bs=box.querySelectorAll('button'), i;
+  var giusta=+box.getAttribute('data-ok');
+  for(i=0;i<bs.length;i++) bs[i].className='';
+  var ok=(scelta===giusta);
+  btn.className=ok?'right':'wrong';
+  if(!ok) bs[giusta].className='right';
+  return ok;
+}
+function pick(btn,scelta,fbid){
+  var ok=segna(btn.parentNode,btn,scelta);
+  var f=document.getElementById(fbid);
+  f.className='fb '+(ok?'y':'n');
+  f.textContent=ok?'\u2713 Esatto.':'\u2717 No. Apri i passi e guarda il ragionamento.';
+}
+function cls(btn,scelta){
+  var box=btn.parentNode;
+  var ok=segna(box,btn,scelta);
+  box.setAttribute('data-done',ok?'1':'0');
+  var blk=box;
+  while(blk && !(typeof blk.className==='string' && blk.className.indexOf('blk')>=0)) blk=blk.parentNode;
+  if(!blk) return;
+  var all=blk.querySelectorAll('[data-ok]'), n=0, t=0, i;
+  for(i=0;i<all.length;i++){
+    var v=all[i].getAttribute('data-done');
+    if(v!==null){ t++; if(v==='1') n++; }
+  }
+  var sc=document.getElementById('score'+blk.id);
+  if(sc) sc.textContent=n+' / '+all.length+(t<all.length?' (ne mancano '+(all.length-t)+')':'');
+}
+</script>
+</body>
+</html>
