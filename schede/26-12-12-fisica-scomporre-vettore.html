@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fisica — Scomporre un vettore</title>
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#1B2430; --soft:#5A6473; --rule:#DCD7CC;
+  --accent:#1D4E89; --accent-soft:#E7EEF7;
+  --warn:#8A5A00; --warn-soft:#FBF3E2;
+  --ok:#1F5C4B; --ok-soft:#E8F0EC; --no:#9B2C2C;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--paper); color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Verdana,Arial,sans-serif;
+  font-size:18px; line-height:1.7; letter-spacing:.005em; padding:0 0 env(safe-area-inset-bottom);}
+.wrap{max-width:660px; margin:0 auto; padding:0 20px 60px}
+header{padding:26px 0 6px}
+.tag{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+h1{font-size:26px; line-height:1.25; margin:6px 0 4px; letter-spacing:-.02em}
+p.lead{color:var(--soft); margin:6px 0 20px; font-size:16px}
+h2{font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); font-weight:700;
+   margin:38px 0 10px; border-top:1px solid var(--rule); padding-top:18px}
+.card{border:1px solid var(--rule); border-radius:14px; background:#fff; padding:18px; margin:14px 0}
+.card h3{font-size:19px; margin:0 0 10px; letter-spacing:-.01em}
+.qnum{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.qtext{font-size:19px; line-height:1.6; margin:0 0 14px}
+.box{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:14px 16px; margin:12px 0}
+.box .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.dati{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:12px 16px; margin:12px 0; font-size:17px}
+.trap{background:var(--warn-soft); border:1px solid #EBD9AE; border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px}
+.trap b{color:var(--warn)}
+.f{font-family:"Times New Roman",Georgia,serif; font-size:21px; text-align:center; display:block; margin:10px 0; line-height:1.5}
+.f i{font-style:italic}
+mark{background:#FFF3C4; padding:0 3px; border-radius:3px}
+ul{margin:8px 0; padding-left:22px} li{margin:6px 0}
+button{font:inherit; cursor:pointer}
+.btn{width:100%; border:2px solid var(--accent); background:#fff; color:var(--accent); border-radius:12px;
+  padding:13px 14px; font-size:17px; font-weight:600; margin-top:10px}
+.btn.solid{background:var(--accent); color:#fff}
+.step{display:none; border-left:4px solid var(--accent); padding:2px 0 2px 14px; margin:14px 0}
+.step.on{display:block}
+.step .sn{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); font-weight:700}
+.res{display:none; background:var(--ok-soft); border:1px solid #BFD6CC; border-radius:12px; padding:14px 16px; margin:14px 0}
+.res.on{display:block}
+.res .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ok); font-weight:700; margin-bottom:4px}
+.res b{font-size:20px}
+.chk{display:flex; gap:8px; margin:10px 0 0; align-items:stretch}
+.chk input{flex:1; font:inherit; font-size:18px; padding:12px 14px; border:2px solid var(--rule);
+  border-radius:12px; background:#fff; color:var(--ink); min-width:0}
+.chk input:focus{outline:none; border-color:var(--accent)}
+.chk button{border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:12px; padding:0 18px; font-weight:600}
+.lab{font-size:15px; color:var(--soft); font-weight:600; margin-top:12px}
+.fb{font-size:16px; font-weight:700; margin-top:8px; min-height:1.2em}
+.fb.y{color:var(--ok)} .fb.n{color:var(--no)}
+.row{border-top:1px solid var(--rule); padding:14px 0 4px}
+.row:first-of-type{border-top:none}
+.sit{font-size:17px; margin-bottom:8px}
+.two,.four{display:grid; gap:7px}
+.two{grid-template-columns:1fr 1fr}
+.four{grid-template-columns:1fr 1fr}
+.two button,.four button{border:2px solid var(--rule); background:#fff; border-radius:11px; padding:11px 4px;
+  font-size:15px; font-weight:600; color:var(--soft); line-height:1.3}
+.two button.right,.four button.right{border-color:var(--ok); background:var(--ok-soft); color:var(--ok)}
+.two button.wrong,.four button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.opts button{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--rule);
+  border-radius:12px; padding:12px 16px; margin:0 0 8px; font-size:17px; color:var(--ink); font-weight:400}
+.opts button.right{border-color:var(--ok); background:var(--ok-soft); font-weight:600; color:var(--ok)}
+.opts button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.score{font-size:15px; color:var(--soft); margin-top:14px; font-weight:600}
+table{border-collapse:collapse; width:100%; margin:10px 0; font-size:17px}
+th,td{border:1px solid var(--rule); padding:8px 6px; text-align:center}
+th{background:var(--accent-soft); font-size:15px}
+td.l,th.l{text-align:left}
+svg{display:block; width:100%; height:auto; margin:10px 0}
+.foot{color:var(--soft); font-size:15px; text-align:center; margin-top:40px}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+.vec{position:relative; white-space:nowrap}
+.vec::after{content:"\2192"; position:absolute; left:50%; transform:translateX(-50%);
+  top:-.72em; font-size:.62em; font-style:normal; font-weight:400; line-height:1; pointer-events:none}
+.ordbox button{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--rule);
+  border-radius:12px; padding:12px 16px; margin:0 0 8px; font-size:17px; color:var(--ink)}
+.ordbox button.done{border-color:var(--ok); background:var(--ok-soft); color:var(--ok); font-weight:600}
+.ordbox button:disabled{cursor:default}
+.gcol{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0}
+.gcol .box{margin:0}
+@media (max-width:480px){ .gcol{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">Fisica · forze (2 di 4)</div>
+  <h1>Scomporre un vettore lungo due direzioni</h1>
+  <p class="lead">Il parallelogramma al contrario, la scala del disegno e come leggere i moduli col righello.</p>
+</header>
+
+<div class="card">
+  <h3>Sommare e scomporre: due strade opposte</h3>
+  <div class="gcol">
+    <div class="box"><div class="lbl">Sommare</div>
+      Ho <b>due</b> vettori → trovo <b>uno</b> (la risultante).</div>
+    <div class="box"><div class="lbl">Scomporre</div>
+      Ho <b>uno</b> vettore e <b>due direzioni date</b> → trovo i <b>due</b> vettori che, sommati, lo ridanno.</div>
+  </div>
+  <div class="trap"><b>Attenzione:</b> le due direzioni non le scegli tu, te le dà il problema
+  (i lati di un piano inclinato, due binari, due cavi). Con direzioni diverse vengono componenti diverse.</div>
+</div>
+
+<div class="card">
+  <h3>La costruzione, in quattro passi</h3>
+  <svg viewBox="0 0 420 215" role="img" aria-label="Costruzione del parallelogramma per scomporre un vettore lungo due direzioni">
+    <path d="M60 190 L354 131" stroke="#9AA6B5" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <path d="M60 190 L162 36" stroke="#9AA6B5" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="360" y="128" font-size="13" fill="#5A6473" font-family="-apple-system,Arial">r₁</text>
+    <text x="166" y="32" font-size="13" fill="#5A6473" font-family="-apple-system,Arial">r₂</text>
+    <path d="M256 151 L322 51 M126 90 L322 51" stroke="#9AA6B5" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M60 190 L322 51" stroke="#1B2430" stroke-width="4" marker-end="url(#m1)"/>
+    <path d="M60 190 L256 151" stroke="#1D4E89" stroke-width="3" marker-end="url(#m2)"/>
+    <path d="M60 190 L126 90" stroke="#1D4E89" stroke-width="3" marker-end="url(#m2)"/>
+    <defs>
+      <marker id="m1" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#1B2430"/></marker>
+      <marker id="m2" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#1D4E89"/></marker>
+    </defs>
+    <circle cx="60" cy="190" r="4" fill="#1B2430"/>
+    <text x="186" y="104" font-size="18" fill="#1B2430" font-family="Georgia,serif" font-style="italic" font-weight="700">F</text>
+    <text x="168" y="184" font-size="15" fill="#1D4E89" font-family="Georgia,serif" font-style="italic">F₁</text>
+    <text x="68" y="128" font-size="15" fill="#1D4E89" font-family="Georgia,serif" font-style="italic">F₂</text>
+  </svg>
+  <div class="box">
+    <div class="lbl">La scala</div>
+    Prima di disegnare scegli una scala, per esempio <b>1 cm ↔ 10 N</b>, e la scrivi sul foglio.<br>
+    Per leggere un modulo: <b>misuro i centimetri col righello e moltiplico per la scala</b>.
+  </div>
+</div>
+
+<h2>Blocco A — metti in ordine i passi</h2>
+<div class="card">
+  <p class="qtext" style="font-size:17px">Tocca i quattro passi nell'ordine giusto.</p>
+  <div class="ordbox" data-fb="fo1">
+    <button onclick="ordina(this,1)">Dalla <b>punta</b> del vettore traccio la parallela alla prima direzione</button>
+    <button onclick="ordina(this,3)">Misuro i due lati col righello e li converto con la <b>scala</b></button>
+    <button onclick="ordina(this,0)">Disegno il vettore <b>in scala</b>, con la coda nel punto d'incontro delle due direzioni</button>
+    <button onclick="ordina(this,2)">Dalla punta traccio la parallela alla <b>seconda</b> direzione: si chiude il parallelogramma</button>
+  </div>
+  <div class="fb" id="fo1"></div>
+  <button class="btn" onclick="step(this,'O')">Vedi perché quest'ordine</button>
+  <div class="step" id="sO_1"><div class="sn">La logica</div>
+    <p>Prima serve il vettore <b>disegnato bene</b> (in scala e con la coda al posto giusto), se no tutto
+    il resto è sbagliato.<br>
+    Poi le <b>due parallele</b> dalla punta: chiudono il parallelogramma.<br>
+    Le componenti sono i due lati che <b>partono dalla coda</b>, e solo alla fine si misurano.</p></div>
+  <div class="res" id="rO"><div class="lbl">Da ricordare</div>
+    <b>Le parallele si tracciano dalla punta; le componenti partono dalla coda.</b></div>
+</div>
+
+<h2>Blocco B — la scala</h2>
+<div class="card">
+  <div class="qnum">Esercizio 1</div>
+  <p class="qtext">Scala: <b>1 cm ↔ 10 km/h</b>. Una componente misura sul foglio <b>3,5 cm</b>. Quanto vale?</p>
+  <div class="chk"><input id="i1" inputmode="decimal" placeholder="... km/h"><button onclick="chk('1',[35])">Controlla</button></div>
+  <div class="fb" id="f1"></div>
+  <button class="btn" onclick="step(this,'1')">Mostra il ragionamento</button>
+  <div class="step" id="s1_1"><div class="sn">Il conto</div>
+    <span class="f">3,5 cm · 10 (km/h per cm) = <b>35 km/h</b></span></div>
+  <div class="res" id="r1"><div class="lbl">Risposta</div><b>35 km/h</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 2 · al contrario</div>
+  <p class="qtext">Scala: <b>1 cm ↔ 5 N</b>. Devi disegnare una forza di <b>20 N</b>. Quanto lungo fai il segmento?</p>
+  <div class="chk"><input id="i2" inputmode="decimal" placeholder="... cm"><button onclick="chk('2',[4])">Controlla</button></div>
+  <div class="fb" id="f2"></div>
+  <button class="btn" onclick="step(this,'2')">Mostra il ragionamento</button>
+  <div class="step" id="s2_1"><div class="sn">Il conto</div>
+    <span class="f">20 N : 5 (N per cm) = <b>4 cm</b></span>
+    <p>Dal valore ai centimetri si <b>divide</b>; dai centimetri al valore si <b>moltiplica</b>.</p></div>
+  <div class="res" id="r2"><div class="lbl">Risposta</div><b>4 cm</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 3 · esempio del quaderno</div>
+  <p class="qtext">Una velocità di <b>50 km/h</b> viene scomposta lungo <b>due direzioni perpendicolari</b>,
+  inclinata di 45° rispetto a entrambe. Le due componenti misurano 3,5 cm ciascuna, con scala 1 cm ↔ 10 km/h.</p>
+  <div class="lab">Quanto vale ciascuna componente? (km/h)</div>
+  <div class="chk"><input id="i3" inputmode="decimal" placeholder="..."><button onclick="chk('3',[35])">Controlla</button></div>
+  <div class="fb" id="f3"></div>
+  <button class="btn" onclick="step(this,'3')">Mostra il controllo</button>
+  <div class="step" id="s3_1"><div class="sn">Il controllo con Pitagora</div>
+    <p>Le direzioni sono perpendicolari, quindi le componenti e il vettore formano un triangolo rettangolo:</p>
+    <span class="f">√(35² + 35²) = √2450 ≈ <b>49,5</b> ≈ 50 ✓</span>
+    <p>Torna. Se ti fosse venuto 60 e 60, il controllo l'avrebbe smascherato subito.</p></div>
+  <div class="step" id="s3_2"><div class="sn">Nota</div>
+    <p>Le due componenti (35) sono più <b>corte</b> del vettore (50): succede sempre quando le due
+    direzioni sono perpendicolari. Con direzioni molto "aperte" invece possono venire anche <b>più lunghe</b>.</p></div>
+  <div class="res" id="r3"><div class="lbl">Risposta</div><b>35 km/h ciascuna</b></div>
+</div>
+
+<h2>Blocco C — vero o falso</h2>
+<div class="card blk" id="C">
+<div class="row"><div class="sit">Le componenti sono sempre più corte del vettore di partenza.</div><div class="two" data-ok="1"><button onclick="cls(this,0)">vero</button><button onclick="cls(this,1)">falso</button></div></div><div class="row"><div class="sit">Se le due direzioni sono perpendicolari, vale il teorema di Pitagora.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">vero</button><button onclick="cls(this,1)">falso</button></div></div><div class="row"><div class="sit">Cambiando le due direzioni, cambiano anche le componenti.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">vero</button><button onclick="cls(this,1)">falso</button></div></div><div class="row"><div class="sit">Sommando punta-coda le due componenti si riottiene il vettore di partenza.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">vero</button><button onclick="cls(this,1)">falso</button></div></div>
+  <div class="score" id="scoreC">0 / 4</div>
+  <button class="btn" onclick="step(this,'C')">Vedi le spiegazioni</button>
+  <div class="step" id="sC_1"><div class="sn">La prima è falsa</div>
+    <p>Se le due direzioni sono perpendicolari, sì, le componenti sono più corte.
+    Ma con due direzioni molto aperte il parallelogramma si allunga e le componenti possono diventare
+    <b>più lunghe</b> del vettore di partenza — come nel tuo esercizio con B = 11 T e componenti da 15 T e 22 T.</p></div>
+  <div class="step" id="sC_2"><div class="sn">Le altre tre</div>
+    <p>Pitagora vale <b>solo</b> con direzioni perpendicolari.<br>
+    Cambiando le direzioni cambia il parallelogramma, quindi le componenti.<br>
+    E la verifica finale è sempre quella: <b>le due componenti sommate punta-coda devono ridare il vettore</b>.</p></div>
+  <div class="res" id="rC"><div class="lbl">Da ricordare</div>
+    <b>Scomporre non è "tagliare in due": è trovare due vettori che sommati ridanno quello di partenza.</b></div>
+</div>
+
+<p class="foot">Palestra · Fisica — scomporre un vettore</p>
+</div>
+
+<script>
+var N={'O':1,'1':1,'2':1,'3':2,'C':2};
+var cur={};
+for(var k in N) cur[k]=0;
+
+function step(btn,q){
+  cur[q]++;
+  var el=document.getElementById('s'+q+'_'+cur[q]);
+  if(el) el.classList.add('on');
+  if(cur[q]>=N[q]){ var r=document.getElementById('r'+q); if(r) r.classList.add('on'); btn.style.display='none'; }
+  else { btn.textContent='Continua'; btn.classList.add('solid'); }
+  if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function num(s){
+  var t=String(s).replace(',', '.').replace(/[^0-9.eE\-]/g,'');
+  var v=parseFloat(t);
+  return isNaN(v)?null:v;
+}
+function chk(q,ok,tol){
+  var v=num(document.getElementById('i'+q).value);
+  var f=document.getElementById('f'+q);
+  if(v===null){ f.className='fb'; f.textContent=''; return; }
+  var t=(typeof tol==='number')?tol:0;
+  var hit=ok.some(function(a){ return Math.abs(a-v)<=t+Math.abs(a)*1e-9+1e-9; });
+  f.className='fb '+(hit?'y':'n');
+  f.textContent=hit?'\u2713 Esatto.':'\u2717 Non ancora. Apri i passi e ricontrolla.';
+}
+
+function segna(box,btn,scelta){
+  var bs=box.querySelectorAll('button'), i;
+  var giusta=+box.getAttribute('data-ok');
+  for(i=0;i<bs.length;i++) bs[i].className='';
+  var ok=(scelta===giusta);
+  btn.className=ok?'right':'wrong';
+  if(!ok) bs[giusta].className='right';
+  return ok;
+}
+function pick(btn,scelta,fbid){
+  var ok=segna(btn.parentNode,btn,scelta);
+  var f=document.getElementById(fbid);
+  f.className='fb '+(ok?'y':'n');
+  f.textContent=ok?'\u2713 Esatto.':'\u2717 No. Apri i passi e guarda il ragionamento.';
+}
+function cls(btn,scelta){
+  var box=btn.parentNode;
+  var ok=segna(box,btn,scelta);
+  box.setAttribute('data-done',ok?'1':'0');
+  var blk=box;
+  while(blk && !(typeof blk.className==='string' && blk.className.indexOf('blk')>=0)) blk=blk.parentNode;
+  if(!blk) return;
+  var all=blk.querySelectorAll('[data-ok]'), n=0, t=0, i;
+  for(i=0;i<all.length;i++){
+    var v=all[i].getAttribute('data-done');
+    if(v!==null){ t++; if(v==='1') n++; }
+  }
+  var sc=document.getElementById('score'+blk.id);
+  if(sc) sc.textContent=n+' / '+all.length+(t<all.length?' (ne mancano '+(all.length-t)+')':'');
+}
+
+function ordina(btn,pos){
+  if(btn.disabled) return;
+  var box=btn.parentNode;
+  var next=+(box.getAttribute('data-next')||0);
+  var tot=box.querySelectorAll('button').length;
+  var f=document.getElementById(box.getAttribute('data-fb'));
+  if(pos===next){
+    btn.className='done'; btn.disabled=true;
+    next++; box.setAttribute('data-next',String(next));
+    if(next===tot){ f.className='fb y'; f.textContent='\u2713 Ordine giusto, tutti e '+tot+' i passi.'; }
+    else { f.className='fb y'; f.textContent='\u2713 '+next+' di '+tot+'.'; }
+  } else {
+    f.className='fb n'; f.textContent='\u2717 No: quello non \u00e8 il passo numero '+(next+1)+'.';
+  }
+}
+</script>
+</body>
+</html>

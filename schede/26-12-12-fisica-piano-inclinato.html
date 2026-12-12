@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fisica — Il piano inclinato</title>
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#1B2430; --soft:#5A6473; --rule:#DCD7CC;
+  --accent:#1D4E89; --accent-soft:#E7EEF7;
+  --warn:#8A5A00; --warn-soft:#FBF3E2;
+  --ok:#1F5C4B; --ok-soft:#E8F0EC; --no:#9B2C2C;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--paper); color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Verdana,Arial,sans-serif;
+  font-size:18px; line-height:1.7; letter-spacing:.005em; padding:0 0 env(safe-area-inset-bottom);}
+.wrap{max-width:660px; margin:0 auto; padding:0 20px 60px}
+header{padding:26px 0 6px}
+.tag{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+h1{font-size:26px; line-height:1.25; margin:6px 0 4px; letter-spacing:-.02em}
+p.lead{color:var(--soft); margin:6px 0 20px; font-size:16px}
+h2{font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); font-weight:700;
+   margin:38px 0 10px; border-top:1px solid var(--rule); padding-top:18px}
+.card{border:1px solid var(--rule); border-radius:14px; background:#fff; padding:18px; margin:14px 0}
+.card h3{font-size:19px; margin:0 0 10px; letter-spacing:-.01em}
+.qnum{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.qtext{font-size:19px; line-height:1.6; margin:0 0 14px}
+.box{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:14px 16px; margin:12px 0}
+.box .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.dati{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:12px 16px; margin:12px 0; font-size:17px}
+.trap{background:var(--warn-soft); border:1px solid #EBD9AE; border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px}
+.trap b{color:var(--warn)}
+.f{font-family:"Times New Roman",Georgia,serif; font-size:21px; text-align:center; display:block; margin:10px 0; line-height:1.5}
+.f i{font-style:italic}
+mark{background:#FFF3C4; padding:0 3px; border-radius:3px}
+ul{margin:8px 0; padding-left:22px} li{margin:6px 0}
+button{font:inherit; cursor:pointer}
+.btn{width:100%; border:2px solid var(--accent); background:#fff; color:var(--accent); border-radius:12px;
+  padding:13px 14px; font-size:17px; font-weight:600; margin-top:10px}
+.btn.solid{background:var(--accent); color:#fff}
+.step{display:none; border-left:4px solid var(--accent); padding:2px 0 2px 14px; margin:14px 0}
+.step.on{display:block}
+.step .sn{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); font-weight:700}
+.res{display:none; background:var(--ok-soft); border:1px solid #BFD6CC; border-radius:12px; padding:14px 16px; margin:14px 0}
+.res.on{display:block}
+.res .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ok); font-weight:700; margin-bottom:4px}
+.res b{font-size:20px}
+.chk{display:flex; gap:8px; margin:10px 0 0; align-items:stretch}
+.chk input{flex:1; font:inherit; font-size:18px; padding:12px 14px; border:2px solid var(--rule);
+  border-radius:12px; background:#fff; color:var(--ink); min-width:0}
+.chk input:focus{outline:none; border-color:var(--accent)}
+.chk button{border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:12px; padding:0 18px; font-weight:600}
+.lab{font-size:15px; color:var(--soft); font-weight:600; margin-top:12px}
+.fb{font-size:16px; font-weight:700; margin-top:8px; min-height:1.2em}
+.fb.y{color:var(--ok)} .fb.n{color:var(--no)}
+.row{border-top:1px solid var(--rule); padding:14px 0 4px}
+.row:first-of-type{border-top:none}
+.sit{font-size:17px; margin-bottom:8px}
+.two,.four{display:grid; gap:7px}
+.two{grid-template-columns:1fr 1fr}
+.four{grid-template-columns:1fr 1fr}
+.two button,.four button{border:2px solid var(--rule); background:#fff; border-radius:11px; padding:11px 4px;
+  font-size:15px; font-weight:600; color:var(--soft); line-height:1.3}
+.two button.right,.four button.right{border-color:var(--ok); background:var(--ok-soft); color:var(--ok)}
+.two button.wrong,.four button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.opts button{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--rule);
+  border-radius:12px; padding:12px 16px; margin:0 0 8px; font-size:17px; color:var(--ink); font-weight:400}
+.opts button.right{border-color:var(--ok); background:var(--ok-soft); font-weight:600; color:var(--ok)}
+.opts button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.score{font-size:15px; color:var(--soft); margin-top:14px; font-weight:600}
+table{border-collapse:collapse; width:100%; margin:10px 0; font-size:17px}
+th,td{border:1px solid var(--rule); padding:8px 6px; text-align:center}
+th{background:var(--accent-soft); font-size:15px}
+td.l,th.l{text-align:left}
+svg{display:block; width:100%; height:auto; margin:10px 0}
+.foot{color:var(--soft); font-size:15px; text-align:center; margin-top:40px}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+.vec{position:relative; white-space:nowrap}
+.vec::after{content:"\2192"; position:absolute; left:50%; transform:translateX(-50%);
+  top:-.72em; font-size:.62em; font-style:normal; font-weight:400; line-height:1; pointer-events:none}
+.ordbox button{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--rule);
+  border-radius:12px; padding:12px 16px; margin:0 0 8px; font-size:17px; color:var(--ink)}
+.ordbox button.done{border-color:var(--ok); background:var(--ok-soft); color:var(--ok); font-weight:600}
+.ordbox button:disabled{cursor:default}
+.gcol{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0}
+.gcol .box{margin:0}
+@media (max-width:480px){ .gcol{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">Fisica · forze (3 di 4)</div>
+  <h1>Il piano inclinato</h1>
+  <p class="lead">La forza peso scomposta in F∥ e F⊥, con il metodo dei triangoli simili.</p>
+</header>
+
+<div class="card">
+  <h3>Che cosa succede su una salita</h3>
+  <p class="qtext" style="font-size:17px">La forza peso punta <b>sempre</b> verso il basso, anche sul piano
+  inclinato. Ma al corpo appoggiato su una salita conviene guardarla divisa in due pezzi:</p>
+  <div class="gcol">
+    <div class="box"><div class="lbl">F∥ · parallela</div>
+      Lungo il piano, verso valle. È quella che lo fa <b>scivolare giù</b>.</div>
+    <div class="box"><div class="lbl">F⊥ · perpendicolare</div>
+      Contro il piano. È quella che lo <b>schiaccia</b> sulla superficie.</div>
+  </div>
+  <svg viewBox="0 0 420 262" role="img" aria-label="Piano inclinato con la forza peso scomposta in parallela e perpendicolare">
+    <path d="M40 220 L390 220 L390 80 Z" fill="#E7EEF7" stroke="#1D4E89" stroke-width="2"/>
+    <text x="402" y="155" font-size="15" fill="#1D4E89" font-family="Georgia,serif" font-style="italic">h</text>
+    <text x="310" y="240" font-size="15" fill="#1D4E89" font-family="Georgia,serif" font-style="italic">b</text>
+    <text x="112" y="182" font-size="15" fill="#1D4E89" font-family="Georgia,serif" font-style="italic">l</text>
+    <rect x="183" y="139" width="28" height="18" rx="3" fill="#1B2430" transform="rotate(-21.8 196.7 147.6)"/>
+    <path d="M177.9 164.8 L200 220 M222.1 211.2 L200 220" stroke="#9AA6B5" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <path d="M200 156 L200 220" stroke="#9B2C2C" stroke-width="4" marker-end="url(#p1)"/>
+    <path d="M200 156 L177.9 164.8" stroke="#8A5A00" stroke-width="4" marker-end="url(#p3)"/>
+    <path d="M200 156 L222.1 211.2" stroke="#1F5C4B" stroke-width="4" marker-end="url(#p2)"/>
+    <defs>
+      <marker id="p1" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#9B2C2C"/></marker>
+      <marker id="p2" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#1F5C4B"/></marker>
+      <marker id="p3" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#8A5A00"/></marker>
+    </defs>
+    <text x="200" y="252" font-size="15" fill="#9B2C2C" font-family="Georgia,serif" font-style="italic" font-weight="700" text-anchor="middle">Fₚ</text>
+    <text x="246" y="206" font-size="14" fill="#1F5C4B" font-family="-apple-system,Arial" font-weight="700">F⊥</text>
+    <text x="126" y="160" font-size="14" fill="#8A5A00" font-family="-apple-system,Arial" font-weight="700">F∥</text>
+  </svg>
+</div>
+
+<div class="card">
+  <h3>Il trucco: i due triangoli sono simili</h3>
+  <p class="qtext" style="font-size:17px">Il triangolo delle tre forze ha la stessa forma del triangolo del
+  piano. Quindi i lati stanno nelle stesse proporzioni:</p>
+  <div class="box">
+    <span class="f">F⊥ / <i>b</i> &nbsp;=&nbsp; F<sub>p</sub> / <i>l</i> &nbsp;=&nbsp; F∥ / <i>h</i></span>
+    e da qui le due formule che servono:
+    <span class="f">F∥ = F<sub>p</sub> · <i>h</i> / <i>l</i> &nbsp;&nbsp;&nbsp; F⊥ = F<sub>p</sub> · <i>b</i> / <i>l</i></span>
+    con <i>l</i> = √(<i>h</i>² + <i>b</i>²) &nbsp;(Pitagora sul triangolo del piano)
+  </div>
+  <div class="trap"><b>Come ricordarle:</b> la forza <b>parallela</b> va con l'<b>altezza</b> <i>h</i>
+  (più ripido = scivola di più), la <b>perpendicolare</b> va con la <b>base</b> <i>b</i>.</div>
+  <div class="box">
+    <div class="lbl">Il controllo che salva</div>
+    Le due componenti sono perpendicolari fra loro, quindi deve valere Pitagora:
+    <span class="f">F∥² + F⊥² = F<sub>p</sub>²</span>
+    Se non torna, c'è un errore. E nessuna delle due può essere più grande di F<sub>p</sub>.
+  </div>
+</div>
+
+<h2>Blocco A — quale formula</h2>
+<div class="card">
+  <div class="lab">F∥ (quella che fa scivolare) è uguale a…</div>
+<div class="opts" data-ok="0"><button onclick="pick(this,0,'fa1')">Fₚ · h / l</button><button onclick="pick(this,1,'fa1')">Fₚ · b / l</button><button onclick="pick(this,2,'fa1')">Fₚ · l / h</button></div><div class="fb" id="fa1"></div>
+  <div class="lab">F⊥ (quella che schiaccia) è uguale a…</div>
+<div class="opts" data-ok="1"><button onclick="pick(this,0,'fa2')">Fₚ · h / l</button><button onclick="pick(this,1,'fa2')">Fₚ · b / l</button><button onclick="pick(this,2,'fa2')">Fₚ · l / b</button></div><div class="fb" id="fa2"></div>
+  <div class="lab">E <i>l</i> quanto vale?</div>
+<div class="opts" data-ok="1"><button onclick="pick(this,0,'fa3')">h + b</button><button onclick="pick(this,1,'fa3')">√(h² + b²)</button><button onclick="pick(this,2,'fa3')">√(h² − b²)</button></div><div class="fb" id="fa3"></div>
+  <button class="btn" onclick="step(this,'A')">Vedi il ragionamento</button>
+  <div class="step" id="sA_1"><div class="sn">Il collegamento</div>
+    <p>Nella proporzione F⊥/<i>b</i> = F<sub>p</sub>/<i>l</i> = F∥/<i>h</i> ogni forza è accoppiata
+    al suo lato: <b>∥ con h</b>, <b>⊥ con b</b>, <b>F<sub>p</sub> con l</b>.</p>
+    <p><i>l</i> è l'ipotenusa del triangolo del piano: Pitagora, <b>√(h² + b²)</b>.</p></div>
+  <div class="res" id="rA"><div class="lbl">Le tre formule</div>
+    <b>F∥ = Fₚ·h/l &nbsp;·&nbsp; F⊥ = Fₚ·b/l &nbsp;·&nbsp; l = √(h²+b²)</b></div>
+</div>
+
+<h2>Blocco B — i problemi</h2>
+
+<div class="card">
+  <div class="qnum">Esercizio 1 · numeri facili</div>
+  <p class="qtext">Piano inclinato con <b>h = 3 m</b> e <b>b = 4 m</b>. Sopra c'è un corpo di massa
+  <b>10 kg</b>, con <i>g</i> = 10 N/kg.</p>
+  <div class="lab">Forza peso Fₚ (N)</div>
+  <div class="chk"><input id="i1a" inputmode="decimal" placeholder="..."><button onclick="chk('1a',[100])">Controlla</button></div>
+  <div class="fb" id="f1a"></div>
+  <div class="lab">F∥ (N)</div>
+  <div class="chk"><input id="i1b" inputmode="decimal" placeholder="..."><button onclick="chk('1b',[60])">Controlla</button></div>
+  <div class="fb" id="f1b"></div>
+  <div class="lab">F⊥ (N)</div>
+  <div class="chk"><input id="i1c" inputmode="decimal" placeholder="..."><button onclick="chk('1c',[80])">Controlla</button></div>
+  <div class="fb" id="f1c"></div>
+  <button class="btn" onclick="step(this,'1')">Mostra il passo 1</button>
+  <div class="step" id="s1_1"><div class="sn">Passo 1 · il peso e il lato l</div>
+    <span class="f">F<sub>p</sub> = 10 kg · 10 N/kg = <b>100 N</b></span>
+    <span class="f"><i>l</i> = √(3² + 4²) = √25 = <b>5 m</b></span></div>
+  <div class="step" id="s1_2"><div class="sn">Passo 2 · le due componenti</div>
+    <span class="f">F∥ = 100 · 3/5 = <b>60 N</b></span>
+    <span class="f">F⊥ = 100 · 4/5 = <b>80 N</b></span></div>
+  <div class="step" id="s1_3"><div class="sn">Passo 3 · il controllo</div>
+    <span class="f">√(60² + 80²) = √10000 = <b>100 N</b> ✓</span></div>
+  <div class="res" id="r1"><div class="lbl">Risposta</div><b>Fₚ = 100 N · F∥ = 60 N · F⊥ = 80 N</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 2 · ES 3 del quaderno</div>
+  <p class="qtext"><i>g</i> = 10 N/kg, <b>h = 2 km</b>, <b>b = 5 km</b>, massa <b>100 kg</b>.</p>
+  <div class="lab">F∥ (N, arrotonda all'unità)</div>
+  <div class="chk"><input id="i2a" inputmode="decimal" placeholder="..."><button onclick="chk('2a',[371],2)">Controlla</button></div>
+  <div class="fb" id="f2a"></div>
+  <div class="lab">F⊥ (N, arrotonda all'unità)</div>
+  <div class="chk"><input id="i2b" inputmode="decimal" placeholder="..."><button onclick="chk('2b',[929],3)">Controlla</button></div>
+  <div class="fb" id="f2b"></div>
+  <button class="btn" onclick="step(this,'2')">Mostra il passo 1</button>
+  <div class="step" id="s2_1"><div class="sn">Passo 1 · peso e ipotenusa</div>
+    <span class="f">F<sub>p</sub> = 100 · 10 = <b>1000 N</b></span>
+    <span class="f"><i>l</i> = √(2² + 5²) = √29 ≈ <b>5,39 km</b></span>
+    <p>Le unità di <i>h</i>, <i>b</i> e <i>l</i> si semplificano nel rapporto: basta che siano le stesse.</p></div>
+  <div class="step" id="s2_2"><div class="sn">Passo 2 · le componenti</div>
+    <span class="f">F∥ = 1000 · 2 / 5,39 ≈ <b>371 N</b></span>
+    <span class="f">F⊥ = 1000 · 5 / 5,39 ≈ <b>929 N</b></span></div>
+  <div class="step" id="s2_3"><div class="sn">Passo 3 · ha senso?</div>
+    <p>La base (5) è molto più lunga dell'altezza (2): il piano è poco ripido, quindi il corpo preme
+    molto (F⊥ grande) e scivola poco (F∥ piccola). Torna.</p>
+    <p>Controllo: √(371² + 929²) ≈ 1000 ✓</p></div>
+  <div class="res" id="r2"><div class="lbl">Risposta</div><b>F∥ ≈ 371 N · F⊥ ≈ 929 N</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 3 · trova l'errore</div>
+  <p class="qtext">Nello stesso problema di prima (F<sub>p</sub> = 1000 N) un compagno misura col righello
+  e scrive: <b>F⊥ = 950 N</b> e <b>F∥ = 550 N</b>.<br>Come fai ad accorgerti che è sbagliato
+  <u>senza</u> rifare il disegno?</p>
+<div class="opts" data-ok="1"><button onclick="pick(this,0,'f3')">Perché F⊥ deve essere più piccola di F∥</button><button onclick="pick(this,1,'f3')">Perché √(950² + 550²) ≈ 1098 N, e non 1000 N</button><button onclick="pick(this,2,'f3')">Perché 950 + 550 = 1500, diverso da 1000</button><button onclick="pick(this,3,'f3')">Perché le componenti devono essere uguali fra loro</button></div><div class="fb" id="f3"></div>
+  <button class="btn" onclick="step(this,'3')">Mostra il ragionamento</button>
+  <div class="step" id="s3_1"><div class="sn">Perché non si sommano e basta</div>
+    <p>Le due componenti sono <b>perpendicolari</b>: non si sommano come numeri (950 + 550 non vuol dire
+    niente). Si combinano con <b>Pitagora</b>.</p></div>
+  <div class="step" id="s3_2"><div class="sn">Il controllo</div>
+    <span class="f">√(950² + 550²) = √1205000 ≈ <b>1098 N</b></span>
+    <p>Ma la forza peso è 1000 N: non torna. I valori giusti sono 929 e 371, e infatti
+    √(929² + 371²) ≈ 1000 ✓</p>
+    <p>L'errore nasce dal <b>misurare col righello</b>: va benissimo per il disegno, ma per i numeri
+    conviene usare le formule.</p></div>
+  <div class="res" id="r3"><div class="lbl">Risposta</div>
+    <b>Pitagora non torna: √(950² + 550²) ≈ 1098 ≠ 1000.</b><br>
+    <span style="font-size:16px">Fai sempre questo controllo alla fine.</span></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 4 · ES 4 del quaderno, numeri piccoli</div>
+  <p class="qtext"><i>g</i> = 10 N/kg, <b>h = 2 dm</b>, <b>b = 0,5 dm</b>, massa <b>20 g</b>.</p>
+  <div class="lab">Forza peso Fₚ (N)</div>
+  <div class="chk"><input id="i4a" inputmode="decimal" placeholder="..."><button onclick="chk('4a',[0.2])">Controlla</button></div>
+  <div class="fb" id="f4a"></div>
+  <div class="lab">F∥ (N, due cifre decimali)</div>
+  <div class="chk"><input id="i4b" inputmode="decimal" placeholder="..."><button onclick="chk('4b',[0.19],0.01)">Controlla</button></div>
+  <div class="fb" id="f4b"></div>
+  <button class="btn" onclick="step(this,'4')">Mostra il passo 1</button>
+  <div class="step" id="s4_1"><div class="sn">Passo 1 · converti la massa</div>
+    <p>20 g = <b>0,02 kg</b> → F<sub>p</sub> = 0,02 · 10 = <b>0,2 N</b></p></div>
+  <div class="step" id="s4_2"><div class="sn">Passo 2 · le componenti</div>
+    <span class="f"><i>l</i> = √(2² + 0,5²) = √4,25 ≈ 2,06 dm</span>
+    <span class="f">F∥ = 0,2 · 2 / 2,06 ≈ <b>0,19 N</b> &nbsp;·&nbsp; F⊥ = 0,2 · 0,5 / 2,06 ≈ <b>0,05 N</b></span>
+    <p>Qui l'altezza è quattro volte la base: piano <b>molto ripido</b>, quasi tutta la forza peso
+    diventa F∥.</p></div>
+  <div class="step" id="s4_3"><div class="sn">Passo 3 · attenzione</div>
+    <p>Nessuna delle due può superare 0,2 N. Se ti viene F∥ = 1 N, con F<sub>p</sub> = 0,2 N,
+    è sicuramente un errore di lettura della scala.</p></div>
+  <div class="res" id="r4"><div class="lbl">Risposta</div><b>Fₚ = 0,2 N · F∥ ≈ 0,19 N · F⊥ ≈ 0,05 N</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 5 · ragionamento</div>
+  <p class="qtext">Tieni la stessa base <i>b</i> e <b>alzi</b> il piano (<i>h</i> cresce). Che cosa succede?</p>
+<div class="opts" data-ok="2"><button onclick="pick(this,0,'f5')">F∥ cala e F⊥ cresce</button><button onclick="pick(this,1,'f5')">Crescono tutte e due</button><button onclick="pick(this,2,'f5')">F∥ cresce e F⊥ cala</button><button onclick="pick(this,3,'f5')">Non cambia niente: Fₚ è sempre la stessa</button></div><div class="fb" id="f5"></div>
+  <button class="btn" onclick="step(this,'5')">Mostra il ragionamento</button>
+  <div class="step" id="s5_1"><div class="sn">Pensa al caso estremo</div>
+    <p>Piano quasi <b>piatto</b>: il corpo non scivola (F∥ ≈ 0) e preme tutto sul piano (F⊥ ≈ F<sub>p</sub>).<br>
+    Piano quasi <b>verticale</b>: il corpo cade libero (F∥ ≈ F<sub>p</sub>) e non preme quasi niente (F⊥ ≈ 0).</p></div>
+  <div class="step" id="s5_2"><div class="sn">E Fₚ?</div>
+    <p>F<sub>p</sub> <b>non cambia mai</b>: dipende solo da massa e <i>g</i>. Cambia solo come si divide
+    fra le due componenti.</p></div>
+  <div class="res" id="r5"><div class="lbl">Risposta</div><b>F∥ cresce, F⊥ cala</b> — la forza peso resta identica.</div>
+</div>
+
+<p class="foot">Palestra · Fisica — il piano inclinato</p>
+</div>
+
+<script>
+var N={'A':1,'1':3,'2':3,'3':2,'4':3,'5':2};
+var cur={};
+for(var k in N) cur[k]=0;
+
+function step(btn,q){
+  cur[q]++;
+  var el=document.getElementById('s'+q+'_'+cur[q]);
+  if(el) el.classList.add('on');
+  if(cur[q]>=N[q]){ var r=document.getElementById('r'+q); if(r) r.classList.add('on'); btn.style.display='none'; }
+  else { btn.textContent='Continua'; btn.classList.add('solid'); }
+  if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function num(s){
+  var t=String(s).replace(',', '.').replace(/[^0-9.eE\-]/g,'');
+  var v=parseFloat(t);
+  return isNaN(v)?null:v;
+}
+function chk(q,ok,tol){
+  var v=num(document.getElementById('i'+q).value);
+  var f=document.getElementById('f'+q);
+  if(v===null){ f.className='fb'; f.textContent=''; return; }
+  var t=(typeof tol==='number')?tol:0;
+  var hit=ok.some(function(a){ return Math.abs(a-v)<=t+Math.abs(a)*1e-9+1e-9; });
+  f.className='fb '+(hit?'y':'n');
+  f.textContent=hit?'\u2713 Esatto.':'\u2717 Non ancora. Apri i passi e ricontrolla.';
+}
+
+function segna(box,btn,scelta){
+  var bs=box.querySelectorAll('button'), i;
+  var giusta=+box.getAttribute('data-ok');
+  for(i=0;i<bs.length;i++) bs[i].className='';
+  var ok=(scelta===giusta);
+  btn.className=ok?'right':'wrong';
+  if(!ok) bs[giusta].className='right';
+  return ok;
+}
+function pick(btn,scelta,fbid){
+  var ok=segna(btn.parentNode,btn,scelta);
+  var f=document.getElementById(fbid);
+  f.className='fb '+(ok?'y':'n');
+  f.textContent=ok?'\u2713 Esatto.':'\u2717 No. Apri i passi e guarda il ragionamento.';
+}
+function cls(btn,scelta){
+  var box=btn.parentNode;
+  var ok=segna(box,btn,scelta);
+  box.setAttribute('data-done',ok?'1':'0');
+  var blk=box;
+  while(blk && !(typeof blk.className==='string' && blk.className.indexOf('blk')>=0)) blk=blk.parentNode;
+  if(!blk) return;
+  var all=blk.querySelectorAll('[data-ok]'), n=0, t=0, i;
+  for(i=0;i<all.length;i++){
+    var v=all[i].getAttribute('data-done');
+    if(v!==null){ t++; if(v==='1') n++; }
+  }
+  var sc=document.getElementById('score'+blk.id);
+  if(sc) sc.textContent=n+' / '+all.length+(t<all.length?' (ne mancano '+(all.length-t)+')':'');
+}
+
+function ordina(btn,pos){
+  if(btn.disabled) return;
+  var box=btn.parentNode;
+  var next=+(box.getAttribute('data-next')||0);
+  var tot=box.querySelectorAll('button').length;
+  var f=document.getElementById(box.getAttribute('data-fb'));
+  if(pos===next){
+    btn.className='done'; btn.disabled=true;
+    next++; box.setAttribute('data-next',String(next));
+    if(next===tot){ f.className='fb y'; f.textContent='\u2713 Ordine giusto, tutti e '+tot+' i passi.'; }
+    else { f.className='fb y'; f.textContent='\u2713 '+next+' di '+tot+'.'; }
+  } else {
+    f.className='fb n'; f.textContent='\u2717 No: quello non \u00e8 il passo numero '+(next+1)+'.';
+  }
+}
+</script>
+</body>
+</html>

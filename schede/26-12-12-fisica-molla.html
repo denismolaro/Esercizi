@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fisica — Deformazioni e molla</title>
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#1B2430; --soft:#5A6473; --rule:#DCD7CC;
+  --accent:#1D4E89; --accent-soft:#E7EEF7;
+  --warn:#8A5A00; --warn-soft:#FBF3E2;
+  --ok:#1F5C4B; --ok-soft:#E8F0EC; --no:#9B2C2C;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--paper); color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Verdana,Arial,sans-serif;
+  font-size:18px; line-height:1.7; letter-spacing:.005em; padding:0 0 env(safe-area-inset-bottom);}
+.wrap{max-width:660px; margin:0 auto; padding:0 20px 60px}
+header{padding:26px 0 6px}
+.tag{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+h1{font-size:26px; line-height:1.25; margin:6px 0 4px; letter-spacing:-.02em}
+p.lead{color:var(--soft); margin:6px 0 20px; font-size:16px}
+h2{font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); font-weight:700;
+   margin:38px 0 10px; border-top:1px solid var(--rule); padding-top:18px}
+.card{border:1px solid var(--rule); border-radius:14px; background:#fff; padding:18px; margin:14px 0}
+.card h3{font-size:19px; margin:0 0 10px; letter-spacing:-.01em}
+.qnum{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.qtext{font-size:19px; line-height:1.6; margin:0 0 14px}
+.box{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:14px 16px; margin:12px 0}
+.box .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.dati{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:12px 16px; margin:12px 0; font-size:17px}
+.trap{background:var(--warn-soft); border:1px solid #EBD9AE; border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px}
+.trap b{color:var(--warn)}
+.f{font-family:"Times New Roman",Georgia,serif; font-size:21px; text-align:center; display:block; margin:10px 0; line-height:1.5}
+.f i{font-style:italic}
+mark{background:#FFF3C4; padding:0 3px; border-radius:3px}
+ul{margin:8px 0; padding-left:22px} li{margin:6px 0}
+button{font:inherit; cursor:pointer}
+.btn{width:100%; border:2px solid var(--accent); background:#fff; color:var(--accent); border-radius:12px;
+  padding:13px 14px; font-size:17px; font-weight:600; margin-top:10px}
+.btn.solid{background:var(--accent); color:#fff}
+.step{display:none; border-left:4px solid var(--accent); padding:2px 0 2px 14px; margin:14px 0}
+.step.on{display:block}
+.step .sn{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); font-weight:700}
+.res{display:none; background:var(--ok-soft); border:1px solid #BFD6CC; border-radius:12px; padding:14px 16px; margin:14px 0}
+.res.on{display:block}
+.res .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ok); font-weight:700; margin-bottom:4px}
+.res b{font-size:20px}
+.chk{display:flex; gap:8px; margin:10px 0 0; align-items:stretch}
+.chk input{flex:1; font:inherit; font-size:18px; padding:12px 14px; border:2px solid var(--rule);
+  border-radius:12px; background:#fff; color:var(--ink); min-width:0}
+.chk input:focus{outline:none; border-color:var(--accent)}
+.chk button{border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:12px; padding:0 18px; font-weight:600}
+.lab{font-size:15px; color:var(--soft); font-weight:600; margin-top:12px}
+.fb{font-size:16px; font-weight:700; margin-top:8px; min-height:1.2em}
+.fb.y{color:var(--ok)} .fb.n{color:var(--no)}
+.row{border-top:1px solid var(--rule); padding:14px 0 4px}
+.row:first-of-type{border-top:none}
+.sit{font-size:17px; margin-bottom:8px}
+.two,.four{display:grid; gap:7px}
+.two{grid-template-columns:1fr 1fr}
+.four{grid-template-columns:1fr 1fr}
+.two button,.four button{border:2px solid var(--rule); background:#fff; border-radius:11px; padding:11px 4px;
+  font-size:15px; font-weight:600; color:var(--soft); line-height:1.3}
+.two button.right,.four button.right{border-color:var(--ok); background:var(--ok-soft); color:var(--ok)}
+.two button.wrong,.four button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.opts button{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--rule);
+  border-radius:12px; padding:12px 16px; margin:0 0 8px; font-size:17px; color:var(--ink); font-weight:400}
+.opts button.right{border-color:var(--ok); background:var(--ok-soft); font-weight:600; color:var(--ok)}
+.opts button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.score{font-size:15px; color:var(--soft); margin-top:14px; font-weight:600}
+table{border-collapse:collapse; width:100%; margin:10px 0; font-size:17px}
+th,td{border:1px solid var(--rule); padding:8px 6px; text-align:center}
+th{background:var(--accent-soft); font-size:15px}
+td.l,th.l{text-align:left}
+svg{display:block; width:100%; height:auto; margin:10px 0}
+.foot{color:var(--soft); font-size:15px; text-align:center; margin-top:40px}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+.vec{position:relative; white-space:nowrap}
+.vec::after{content:"\2192"; position:absolute; left:50%; transform:translateX(-50%);
+  top:-.72em; font-size:.62em; font-style:normal; font-weight:400; line-height:1; pointer-events:none}
+.ordbox button{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--rule);
+  border-radius:12px; padding:12px 16px; margin:0 0 8px; font-size:17px; color:var(--ink)}
+.ordbox button.done{border-color:var(--ok); background:var(--ok-soft); color:var(--ok); font-weight:600}
+.ordbox button:disabled{cursor:default}
+.gcol{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0}
+.gcol .box{margin:0}
+@media (max-width:480px){ .gcol{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">Fisica · forze (4 di 4)</div>
+  <h1>Deformazioni e legge della molla</h1>
+  <p class="lead">Elastico o no, allungamento Δl, F = k·a e che cosa dice davvero la costante k.</p>
+</header>
+
+<div class="card">
+  <h3>Due tipi di deformazione</h3>
+  <div class="gcol">
+    <div class="box"><div class="lbl">Elastica</div>
+      Tolta la causa, il corpo <b>torna</b> alla forma iniziale.<br>
+      <span style="font-size:16px;color:#5A6473">la palla schiacciata dal piede, la molla, l'elastico</span></div>
+    <div class="box"><div class="lbl">Non elastica</div>
+      Tolta la causa, il corpo <b>resta</b> deformato.<br>
+      <span style="font-size:16px;color:#5A6473">la carrozzeria ammaccata, la lattina schiacciata</span></div>
+  </div>
+  <div class="trap"><b>La prova:</b> togli la forza e guarda. Se torna com'era, è elastica.</div>
+</div>
+
+<div class="card">
+  <h3>La molla: una sola dimensione</h3>
+  <p class="qtext" style="font-size:17px">Di una molla guardiamo solo la <b>lunghezza</b>. Quello che conta
+  non è quanto è lunga, ma di quanto si è <b>allungata</b>:</p>
+  <span class="f"><i>a</i> = Δ<i>l</i> = <i>l</i> − <i>l</i><sub>0</sub></span>
+  <svg viewBox="0 0 420 170" role="img" aria-label="Molla a riposo e molla allungata">
+    <path d="M30 30 V150" stroke="#1B2430" stroke-width="4"/>
+    <path d="M30 55 h18 l10 -10 l16 20 l16 -20 l16 20 l16 -20 l16 20 l10 -10 h18" fill="none" stroke="#1D4E89" stroke-width="3"/>
+    <path d="M30 120 h18 l12 -11 l22 22 l22 -22 l22 22 l22 -22 l22 22 l12 -11 h24" fill="none" stroke="#1D4E89" stroke-width="3"/>
+    <path d="M196 120 h40" stroke="#9B2C2C" stroke-width="3" marker-end="url(#h1)"/>
+    <defs><marker id="h1" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#9B2C2C"/></marker></defs>
+    <text x="243" y="125" font-size="15" fill="#9B2C2C" font-family="Georgia,serif" font-style="italic" font-weight="700">F</text>
+    <path d="M166 40 h-136 M166 34 v12 M30 34 v12" stroke="#5A6473" stroke-width="1.5"/>
+    <path d="M196 95 h-166 M196 89 v12 M30 89 v12" stroke="#5A6473" stroke-width="1.5"/>
+    <text x="96" y="34" font-size="14" fill="#5A6473" font-family="Georgia,serif" font-style="italic">l₀</text>
+    <text x="110" y="90" font-size="14" fill="#5A6473" font-family="Georgia,serif" font-style="italic">l</text>
+    <path d="M166 46 V134 M196 101 V134" stroke="#1F5C4B" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <path d="M166 134 h30 M166 128 v12 M196 128 v12" stroke="#1F5C4B" stroke-width="2.5"/>
+    <text x="181" y="158" font-size="14" fill="#1F5C4B" font-family="Georgia,serif" font-style="italic" font-weight="700" text-anchor="middle">Δl</text>
+  </svg>
+  <div class="box">
+    <div class="lbl">La legge</div>
+    <span class="f">F = <i>k</i> · <i>a</i></span>
+    <i>k</i> è la <b>costante elastica</b> della molla, e si misura in <b>N/cm</b> (oppure N/m).<br>
+    Inverse: &nbsp; <i>k</i> = F / <i>a</i> &nbsp;·&nbsp; <i>a</i> = F / <i>k</i>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Che cosa dice k</h3>
+  <svg viewBox="0 0 420 220" role="img" aria-label="Tre rette con pendenze diverse nel grafico forza-allungamento">
+    <g stroke="#1B2430" stroke-width="2" fill="none"><path d="M50 20 V180 M45 180 H390"/></g>
+    <path d="M50 180 L140 30" stroke="#9B2C2C" stroke-width="3"/>
+    <path d="M50 180 L250 40" stroke="#1D4E89" stroke-width="3"/>
+    <path d="M50 180 L380 120" stroke="#1F5C4B" stroke-width="3"/>
+    <circle cx="50" cy="180" r="5" fill="#1B2430"/>
+    <g font-size="14" font-family="-apple-system,Arial">
+      <text x="146" y="28" fill="#9B2C2C" font-weight="700">k₁ · rigida</text>
+      <text x="256" y="40" fill="#1D4E89" font-weight="700">k</text>
+      <text x="300" y="112" fill="#1F5C4B" font-weight="700">k₂ · dolce</text>
+      <text x="372" y="202" fill="#1B2430">Δl</text><text x="22" y="30" fill="#1B2430">F</text></g>
+  </svg>
+  <p style="font-size:17px">Il grafico F–Δl è una <b>retta che passa per l'origine</b>: proporzionalità
+  diretta (nessuna forza, nessun allungamento). <b><i>k</i> è la pendenza</b>.</p>
+  <div class="trap"><b>k grande = molla rigida:</b> serve tanta forza per allungarla di poco.
+  k piccolo = molla dolce, si allunga facilmente. Nel grafico: <b>k₁ &gt; k &gt; k₂</b>.</div>
+</div>
+
+<h2>Blocco A — elastica o no?</h2>
+<div class="card blk" id="A">
+<div class="row"><div class="sit">Schiacci una palla da calcio con il piede: poi torna rotonda.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">elastica</button><button onclick="cls(this,1)">non elastica</button></div></div><div class="row"><div class="sit">Un'auto si ammacca in un incidente.</div><div class="two" data-ok="1"><button onclick="cls(this,0)">elastica</button><button onclick="cls(this,1)">non elastica</button></div></div><div class="row"><div class="sit">Tiri un elastico per i capelli e lo lasci andare.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">elastica</button><button onclick="cls(this,1)">non elastica</button></div></div><div class="row"><div class="sit">Schiacci una lattina vuota con la mano.</div><div class="two" data-ok="1"><button onclick="cls(this,0)">elastica</button><button onclick="cls(this,1)">non elastica</button></div></div><div class="row"><div class="sit">Ti siedi sul materasso a molle, poi ti alzi.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">elastica</button><button onclick="cls(this,1)">non elastica</button></div></div><div class="row"><div class="sit">Premi la plastilina con il dito.</div><div class="two" data-ok="1"><button onclick="cls(this,0)">elastica</button><button onclick="cls(this,1)">non elastica</button></div></div>
+  <div class="score" id="scoreA">0 / 6</div>
+  <button class="btn" onclick="step(this,'A')">Vedi la regola</button>
+  <div class="step" id="sA_1"><div class="sn">La domanda da farsi</div>
+    <p>Non conta quanto si deforma, conta <b>che cosa succede quando togli la forza</b>.<br>
+    Palla, elastico e materasso tornano come prima → <b>elastiche</b>.<br>
+    Carrozzeria, lattina e plastilina restano deformate → <b>non elastiche</b>.</p></div>
+  <div class="res" id="rA"><div class="lbl">Da ricordare</div>
+    <b>Elastica = torna. Non elastica = resta.</b></div>
+</div>
+
+<h2>Blocco B — i calcoli</h2>
+
+<div class="card">
+  <div class="qnum">Esercizio 1</div>
+  <p class="qtext">Una molla ha <i>k</i> = 2 N/cm. La allunghi di <b>3 cm</b>. Che forza serve?</p>
+  <div class="chk"><input id="i1" inputmode="decimal" placeholder="... N"><button onclick="chk('1',[6])">Controlla</button></div>
+  <div class="fb" id="f1"></div>
+  <button class="btn" onclick="step(this,'1')">Mostra il conto</button>
+  <div class="step" id="s1_1"><div class="sn">Diretta</div>
+    <span class="f">F = <i>k</i>·<i>a</i> = 2 N/cm · 3 cm = <b>6 N</b></span>
+    <p>Unità: (N/cm) · cm = N ✓</p></div>
+  <div class="res" id="r1"><div class="lbl">Risposta</div><b>6 N</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 2 · le due inverse</div>
+  <p class="qtext"><b>a)</b> Con una forza di <b>10 N</b> una molla si allunga di <b>4 cm</b>. Quanto vale <i>k</i>?</p>
+  <div class="chk"><input id="i2a" inputmode="decimal" placeholder="... N/cm"><button onclick="chk('2a',[2.5])">Controlla</button></div>
+  <div class="fb" id="f2a"></div>
+  <p class="qtext" style="font-size:17px; margin-top:16px"><b>b)</b> Un'altra molla ha <i>k</i> = 8 N/cm.
+  Con una forza di <b>24 N</b>, di quanto si allunga?</p>
+  <div class="chk"><input id="i2b" inputmode="decimal" placeholder="... cm"><button onclick="chk('2b',[3])">Controlla</button></div>
+  <div class="fb" id="f2b"></div>
+  <button class="btn" onclick="step(this,'2')">Mostra i conti</button>
+  <div class="step" id="s2_1"><div class="sn">Le due inverse</div>
+    <span class="f"><i>k</i> = F/<i>a</i> = 10 / 4 = <b>2,5 N/cm</b></span>
+    <span class="f"><i>a</i> = F/<i>k</i> = 24 / 8 = <b>3 cm</b></span></div>
+  <div class="step" id="s2_2"><div class="sn">Quale delle due è più rigida?</div>
+    <p>La seconda: <i>k</i> = 8 N/cm contro 2,5 N/cm. A parità di forza si allunga molto meno.</p></div>
+  <div class="res" id="r2"><div class="lbl">Risposte</div><b>a) k = 2,5 N/cm &nbsp;·&nbsp; b) a = 3 cm</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 3 · la tabella</div>
+  <p class="qtext">Misuri l'allungamento di una molla con forze diverse:</p>
+  <table>
+    <tr><th>F (N)</th><td>2</td><td>4</td><td>6</td><td>8</td></tr>
+    <tr><th>Δl (cm)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+  </table>
+  <div class="lab">Quanto vale k? (N/cm)</div>
+  <div class="chk"><input id="i3" inputmode="decimal" placeholder="..."><button onclick="chk('3',[2])">Controlla</button></div>
+  <div class="fb" id="f3"></div>
+  <div class="lab">Con F = 10 N, quanto si allunga? (cm)</div>
+  <div class="chk"><input id="i3b" inputmode="decimal" placeholder="..."><button onclick="chk('3b',[5])">Controlla</button></div>
+  <div class="fb" id="f3b"></div>
+  <button class="btn" onclick="step(this,'3')">Mostra il ragionamento</button>
+  <div class="step" id="s3_1"><div class="sn">Il test della proporzionalità</div>
+    <p>F/Δl = 2/1 = 4/2 = 6/3 = 8/4 = <b>2</b> sempre uguale → la molla segue la legge, e quel
+    rapporto costante è proprio <b>k = 2 N/cm</b>.</p></div>
+  <div class="step" id="s3_2"><div class="sn">La previsione</div>
+    <span class="f"><i>a</i> = F/<i>k</i> = 10 / 2 = <b>5 cm</b></span>
+    <p>Se misurando venisse 8 cm invece di 5, vorrebbe dire che la molla è stata tirata troppo e
+    <b>non è più elastica</b>.</p></div>
+  <div class="res" id="r3"><div class="lbl">Risposte</div><b>k = 2 N/cm · a = 5 cm</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 4 · peso e molla insieme</div>
+  <p class="qtext">Appendi a una molla un oggetto di massa <b>200 g</b> (<i>g</i> = 10 N/kg).
+  La molla ha <i>k</i> = <b>0,5 N/cm</b>.</p>
+  <div class="lab">Forza che tira la molla (N)</div>
+  <div class="chk"><input id="i4a" inputmode="decimal" placeholder="..."><button onclick="chk('4a',[2])">Controlla</button></div>
+  <div class="fb" id="f4a"></div>
+  <div class="lab">Allungamento (cm)</div>
+  <div class="chk"><input id="i4b" inputmode="decimal" placeholder="..."><button onclick="chk('4b',[4])">Controlla</button></div>
+  <div class="fb" id="f4b"></div>
+  <button class="btn" onclick="step(this,'4')">Mostra il passo 1</button>
+  <div class="step" id="s4_1"><div class="sn">Passo 1 · chi tira la molla?</div>
+    <p>La <b>forza peso</b> dell'oggetto appeso. Prima converti: 200 g = <b>0,2 kg</b>.</p>
+    <span class="f">F = <i>m</i>·<i>g</i> = 0,2 · 10 = <b>2 N</b></span></div>
+  <div class="step" id="s4_2"><div class="sn">Passo 2 · adesso la molla</div>
+    <span class="f"><i>a</i> = F/<i>k</i> = 2 / 0,5 = <b>4 cm</b></span>
+    <p>È così che funziona il <b>dinamometro</b>: misura le forze guardando quanto si allunga una molla
+    di cui si conosce <i>k</i>.</p></div>
+  <div class="res" id="r4"><div class="lbl">Risposta</div><b>F = 2 N · allungamento 4 cm</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 5 · dal grafico</div>
+  <p class="qtext">Nel grafico F–Δl qui sopra, tre molle danno tre rette diverse.
+  Quale è la molla <b>più rigida</b>?</p>
+<div class="opts" data-ok="0"><button onclick="pick(this,0,'f5')">Quella con la retta più ripida (k₁)</button><button onclick="pick(this,1,'f5')">Quella con la retta meno ripida (k₂)</button><button onclick="pick(this,2,'f5')">Quella in mezzo (k)</button><button onclick="pick(this,3,'f5')">Non si può capire dal grafico</button></div><div class="fb" id="f5"></div>
+  <button class="btn" onclick="step(this,'5')">Mostra il ragionamento</button>
+  <div class="step" id="s5_1"><div class="sn">Leggi il grafico così</div>
+    <p>Scegli un allungamento, per esempio 2 cm, e guarda che forza serve nelle tre rette:
+    la retta più <b>ripida</b> chiede più forza per lo stesso allungamento.</p>
+    <p>Più forza per allungarla uguale = <b>più rigida</b> = <i>k</i> più grande.</p></div>
+  <div class="res" id="r5"><div class="lbl">Risposta</div><b>k₁, la retta più ripida.</b><br>
+    <span style="font-size:16px">La pendenza della retta <u>è</u> la costante elastica.</span></div>
+</div>
+
+<p class="foot">Palestra · Fisica — deformazioni e molla</p>
+</div>
+
+<script>
+var N={'A':1,'1':1,'2':2,'3':2,'4':2,'5':1};
+var cur={};
+for(var k in N) cur[k]=0;
+
+function step(btn,q){
+  cur[q]++;
+  var el=document.getElementById('s'+q+'_'+cur[q]);
+  if(el) el.classList.add('on');
+  if(cur[q]>=N[q]){ var r=document.getElementById('r'+q); if(r) r.classList.add('on'); btn.style.display='none'; }
+  else { btn.textContent='Continua'; btn.classList.add('solid'); }
+  if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function num(s){
+  var t=String(s).replace(',', '.').replace(/[^0-9.eE\-]/g,'');
+  var v=parseFloat(t);
+  return isNaN(v)?null:v;
+}
+function chk(q,ok,tol){
+  var v=num(document.getElementById('i'+q).value);
+  var f=document.getElementById('f'+q);
+  if(v===null){ f.className='fb'; f.textContent=''; return; }
+  var t=(typeof tol==='number')?tol:0;
+  var hit=ok.some(function(a){ return Math.abs(a-v)<=t+Math.abs(a)*1e-9+1e-9; });
+  f.className='fb '+(hit?'y':'n');
+  f.textContent=hit?'\u2713 Esatto.':'\u2717 Non ancora. Apri i passi e ricontrolla.';
+}
+
+function segna(box,btn,scelta){
+  var bs=box.querySelectorAll('button'), i;
+  var giusta=+box.getAttribute('data-ok');
+  for(i=0;i<bs.length;i++) bs[i].className='';
+  var ok=(scelta===giusta);
+  btn.className=ok?'right':'wrong';
+  if(!ok) bs[giusta].className='right';
+  return ok;
+}
+function pick(btn,scelta,fbid){
+  var ok=segna(btn.parentNode,btn,scelta);
+  var f=document.getElementById(fbid);
+  f.className='fb '+(ok?'y':'n');
+  f.textContent=ok?'\u2713 Esatto.':'\u2717 No. Apri i passi e guarda il ragionamento.';
+}
+function cls(btn,scelta){
+  var box=btn.parentNode;
+  var ok=segna(box,btn,scelta);
+  box.setAttribute('data-done',ok?'1':'0');
+  var blk=box;
+  while(blk && !(typeof blk.className==='string' && blk.className.indexOf('blk')>=0)) blk=blk.parentNode;
+  if(!blk) return;
+  var all=blk.querySelectorAll('[data-ok]'), n=0, t=0, i;
+  for(i=0;i<all.length;i++){
+    var v=all[i].getAttribute('data-done');
+    if(v!==null){ t++; if(v==='1') n++; }
+  }
+  var sc=document.getElementById('score'+blk.id);
+  if(sc) sc.textContent=n+' / '+all.length+(t<all.length?' (ne mancano '+(all.length-t)+')':'');
+}
+
+function ordina(btn,pos){
+  if(btn.disabled) return;
+  var box=btn.parentNode;
+  var next=+(box.getAttribute('data-next')||0);
+  var tot=box.querySelectorAll('button').length;
+  var f=document.getElementById(box.getAttribute('data-fb'));
+  if(pos===next){
+    btn.className='done'; btn.disabled=true;
+    next++; box.setAttribute('data-next',String(next));
+    if(next===tot){ f.className='fb y'; f.textContent='\u2713 Ordine giusto, tutti e '+tot+' i passi.'; }
+    else { f.className='fb y'; f.textContent='\u2713 '+next+' di '+tot+'.'; }
+  } else {
+    f.className='fb n'; f.textContent='\u2717 No: quello non \u00e8 il passo numero '+(next+1)+'.';
+  }
+}
+</script>
+</body>
+</html>

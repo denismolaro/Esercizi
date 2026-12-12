@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fisica — La forza peso</title>
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#1B2430; --soft:#5A6473; --rule:#DCD7CC;
+  --accent:#1D4E89; --accent-soft:#E7EEF7;
+  --warn:#8A5A00; --warn-soft:#FBF3E2;
+  --ok:#1F5C4B; --ok-soft:#E8F0EC; --no:#9B2C2C;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--paper); color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Verdana,Arial,sans-serif;
+  font-size:18px; line-height:1.7; letter-spacing:.005em; padding:0 0 env(safe-area-inset-bottom);}
+.wrap{max-width:660px; margin:0 auto; padding:0 20px 60px}
+header{padding:26px 0 6px}
+.tag{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+h1{font-size:26px; line-height:1.25; margin:6px 0 4px; letter-spacing:-.02em}
+p.lead{color:var(--soft); margin:6px 0 20px; font-size:16px}
+h2{font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); font-weight:700;
+   margin:38px 0 10px; border-top:1px solid var(--rule); padding-top:18px}
+.card{border:1px solid var(--rule); border-radius:14px; background:#fff; padding:18px; margin:14px 0}
+.card h3{font-size:19px; margin:0 0 10px; letter-spacing:-.01em}
+.qnum{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.qtext{font-size:19px; line-height:1.6; margin:0 0 14px}
+.box{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:14px 16px; margin:12px 0}
+.box .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+.dati{background:var(--accent-soft); border:1px solid #CBDAEC; border-radius:12px; padding:12px 16px; margin:12px 0; font-size:17px}
+.trap{background:var(--warn-soft); border:1px solid #EBD9AE; border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px}
+.trap b{color:var(--warn)}
+.f{font-family:"Times New Roman",Georgia,serif; font-size:21px; text-align:center; display:block; margin:10px 0; line-height:1.5}
+.f i{font-style:italic}
+mark{background:#FFF3C4; padding:0 3px; border-radius:3px}
+ul{margin:8px 0; padding-left:22px} li{margin:6px 0}
+button{font:inherit; cursor:pointer}
+.btn{width:100%; border:2px solid var(--accent); background:#fff; color:var(--accent); border-radius:12px;
+  padding:13px 14px; font-size:17px; font-weight:600; margin-top:10px}
+.btn.solid{background:var(--accent); color:#fff}
+.step{display:none; border-left:4px solid var(--accent); padding:2px 0 2px 14px; margin:14px 0}
+.step.on{display:block}
+.step .sn{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); font-weight:700}
+.res{display:none; background:var(--ok-soft); border:1px solid #BFD6CC; border-radius:12px; padding:14px 16px; margin:14px 0}
+.res.on{display:block}
+.res .lbl{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ok); font-weight:700; margin-bottom:4px}
+.res b{font-size:20px}
+.chk{display:flex; gap:8px; margin:10px 0 0; align-items:stretch}
+.chk input{flex:1; font:inherit; font-size:18px; padding:12px 14px; border:2px solid var(--rule);
+  border-radius:12px; background:#fff; color:var(--ink); min-width:0}
+.chk input:focus{outline:none; border-color:var(--accent)}
+.chk button{border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:12px; padding:0 18px; font-weight:600}
+.lab{font-size:15px; color:var(--soft); font-weight:600; margin-top:12px}
+.fb{font-size:16px; font-weight:700; margin-top:8px; min-height:1.2em}
+.fb.y{color:var(--ok)} .fb.n{color:var(--no)}
+.row{border-top:1px solid var(--rule); padding:14px 0 4px}
+.row:first-of-type{border-top:none}
+.sit{font-size:17px; margin-bottom:8px}
+.two,.four{display:grid; gap:7px}
+.two{grid-template-columns:1fr 1fr}
+.four{grid-template-columns:1fr 1fr}
+.two button,.four button{border:2px solid var(--rule); background:#fff; border-radius:11px; padding:11px 4px;
+  font-size:15px; font-weight:600; color:var(--soft); line-height:1.3}
+.two button.right,.four button.right{border-color:var(--ok); background:var(--ok-soft); color:var(--ok)}
+.two button.wrong,.four button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.opts button{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--rule);
+  border-radius:12px; padding:12px 16px; margin:0 0 8px; font-size:17px; color:var(--ink); font-weight:400}
+.opts button.right{border-color:var(--ok); background:var(--ok-soft); font-weight:600; color:var(--ok)}
+.opts button.wrong{border-color:var(--no); background:#FBEAEA; color:var(--no)}
+.score{font-size:15px; color:var(--soft); margin-top:14px; font-weight:600}
+table{border-collapse:collapse; width:100%; margin:10px 0; font-size:17px}
+th,td{border:1px solid var(--rule); padding:8px 6px; text-align:center}
+th{background:var(--accent-soft); font-size:15px}
+td.l,th.l{text-align:left}
+svg{display:block; width:100%; height:auto; margin:10px 0}
+.foot{color:var(--soft); font-size:15px; text-align:center; margin-top:40px}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+.vec{position:relative; white-space:nowrap}
+.vec::after{content:"\2192"; position:absolute; left:50%; transform:translateX(-50%);
+  top:-.72em; font-size:.62em; font-style:normal; font-weight:400; line-height:1; pointer-events:none}
+.ordbox button{display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--rule);
+  border-radius:12px; padding:12px 16px; margin:0 0 8px; font-size:17px; color:var(--ink)}
+.ordbox button.done{border-color:var(--ok); background:var(--ok-soft); color:var(--ok); font-weight:600}
+.ordbox button:disabled{cursor:default}
+.gcol{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0}
+.gcol .box{margin:0}
+@media (max-width:480px){ .gcol{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">Fisica · forze (1 di 4)</div>
+  <h1>La forza peso</h1>
+  <p class="lead">Che cos'è il peso, perché è una forza, <span class="vec">F</span><sub>p</sub> = m·<span class="vec">g</span> e le sue formule inverse.</p>
+</header>
+
+<div class="card">
+  <h3>L'idea in una frase</h3>
+  <div class="box">
+    <div class="lbl">Che cos'è</div>
+    Il peso è la <b>forza di gravità</b> che un corpo di <b>grande</b> massa esercita su un corpo
+    <b>piccolo</b> che gli sta vicino.<br>
+    <span style="font-size:16px;color:#5A6473">Corpi "grandi": la Terra, un pianeta, una stella, un asteroide.</span>
+  </div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="Pianeta con un corpo piccolo e la forza peso verso il centro">
+    <circle cx="150" cy="130" r="80" fill="#E7EEF7" stroke="#1D4E89" stroke-width="2"/>
+    <circle cx="150" cy="130" r="4" fill="#1D4E89"/>
+    <text x="150" y="150" font-size="13" fill="#5A6473" font-family="-apple-system,Arial" text-anchor="middle">centro</text>
+    <text x="150" y="118" font-size="14" fill="#1D4E89" font-family="-apple-system,Arial" text-anchor="middle" font-weight="700">corpo grande</text>
+    <path d="M150 130 L330 60" stroke="#9AA6B5" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="322" y="46" width="22" height="22" fill="#1B2430" rx="3"/>
+    <text x="333" y="38" font-size="13" fill="#5A6473" font-family="-apple-system,Arial" text-anchor="middle">corpo piccolo</text>
+    <path d="M333 57 L230 97" stroke="#9B2C2C" stroke-width="5" marker-end="url(#fr)"/>
+    <defs><marker id="fr" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9B2C2C"/></marker></defs>
+    <text x="268" y="68" font-size="16" fill="#9B2C2C" font-family="Georgia,serif" font-style="italic" font-weight="700">Fₚ</text>
+  </svg>
+  <div class="trap"><b>Direzione e verso:</b> la forza peso sta sulla retta che unisce il corpo piccolo
+  al <b>centro</b> del corpo grande, e punta <b>verso il centro</b>. Sulla Terra la chiamiamo
+  semplicemente "verso il basso".</div>
+</div>
+
+<div class="card">
+  <h3>La formula</h3>
+  <span class="f"><span class="vec">F</span><sub>p</sub> = <i>m</i> · <span class="vec">g</span></span>
+  <div class="box">
+    <div class="lbl">Le tre unità</div>
+    <i>m</i> = massa del corpo piccolo → <b>kg</b><br>
+    <i>g</i> = accelerazione di gravità, dipende da <b>dove</b> metti il corpo → <b>N/kg</b><br>
+    F<sub>p</sub> = forza peso → <b>N</b> (newton)
+  </div>
+  <table>
+    <tr><th class="l">Dove sei</th><th><i>g</i> (N/kg)</th></tr>
+    <tr><td class="l">Terra</td><td>9,81 (≈ 10)</td></tr>
+    <tr><td class="l">Luna</td><td>1,62</td></tr>
+    <tr><td class="l">Marte</td><td>3,72</td></tr>
+  </table>
+  <div class="trap"><b>Massa e peso non sono la stessa cosa.</b> La massa è quanta materia c'è:
+  non cambia mai. Il peso è una forza: cambia se cambia <i>g</i>, cioè se cambi pianeta.</div>
+</div>
+
+<div class="card">
+  <h3>Perché il peso è una forza</h3>
+  <p class="qtext" style="font-size:17px">Perché fa le due cose che fanno tutte le forze:</p>
+  <div class="gcol">
+    <div class="box"><div class="lbl">Sui corpi liberi</div>
+      <b>cambia la velocità</b><br>
+      <span style="font-size:16px;color:#5A6473">lasci la pallina: parte da ferma e accelera verso il basso</span></div>
+    <div class="box"><div class="lbl">Sui corpi vincolati</div>
+      <b>deforma</b><br>
+      <span style="font-size:16px;color:#5A6473">la gommapiuma sotto il peso si schiaccia; la molla si allunga</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Le formule inverse e i due grafici</h3>
+  <span class="f"><i>P</i> = <i>m</i>·<i>g</i> &nbsp;&nbsp;→&nbsp;&nbsp; <i>m</i> = <i>P</i>/<i>g</i> &nbsp;&nbsp;→&nbsp;&nbsp; <i>g</i> = <i>P</i>/<i>m</i></span>
+  <svg viewBox="0 0 420 200" role="img" aria-label="Due grafici: retta e iperbole">
+    <g stroke="#1B2430" stroke-width="2" fill="none"><path d="M30 20 V160 M25 160 H190"/><path d="M240 20 V160 M235 160 H400"/></g>
+    <path d="M30 160 L180 35" stroke="#1D4E89" stroke-width="3" fill="none"/>
+    <path d="M252 30 Q285 140 395 152" stroke="#1D4E89" stroke-width="3" fill="none"/>
+    <circle cx="30" cy="160" r="5" fill="#1D4E89"/>
+    <g font-size="14" fill="#1B2430" font-family="-apple-system,Arial">
+      <text x="178" y="180">m</text><text x="12" y="30">P</text>
+      <text x="390" y="180">g</text><text x="222" y="30">m</text></g>
+    <g font-size="12" fill="#5A6473" font-family="-apple-system,Arial">
+      <text x="42" y="190">g fisso · diretta</text><text x="252" y="190">P fisso · inversa</text></g>
+  </svg>
+  <p style="font-size:17px">Con <i>g</i> fisso, <b>P cresce come m</b>: retta per l'origine.<br>
+  Con <i>P</i> fisso, <i>m</i> = <i>P</i>/<i>g</i>: più forte è la gravità, meno massa serve — <b>iperbole</b>.</p>
+</div>
+
+<h2>Blocco A — vero o falso</h2>
+<div class="card blk" id="A">
+<div class="row"><div class="sit">Il <b>peso</b> di un corpo cambia da un pianeta all'altro.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">vero</button><button onclick="cls(this,1)">falso</button></div></div><div class="row"><div class="sit">La <b>massa</b> di un corpo cambia da un pianeta all'altro.</div><div class="two" data-ok="1"><button onclick="cls(this,0)">vero</button><button onclick="cls(this,1)">falso</button></div></div><div class="row"><div class="sit"><i>g</i> si misura in kg.</div><div class="two" data-ok="1"><button onclick="cls(this,0)">vero</button><button onclick="cls(this,1)">falso</button></div></div><div class="row"><div class="sit">La forza peso punta sempre verso il <b>centro</b> del corpo grande.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">vero</button><button onclick="cls(this,1)">falso</button></div></div><div class="row"><div class="sit">Un corpo che sulla Terra ha massa 10 kg, sulla Luna ha massa 10 kg.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">vero</button><button onclick="cls(this,1)">falso</button></div></div><div class="row"><div class="sit">Sulla Luna un corpo pesa circa <b>6 volte meno</b> che sulla Terra.</div><div class="two" data-ok="0"><button onclick="cls(this,0)">vero</button><button onclick="cls(this,1)">falso</button></div></div>
+  <div class="score" id="scoreA">0 / 6</div>
+  <button class="btn" onclick="step(this,'A')">Vedi le spiegazioni</button>
+  <div class="step" id="sA_1"><div class="sn">Massa e peso</div>
+    <p>La <b>massa</b> è la stessa ovunque: 10 kg sulla Terra, 10 kg sulla Luna.<br>
+    Il <b>peso</b> no: dipende da <i>g</i>, che cambia da pianeta a pianeta.<br>
+    Luna: 9,81 / 1,62 ≈ <b>6 volte</b> meno.</p></div>
+  <div class="step" id="sA_2"><div class="sn">Le unità e la direzione</div>
+    <p><i>g</i> si misura in <b>N/kg</b>, non in kg: dice quanti newton di peso tocca a ogni chilogrammo.<br>
+    La forza peso punta sempre verso il <b>centro</b> del corpo grande.</p></div>
+  <div class="res" id="rA"><div class="lbl">Da ricordare</div>
+    <b>Cambia il pianeta → cambia g → cambia il peso. La massa resta quella.</b></div>
+</div>
+
+<h2>Blocco B — i calcoli</h2>
+
+<div class="card">
+  <div class="qnum">Esercizio 1 · dal quaderno</div>
+  <p class="qtext">Su un pianeta con <i>g</i><sub>1</sub> = 4 N/kg, un cubetto ha forza peso F<sub>p</sub> = 20 N.</p>
+  <div class="lab">Massa del cubetto (kg)</div>
+  <div class="chk"><input id="i1a" inputmode="decimal" placeholder="..."><button onclick="chk('1a',[5])">Controlla</button></div>
+  <div class="fb" id="f1a"></div>
+  <div class="lab">Lo stesso cubetto sulla Terra (<i>g</i> = 10 N/kg): quanto pesa? (N)</div>
+  <div class="chk"><input id="i1b" inputmode="decimal" placeholder="..."><button onclick="chk('1b',[50])">Controlla</button></div>
+  <div class="fb" id="f1b"></div>
+  <button class="btn" onclick="step(this,'1')">Mostra il passo 1</button>
+  <div class="step" id="s1_1"><div class="sn">Passo 1 · formula inversa</div>
+    <span class="f"><i>m</i> = <i>P</i> / <i>g</i> = 20 N / 4 (N/kg) = <b>5 kg</b></span>
+    <p>Controllo unità: N / (N/kg) = <b>kg</b> ✓</p></div>
+  <div class="step" id="s1_2"><div class="sn">Passo 2 · cambia pianeta</div>
+    <p>La massa resta 5 kg. Cambia solo <i>g</i>:</p>
+    <span class="f"><i>P</i> = 5 kg · 10 N/kg = <b>50 N</b></span></div>
+  <div class="res" id="r1"><div class="lbl">Risposta</div><b>m = 5 kg · sulla Terra P = 50 N</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 2 · attenzione all'unità</div>
+  <p class="qtext">Una pallina di <b>massa 100 g</b> si trova su un asteroide dove <i>g</i> = 2 N/kg.
+  Quanto vale la sua forza peso?</p>
+  <div class="chk"><input id="i2" inputmode="decimal" placeholder="... N"><button onclick="chk('2',[0.2])">Controlla</button></div>
+  <div class="fb" id="f2"></div>
+  <button class="btn" onclick="step(this,'2')">Mostra il passo 1</button>
+  <div class="step" id="s2_1"><div class="sn">Passo 1 · prima la conversione</div>
+    <p>La formula vuole i <b>kg</b>: 100 g = <b>0,1 kg</b>.<br>
+    Se usi 100 al posto di 0,1 sbagli di <b>mille volte</b>.</p></div>
+  <div class="step" id="s2_2"><div class="sn">Passo 2 · il calcolo</div>
+    <span class="f">F<sub>p</sub> = 0,1 kg · 2 N/kg = <b>0,2 N</b></span></div>
+  <div class="res" id="r2"><div class="lbl">Risposta</div><b>Fₚ = 0,2 N</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 3 · es. 8.4 del libro</div>
+  <p class="qtext">Un corpo sulla Terra ha peso <i>P</i> = 4500 N. Con <i>g</i> = 9,81 N/kg, qual è la sua massa?</p>
+  <div class="chk"><input id="i3" inputmode="decimal" placeholder="... kg"><button onclick="chk('3',[459],1.5)">Controlla</button></div>
+  <div class="fb" id="f3"></div>
+  <button class="btn" onclick="step(this,'3')">Mostra il passo 1</button>
+  <div class="step" id="s3_1"><div class="sn">Passo 1</div>
+    <span class="f"><i>m</i> = <i>P</i>/<i>g</i> = 4500 / 9,81 = <b>459 kg</b></span>
+    <p>(458,7 arrotondato a tre cifre significative)</p></div>
+  <div class="res" id="r3"><div class="lbl">Risposta</div><b>m ≈ 459 kg</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 4 · es. 85 e 86 pag. 121</div>
+  <p class="qtext"><b>a)</b> Su un pianeta con <i>g</i> = 3,72 N/kg un corpo pesa 296,8 N. Qual è la massa?</p>
+  <div class="chk"><input id="i4a" inputmode="decimal" placeholder="... kg"><button onclick="chk('4a',[79.8],0.3)">Controlla</button></div>
+  <div class="fb" id="f4a"></div>
+  <p class="qtext" style="font-size:17px; margin-top:16px"><b>b)</b> Un corpo di massa 34,0 kg pesa 843,2 N. Quanto vale <i>g</i> su quel pianeta?</p>
+  <div class="chk"><input id="i4b" inputmode="decimal" placeholder="... N/kg"><button onclick="chk('4b',[24.8],0.15)">Controlla</button></div>
+  <div class="fb" id="f4b"></div>
+  <button class="btn" onclick="step(this,'4')">Mostra il passo 1</button>
+  <div class="step" id="s4_1"><div class="sn">Passo 1 · quale inversa serve</div>
+    <p>Chiedono la <b>massa</b> → <i>m</i> = <i>P</i>/<i>g</i> = 296,8 / 3,72 = <b>79,8 kg</b></p></div>
+  <div class="step" id="s4_2"><div class="sn">Passo 2 · l'altra inversa</div>
+    <p>Chiedono <b><i>g</i></b> → <i>g</i> = <i>P</i>/<i>m</i> = 843,2 / 34,0 = <b>24,8 N/kg</b></p>
+    <p>È più del doppio della Terra: un pianeta molto massiccio, tipo Giove.</p></div>
+  <div class="res" id="r4"><div class="lbl">Risposta</div><b>a) 79,8 kg &nbsp;·&nbsp; b) 24,8 N/kg</b></div>
+</div>
+
+<div class="card">
+  <div class="qnum">Esercizio 5 · es. 87, in due passaggi</div>
+  <p class="qtext">Su Saturno (<i>g</i> = 10,4 N/kg) un corpo pesa 23,9 N.
+  Quanto peserebbe sulla <b>Terra</b> (<i>g</i> = 9,81 N/kg)?</p>
+  <div class="lab">Prima la massa (kg)</div>
+  <div class="chk"><input id="i5a" inputmode="decimal" placeholder="..."><button onclick="chk('5a',[2.3],0.05)">Controlla</button></div>
+  <div class="fb" id="f5a"></div>
+  <div class="lab">Poi il peso sulla Terra (N)</div>
+  <div class="chk"><input id="i5b" inputmode="decimal" placeholder="..."><button onclick="chk('5b',[22.6],0.3)">Controlla</button></div>
+  <div class="fb" id="f5b"></div>
+  <button class="btn" onclick="step(this,'5')">Mostra il passo 1</button>
+  <div class="step" id="s5_1"><div class="sn">Passo 1 · il ponte è la massa</div>
+    <p>Non si passa da un peso all'altro direttamente: in mezzo c'è sempre la <b>massa</b>, che è
+    l'unica cosa che non cambia.</p>
+    <span class="f"><i>m</i> = 23,9 / 10,4 = <b>2,3 kg</b></span></div>
+  <div class="step" id="s5_2"><div class="sn">Passo 2 · adesso la Terra</div>
+    <span class="f"><i>P</i> = 2,3 · 9,81 = <b>22,6 N</b></span>
+    <p>Poco meno che su Saturno, perché lì <i>g</i> era poco più grande.</p></div>
+  <div class="res" id="r5"><div class="lbl">Risposta</div><b>m = 2,3 kg · P sulla Terra ≈ 22,6 N</b><br>
+    <span style="font-size:16px">Schema: peso → <u>massa</u> → peso.</span></div>
+</div>
+
+<h2>Blocco C — i grafici</h2>
+<div class="card">
+  <div class="lab">Sullo stesso pianeta, che relazione lega <b>P</b> e <b>m</b>?</div>
+<div class="opts" data-ok="0"><button onclick="pick(this,0,'f6')">Proporzionalità diretta (retta per l'origine)</button><button onclick="pick(this,1,'f6')">Proporzionalità inversa (iperbole)</button><button onclick="pick(this,2,'f6')">Relazione lineare non per l'origine</button></div><div class="fb" id="f6"></div>
+  <div class="lab">A parità di peso <i>P</i>, che relazione lega <b>m</b> e <b>g</b>?</div>
+<div class="opts" data-ok="1"><button onclick="pick(this,0,'f7')">Proporzionalità diretta (retta per l'origine)</button><button onclick="pick(this,1,'f7')">Proporzionalità inversa (iperbole)</button><button onclick="pick(this,2,'f7')">Proporzionalità quadratica</button></div><div class="fb" id="f7"></div>
+  <button class="btn" onclick="step(this,'6')">Vedi il ragionamento</button>
+  <div class="step" id="s6_1"><div class="sn">Dove sta la variabile</div>
+    <p><i>P</i> = <i>g</i>·<i>m</i> con <i>g</i> costante → forma <b>y = k·x</b> → diretta.<br>
+    <i>m</i> = <i>P</i>/<i>g</i> con <i>P</i> costante → forma <b>y = k/x</b> → inversa.</p></div>
+  <div class="res" id="r6"><div class="lbl">Risposte</div>
+    <b>P e m: diretta · m e g: inversa</b><br>
+    <span style="font-size:16px">È la stessa formula: cambia solo quale lettera fai variare.</span></div>
+</div>
+
+<p class="foot">Palestra · Fisica — la forza peso</p>
+</div>
+
+<script>
+var N={'A':2,'1':2,'2':2,'3':1,'4':2,'5':2,'6':1};
+var cur={};
+for(var k in N) cur[k]=0;
+
+function step(btn,q){
+  cur[q]++;
+  var el=document.getElementById('s'+q+'_'+cur[q]);
+  if(el) el.classList.add('on');
+  if(cur[q]>=N[q]){ var r=document.getElementById('r'+q); if(r) r.classList.add('on'); btn.style.display='none'; }
+  else { btn.textContent='Continua'; btn.classList.add('solid'); }
+  if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function num(s){
+  var t=String(s).replace(',', '.').replace(/[^0-9.eE\-]/g,'');
+  var v=parseFloat(t);
+  return isNaN(v)?null:v;
+}
+function chk(q,ok,tol){
+  var v=num(document.getElementById('i'+q).value);
+  var f=document.getElementById('f'+q);
+  if(v===null){ f.className='fb'; f.textContent=''; return; }
+  var t=(typeof tol==='number')?tol:0;
+  var hit=ok.some(function(a){ return Math.abs(a-v)<=t+Math.abs(a)*1e-9+1e-9; });
+  f.className='fb '+(hit?'y':'n');
+  f.textContent=hit?'\u2713 Esatto.':'\u2717 Non ancora. Apri i passi e ricontrolla.';
+}
+
+function segna(box,btn,scelta){
+  var bs=box.querySelectorAll('button'), i;
+  var giusta=+box.getAttribute('data-ok');
+  for(i=0;i<bs.length;i++) bs[i].className='';
+  var ok=(scelta===giusta);
+  btn.className=ok?'right':'wrong';
+  if(!ok) bs[giusta].className='right';
+  return ok;
+}
+function pick(btn,scelta,fbid){
+  var ok=segna(btn.parentNode,btn,scelta);
+  var f=document.getElementById(fbid);
+  f.className='fb '+(ok?'y':'n');
+  f.textContent=ok?'\u2713 Esatto.':'\u2717 No. Apri i passi e guarda il ragionamento.';
+}
+function cls(btn,scelta){
+  var box=btn.parentNode;
+  var ok=segna(box,btn,scelta);
+  box.setAttribute('data-done',ok?'1':'0');
+  var blk=box;
+  while(blk && !(typeof blk.className==='string' && blk.className.indexOf('blk')>=0)) blk=blk.parentNode;
+  if(!blk) return;
+  var all=blk.querySelectorAll('[data-ok]'), n=0, t=0, i;
+  for(i=0;i<all.length;i++){
+    var v=all[i].getAttribute('data-done');
+    if(v!==null){ t++; if(v==='1') n++; }
+  }
+  var sc=document.getElementById('score'+blk.id);
+  if(sc) sc.textContent=n+' / '+all.length+(t<all.length?' (ne mancano '+(all.length-t)+')':'');
+}
+
+function ordina(btn,pos){
+  if(btn.disabled) return;
+  var box=btn.parentNode;
+  var next=+(box.getAttribute('data-next')||0);
+  var tot=box.querySelectorAll('button').length;
+  var f=document.getElementById(box.getAttribute('data-fb'));
+  if(pos===next){
+    btn.className='done'; btn.disabled=true;
+    next++; box.setAttribute('data-next',String(next));
+    if(next===tot){ f.className='fb y'; f.textContent='\u2713 Ordine giusto, tutti e '+tot+' i passi.'; }
+    else { f.className='fb y'; f.textContent='\u2713 '+next+' di '+tot+'.'; }
+  } else {
+    f.className='fb n'; f.textContent='\u2717 No: quello non \u00e8 il passo numero '+(next+1)+'.';
+  }
+}
+</script>
+</body>
+</html>
